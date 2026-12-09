@@ -28,3 +28,4 @@ body{font-family:Montserrat,ui-sans-serif,system-ui,sans-serif;background:radial
 html,body{overflow-x:clip}
 .channels-list img{background:#fff;border-radius:7px;padding:3px;object-fit:contain}
 [data-theme='dark'] .theme-toggle:hover,[data-theme='dark'] .header-cta:hover{background:#4b3d2c;color:#f8e3bd}
+.channels-list .channel-mark{width:26px;height:26px;display:grid;place-items:center;border-radius:7px;background:#fff;color:#b2463b;font-size:18px;line-height:1}
