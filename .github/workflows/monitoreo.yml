@@ -1,0 +1,50 @@
+name: Monitoreo de COSELUN
+
+# Revisa desde fuera del VPS que el panel responda y que la base esté disponible.
+# Si falla, GitHub avisa por correo a quien configuró esta revisión.
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: monitoreo
+  cancel-in-progress: false
+
+jobs:
+  ready:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Panel y base disponibles (/ready)
+        run: |
+          set -u
+          url=https://app.coselun.com.ar/ready
+          for intento in 1 2 3; do
+            body=$(curl -fsS --max-time 15 "$url") &&
+              echo "$body" | python3 -c 'import json,sys; d=json.load(sys.stdin); sys.exit(0 if d.get("status")=="ready" and d.get("database")=="ok" else 1)' &&
+              { echo "OK: $body"; exit 0; }
+            echo "Intento $intento falló; reintento en 20 s."
+            sleep 20
+          done
+          echo "::error::COSELUN no respondió como disponible en $url después de 3 intentos."
+          exit 1
+
+      - name: Certificado HTTPS vigente (más de 14 días)
+        run: |
+          set -eu
+          fin=$(echo | openssl s_client -connect app.coselun.com.ar:443 -servername app.coselun.com.ar 2>/dev/null | openssl x509 -noout -enddate | cut -d= -f2)
+          echo "El certificado vence: $fin"
+          if ! echo | openssl s_client -connect app.coselun.com.ar:443 -servername app.coselun.com.ar 2>/dev/null | openssl x509 -noout -checkend $((14*24*3600)); then
+            echo "::error::El certificado de app.coselun.com.ar vence en menos de 14 días ($fin)."
+            exit 1
+          fi
+
+      - name: Sitio comercial y widget del chat
+        run: |
+          set -eu
+          curl -fsS -o /dev/null --max-time 15 https://coselun.com.ar/
+          curl -fsS -o /dev/null --max-time 15 https://app.coselun.com.ar/api/web-chat/widget.js
+          echo "OK: sitio y widget responden."
