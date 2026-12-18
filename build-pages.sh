@@ -5,6 +5,6 @@ cd "$(dirname "$0")"
 mkdir -p dist
 
 cp index.html privacidad.html eliminar-datos.html piloto-chat.html \
-  styles.css premium.css readability.css coselun.css contact-chat.css \
+  site.css styles.css premium.css readability.css coselun.css contact-chat.css \
   app.js contact-chat.js favicon.svg dist/
 cp -R assets fonts dist/

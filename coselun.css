@@ -29,3 +29,11 @@ html,body{overflow-x:clip}
 .channels-list img{background:#fff;border-radius:7px;padding:3px;object-fit:contain}
 [data-theme='dark'] .theme-toggle:hover,[data-theme='dark'] .header-cta:hover{background:#4b3d2c;color:#f8e3bd}
 .channels-list .channel-mark{width:26px;height:26px;display:grid;place-items:center;border-radius:7px;background:#fff;color:#b2463b;font-size:18px;line-height:1}
+
+/* Áreas táctiles y letra mínima en pantallas táctiles (auditoría 18/12/2026). */
+@media (pointer:coarse),(max-width:760px){
+.quiet-link,.footer div a,.contact-email{display:inline-flex;align-items:center;min-height:44px}
+.chat-options button,details summary,.brand{min-height:44px}.theme-toggle{min-width:44px;min-height:44px}
+body :is(.demo-label,.visual-header span,.source-note,.service-index,.channels-note,.contact-actions small,.brand-note,.channels-list small,.footer div span){font-size:13px!important}
+.footer div{gap:4px 18px}
+}
