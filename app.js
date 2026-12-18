@@ -9,6 +9,21 @@
   setHeader();
   window.addEventListener('scroll', setHeader, { passive: true });
 
+  // Menú en pantallas chicas.
+  const toggle = document.querySelector('.menu-toggle');
+  const nav = document.getElementById('menu-principal');
+  const setMenu = open => {
+    header.classList.toggle('menu-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+  };
+  if (toggle && nav) {
+    toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
+    nav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && header.classList.contains('menu-open')) { setMenu(false); toggle.focus(); } });
+    window.matchMedia('(min-width:1021px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
+  }
+
   // Aparición suave de las secciones.
   const items = document.querySelectorAll('.reveal');
   if (reduce || !('IntersectionObserver' in window)) items.forEach(el => el.classList.add('is-in'));
