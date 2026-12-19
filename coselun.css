@@ -37,3 +37,42 @@ html,body{overflow-x:clip}
 body :is(.demo-label,.visual-header span,.source-note,.service-index,.channels-note,.contact-actions small,.brand-note,.channels-list small,.footer div span){font-size:13px!important}
 .footer div{gap:4px 18px}
 }
+
+/* Páginas auxiliares de la web comercial. */
+:root {
+  --ink: #0b0f19;
+  --paper: #f7f6f2;
+  --muted: #505b6b;
+  --line: #e1ddd3;
+  --champagne-ink: #7f6131;
+  --aux-glass: #fffefa;
+}
+[data-theme='dark'] {
+  --ink: #f2f4f7;
+  --paper: #0a0d14;
+  --muted: #b3bac5;
+  --line: #303744;
+  --champagne-ink: #e2c99c;
+  --aux-glass: #12161f;
+}
+:root body, [data-theme='dark'] body {
+  background: radial-gradient(ellipse 44rem 30rem at 90% 0%, rgb(184 147 90 / .18), transparent 70%), var(--paper);
+  color: var(--ink);
+}
+:root .header, [data-theme='dark'] .header {
+  background: var(--aux-glass);
+  border-color: var(--line);
+  box-shadow: 0 1px 2px rgb(11 15 25 / .08), 0 6px 16px -12px rgb(11 15 25 / .28);
+}
+@supports (backdrop-filter: blur(12px)) {
+  :root .header, [data-theme='dark'] .header {
+    background: color-mix(in srgb, var(--aux-glass) 90%, transparent);
+    backdrop-filter: blur(18px) saturate(1.15);
+  }
+}
+:root .legal :is(h1,h2,h3), [data-theme='dark'] .legal :is(h1,h2,h3) { color: var(--ink); }
+:root .legal :is(p,li), [data-theme='dark'] .legal :is(p,li) { color: var(--muted); }
+:root .legal a:not(.brand), [data-theme='dark'] .legal a:not(.brand) { color: var(--champagne-ink); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <defs>
+    <linearGradient id="wc-gold" x1="15" y1="15" x2="31" y2="30" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f3e2bf"/><stop offset=".5" stop-color="#d4b07a"/><stop offset="1" stop-color="#a47a3f"/>
+    </linearGradient>
+  </defs>
+  <circle cx="13" cy="13" r="10" stroke="#0b0f19" stroke-width="2"/>
+  <ellipse cx="13" cy="13" rx="4.2" ry="10" stroke="#0b0f19" stroke-width="1.8"/>
+  <path d="M3.5 10h19M3.5 16h11" stroke="#0b0f19" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M21 15.5h5.5a4.5 4.5 0 0 1 4.5 4.5v2a4.5 4.5 0 0 1-4.5 4.5h-1.2L21.6 30a.6.6 0 0 1-1-.45V26.4A4.5 4.5 0 0 1 16.5 22v-2a4.5 4.5 0 0 1 4.5-4.5Z" fill="url(#wc-gold)" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/>
+  <circle cx="20.6" cy="21" r="1.15" fill="#1a1307"/>
+  <circle cx="23.75" cy="21" r="1.15" fill="#1a1307"/>
+  <circle cx="26.9" cy="21" r="1.15" fill="#1a1307"/>
+</svg>

@@ -1,6 +1,6 @@
 'use strict';
 (() => {
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   // Encabezado: transparente sobre la portada oscura, sólido al desplazar.
   const header = document.querySelector('.header');
@@ -26,8 +26,9 @@
 
   // Aparición suave de las secciones.
   const items = document.querySelectorAll('.reveal');
-  if (reduce || !('IntersectionObserver' in window)) items.forEach(el => el.classList.add('is-in'));
+  if (motion.matches || !('IntersectionObserver' in window)) items.forEach(el => el.classList.add('is-in'));
   else {
+    document.documentElement.classList.add('motion-ready');
     const io = new IntersectionObserver(entries => entries.forEach(entry => {
       if (entry.isIntersecting) { entry.target.classList.add('is-in'); io.unobserve(entry.target); }
     }), { rootMargin: '0px 0px -8% 0px' });
@@ -54,7 +55,7 @@
   const tabs = [...document.querySelectorAll('.demo-tab')];
   const panel = document.getElementById('demo-phone');
   let run = 0;
-  const wait = ms => new Promise(resolve => setTimeout(resolve, reduce ? 0 : ms));
+  const wait = ms => motion.matches ? Promise.resolve() : new Promise(resolve => setTimeout(resolve, ms));
   const bubble = (kind, text) => {
     const p = document.createElement('p');
     p.className = 'bubble ' + kind;
