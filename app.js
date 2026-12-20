@@ -55,41 +55,19 @@
     if (!event.matches) setMenu(false);
   });
 
-  const story = document.querySelector('.story');
-  const storyList = story.querySelector('.story-list');
-  const storySteps = [...storyList.querySelectorAll('.story-step')];
-  const storyScreen = story.querySelector('.story-sticky');
-  let activeStep;
   let scrollFrame = 0;
-
-  function showStoryStep(step) {
-    if (step === activeStep) return;
-    activeStep?.classList.remove('is-active');
-    activeStep = step;
-    step.classList.add('is-active');
-    storyScreen.replaceChildren(step.querySelector('.story-preview').cloneNode(true));
-  }
 
   function updateScroll() {
     scrollFrame = 0;
     nav.classList.toggle('is-scrolled', window.scrollY > 10);
-
-    const bounds = storyList.getBoundingClientRect();
-    if (bounds.top >= window.innerHeight || bounds.bottom <= 0) return;
-    const readingLine = window.innerHeight * 0.54;
-    const step = storySteps.findLast(item => item.getBoundingClientRect().top <= readingLine);
-    showStoryStep(step ?? storySteps[0]);
   }
 
   function queueScroll() {
     if (!scrollFrame) scrollFrame = requestAnimationFrame(updateScroll);
   }
 
-  showStoryStep(storySteps[0]);
-  story.classList.add('story-ready');
   updateScroll();
   window.addEventListener('scroll', queueScroll, { passive: true });
-  window.addEventListener('resize', queueScroll);
 
   // El contenido permanece visible si el navegador no ofrece observación.
   const path = document.querySelector('.path');
@@ -97,7 +75,7 @@
 
   if ('IntersectionObserver' in window) {
     const revealGroups = [
-      '.section .head', '.stack', '.demo-tabs', '.phone',
+      '.section .head', '.stack', '.day-card', '.demo-tabs', '.phone',
       '.path .stop', '.ledger', '.control-list > li',
       '.faq-list > details', '.cta-inner'
     ];
@@ -424,114 +402,115 @@
   const money = cents => (cents % 100 === 0 ? number : decimal).format(cents / 100);
   const periods = [...document.querySelectorAll('.period')];
   const planChoices = [...document.querySelectorAll('.cplan')];
+  const planCards = planChoices.map(button => button.closest('.pcard'));
   const comparisonRows = [...document.querySelectorAll('#plan-comparison tbody tr')];
-  const featureName = document.getElementById('plan-feature-name');
-  const features = document.getElementById('plan-features');
   const range = document.getElementById('calc-range');
   const quickChoices = [...document.querySelectorAll('.calc-quick [data-n]')];
   const calcResult = document.querySelector('.calc-result');
   const countOutput = document.getElementById('calc-out');
   const countDetail = document.getElementById('calc-n');
   const planName = document.getElementById('calc-plan-name');
-  const planAmount = document.getElementById('calc-plan');
-  const billed = document.getElementById('calc-billed');
   const aiAmount = document.getElementById('calc-ai');
   const totalAmount = document.getElementById('calc-total');
   const monthsByPeriod = [1, 3, 6, 12];
 
   let activePeriod = periods.find(button => button.getAttribute('aria-checked') === 'true');
   let activePlan = planChoices.find(button => button.getAttribute('aria-checked') === 'true');
-  let displayedTotal = 0;
-  let targetTotal = 0;
+  let displayedUsage = 0;
+  let targetUsage = 0;
   let countFrame = 0;
+  let settleTimer = 0;
 
   function discountedCents(price) {
     return Math.round(Number(price) * (100 - Number(activePeriod.dataset.off)) / 100);
   }
 
-  function finishTotal() {
+  function finishUsage() {
     cancelAnimationFrame(countFrame);
     countFrame = 0;
-    displayedTotal = targetTotal;
-    totalAmount.textContent = money(displayedTotal);
+    displayedUsage = targetUsage;
+    aiAmount.textContent = money(displayedUsage);
     calcResult.removeAttribute('aria-busy');
+  }
+
+  function updatePlans() {
+    const months = monthsByPeriod[periods.indexOf(activePeriod)];
+    planChoices.forEach((button, index) => {
+      const card = planCards[index];
+      const monthly = discountedCents(button.dataset.price);
+      card.querySelector('[data-amount]').textContent = money(monthly);
+      card.querySelector('[data-billed]').textContent = months === 1
+        ? 'Facturado por mes'
+        : 'USD ' + money(monthly * months) + ' cada ' + months + ' meses';
+      card.classList.toggle('is-selected', button === activePlan);
+    });
   }
 
   function updateCalculator(animate = true) {
     const count = range.valueAsNumber;
     const subscription = discountedCents(activePlan.dataset.price);
     const usage = count * 20;
-    targetTotal = subscription + usage;
-    const start = displayedTotal;
+    targetUsage = usage;
+    const start = displayedUsage;
     cancelAnimationFrame(countFrame);
 
     calcResult.setAttribute('aria-busy', 'true');
     const formattedCount = number.format(count);
     countOutput.value = formattedCount;
     countDetail.textContent = formattedCount;
-    planName.textContent = activePlan.querySelector('b').textContent;
-    planAmount.textContent = money(subscription);
-    const months = monthsByPeriod[periods.indexOf(activePeriod)];
-    billed.textContent = months === 1
-      ? 'Facturado por mes'
-      : 'USD ' + money(subscription * months) + ' cada ' + months + ' meses';
-    aiAmount.textContent = money(usage);
+    planName.textContent = activePlan.closest('.pcard').querySelector('h4').textContent;
+    totalAmount.textContent = money(subscription + usage);
     range.style.setProperty('--range-fill', (count - Number(range.min)) / (Number(range.max) - Number(range.min)) * 100 + '%');
 
     for (const button of quickChoices) {
       button.setAttribute('aria-pressed', String(Number(button.dataset.n) === count));
     }
-    if (!animate || motion.matches || start === targetTotal) {
-      finishTotal();
+    if (!animate || motion.matches || start === targetUsage) {
+      finishUsage();
       return;
     }
 
     const startedAt = performance.now();
-    function animateTotal(now) {
+    function animateUsage(now) {
       const progress = Math.min(1, (now - startedAt) / 270);
       if (progress >= 1) {
-        finishTotal();
+        finishUsage();
         return;
       }
       const eased = 1 - (1 - progress) ** 3;
-      displayedTotal = Math.round(start + (targetTotal - start) * eased);
-      totalAmount.textContent = money(displayedTotal);
-      countFrame = requestAnimationFrame(animateTotal);
+      displayedUsage = Math.round(start + (targetUsage - start) * eased);
+      aiAmount.textContent = money(displayedUsage);
+      countFrame = requestAnimationFrame(animateUsage);
     }
-    countFrame = requestAnimationFrame(animateTotal);
+    countFrame = requestAnimationFrame(animateUsage);
+    clearTimeout(settleTimer);
+    settleTimer = setTimeout(() => { if (countFrame) finishUsage(); }, 400);
   }
 
-  function updateFeatures() {
-    const column = planChoices.indexOf(activePlan) + 1;
-    featureName.textContent = activePlan.querySelector('b').textContent;
-
-    const items = comparisonRows.filter(row => !row.cells[column].hasAttribute('data-unavailable')).map(row => {
-      const [label, status] = row.cells[0].children;
-      const value = row.cells[column].textContent;
-      const item = document.createElement('li');
-      item.append(label.textContent);
-      if (value !== 'Sí') item.append(' · ', value);
-      if (status) item.append(' ', status.cloneNode(true));
-      return item;
-    });
-
-    features.replaceChildren(...items);
-    if (!motion.matches) {
-      features.getAnimations().forEach(animation => animation.cancel());
-      features.animate([{ opacity: 0.25, transform: 'translateY(5px)' }, { opacity: 1, transform: 'none' }], {
-        duration: 220, easing: 'ease-out'
+  function fillFeatures() {
+    planCards.forEach((card, index) => {
+      const column = index + 1;
+      const items = comparisonRows.filter(row => !row.cells[column].hasAttribute('data-unavailable')).map(row => {
+        const [label, status] = row.cells[0].children;
+        const value = row.cells[column].textContent;
+        const item = document.createElement('li');
+        item.append(label.textContent);
+        if (value !== 'Sí') item.append(' · ', value);
+        if (status) item.append(' ', status.cloneNode(true));
+        return item;
       });
-    }
+      card.querySelector('[data-feats]').replaceChildren(...items);
+    });
   }
 
   bindChoices(periods, 'aria-checked', period => {
     activePeriod = period;
+    updatePlans();
     updateCalculator();
   });
   bindChoices(planChoices, 'aria-checked', plan => {
-    if (activePlan === plan) return;
     activePlan = plan;
-    updateFeatures();
+    updatePlans();
     updateCalculator();
   });
   range.addEventListener('input', () => updateCalculator());
@@ -542,12 +521,11 @@
     });
   }
   motion.addEventListener('change', event => {
-    if (!event.matches) return;
-    features.getAnimations().forEach(animation => animation.cancel());
-    if (countFrame) finishTotal();
+    if (event.matches && countFrame) finishUsage();
   });
 
-  updateFeatures();
+  fillFeatures();
+  updatePlans();
   updateCalculator(false);
   root.classList.add('motion-ready');
 })();
