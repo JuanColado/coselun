@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Aprendé a usar COSELUN. Guías para entrar a tu cuenta, conectar canales, atender chats y gestionar clientes y turnos.">
+  <meta name="theme-color" content="#f6f2ea">
+  <meta name="referrer" content="no-referrer">
+  <title>Centro de ayuda — COSELUN</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../home.css?v=20261220v5">
+  <link rel="stylesheet" href="ayuda.css">
+  <script src="ayuda.js" defer></script>
+</head>
+<body class="help">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="nav">
+  <div class="nav-pill">
+    <a class="brand" href="../" aria-label="COSELUN, inicio" translate="no">
+      <img src="../assets/coselun-logo.svg" alt="" width="30" height="30"><span>COSELUN</span>
+    </a>
+    <div class="nav-actions">
+      <a class="nav-login" href="../">Inicio</a>
+      <a class="btn btn-ink btn-sm" href="https://app.coselun.com.ar">Ingresar</a>
+    </div>
+  </div>
+</header>
+
+<main id="contenido" tabindex="-1">
+  <section class="help-hero" aria-labelledby="help-title">
+    <div class="wrap help-hero-inner">
+      <div class="help-hero-copy">
+        <h1 id="help-title">Centro de <em class="serif">ayuda</em></h1>
+        <p>Encontrá cómo configurar COSELUN y atender a tus clientes.</p>
+        <form class="help-search" role="search" hidden>
+          <label for="help-query">Buscá en los artículos</label>
+          <div class="help-search-box">
+            <span class="help-glass" aria-hidden="true"></span>
+            <input id="help-query" type="search" placeholder="Por ejemplo, conectar Gmail" autocomplete="off">
+            <button class="help-clear" type="button" hidden>Borrar</button>
+          </div>
+          <p class="sr-only" role="status" id="help-status"></p>
+        </form>
+      </div>
+      <div class="help-illustration" aria-hidden="true"><span></span></div>
+    </div>
+  </section>
+
+  <div class="wrap help-layout">
+    <nav class="help-index" aria-labelledby="help-index-title">
+      <h2 id="help-index-title">Categorías</h2>
+      <ul>
+        <li><a href="#primeros-pasos">Primeros pasos</a></li>
+        <li><a href="#equipo">Equipo</a></li>
+        <li><a href="#conexiones">Conexiones</a></li>
+        <li><a href="#chats">Chats</a></li>
+        <li><a href="#clientes">Clientes (CRM)</a></li>
+        <li><a href="#agenda">Agenda</a></li>
+        <li><a href="#asistente">Asistente IA</a></li>
+        <li><a href="#privacidad">Privacidad y seguridad</a></li>
+      </ul>
+    </nav>
+
+    <div class="help-content">
+      <p class="help-empty" hidden>No encontramos artículos. Probá con otra palabra o borrá la búsqueda para ver todos los temas.</p>
+      <section class="help-group" id="primeros-pasos" aria-labelledby="primeros-pasos-titulo">
+        <h2 id="primeros-pasos-titulo">Primeros pasos</h2>
+        <details id="ingresar">
+          <summary>Ingresar a COSELUN</summary>
+          <div class="help-answer">
+            <p>Entrá a <a href="https://app.coselun.com.ar">app.coselun.com.ar</a> con el correo y la contraseña de tu cuenta. Si recibiste una invitación, abrí primero el enlace del correo y seguí los pasos para activar tu acceso.</p>
+          </div>
+        </details>
+        <details id="dos-pasos" data-aliases="mfa 2fa doble factor">
+          <summary>Activar la verificación en dos pasos</summary>
+          <div class="help-answer">
+            <ol>
+              <li>Abrí el menú de tu perfil y elegí <strong>Verificación en dos pasos</strong>.</li>
+              <li>Prepará el autenticador, escaneá el QR con tu app e ingresá el código de seis dígitos.</li>
+              <li>Guardá los códigos de recuperación en un lugar seguro. Si perdés el acceso al autenticador, usá uno al ingresar. Cada código sirve una sola vez.</li>
+            </ol>
+          </div>
+        </details>
+        <details id="recuperar-contrasena">
+          <summary>Recuperar tu contraseña</summary>
+          <div class="help-answer">
+            <p>En la pantalla de ingreso, elegí <strong>Olvidé mi contraseña</strong> e ingresá tu correo. Abrí el enlace que recibas para elegir una contraseña nueva. El enlace vence a los 30 minutos y se usa una sola vez. Si el correo tarda, revisá Spam o Correo no deseado.</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="help-group" id="equipo" aria-labelledby="equipo-titulo">
+        <h2 id="equipo-titulo">Equipo</h2>
+        <details id="invitar-y-roles">
+          <summary>Invitar personas y elegir su rol</summary>
+          <div class="help-answer">
+            <p>Desde el menú de tu perfil, abrí <strong>Equipo → Invitar</strong>, completá el correo y elegí un rol. La persona activa su acceso desde la invitación.</p>
+            <ul>
+              <li><strong>Dueño:</strong> administra la empresa, puede invitar administradores y operadores y decide sobre las solicitudes para quitar conexiones.</li>
+              <li><strong>Administrador:</strong> gestiona la atención y la documentación, puede invitar operadores y pedir al dueño que quite una conexión.</li>
+              <li><strong>Operador:</strong> atiende conversaciones en Chats y consulta las conexiones.</li>
+            </ul>
+          </div>
+        </details>
+        <details id="aprobar-desconexion">
+          <summary>Aprobar la eliminación de una conexión</summary>
+          <div class="help-answer">
+            <p>Cuando un administrador pide quitar una conexión, queda <strong>Pendiente de aprobación</strong>. El dueño puede elegir <strong>Aprobar</strong> o <strong>Rechazar</strong> en <strong>Equipo → Aprobaciones pendientes</strong>. La conexión se quita al aprobar el pedido.</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="help-group" id="conexiones" aria-labelledby="conexiones-titulo">
+        <h2 id="conexiones-titulo">Conexiones</h2>
+        <details id="gmail">
+          <summary>Conectar Gmail</summary>
+          <div class="help-answer">
+            <p>Entrá en <strong>Conexiones → Correo electrónico → Agregar correo → Google</strong>. Elegí la cuenta y autorizá la lectura en Google. Para enviar desde Chats, volvé al detalle y elegí <strong>Autorizar respuestas con Google</strong>.</p>
+            <p class="help-callout">Si aparece <strong>«Google no verificó esta app»</strong>, la verificación de los permisos de Gmail sigue pendiente. Si participás del piloto, iniciaste el trámite desde el panel de COSELUN y confirmaste que estás en la pantalla de Google, podés elegir <strong>Configuración avanzada → Ir a coselun.com.ar</strong> si aparece esa opción. Revisá qué permisos estás por conceder. Si Google o tu organización bloquean la autorización, consultá con soporte.</p>
+            <p><a href="https://support.google.com/cloud/answer/7454865?hl=es">Qué significa este aviso, según Google</a></p>
+          </div>
+        </details>
+        <details id="outlook" data-aliases="hotmail office 365">
+          <summary>Conectar Outlook o Microsoft 365</summary>
+          <div class="help-answer">
+            <p>Entrá en <strong>Conexiones → Correo electrónico → Agregar correo → Microsoft</strong>. Elegí la cuenta y autorizá la lectura en Microsoft. Para enviar desde Chats, abrí el detalle de la casilla y elegí <strong>Autorizar respuestas con Microsoft</strong>. Las respuestas salen desde la casilla que recibió el hilo.</p>
+          </div>
+        </details>
+        <details id="avisos-del-correo">
+          <summary>Correo no deseado y actualización demorada</summary>
+          <div class="help-answer">
+            <ul>
+              <li><strong>Correo no deseado:</strong> revisá la carpeta <strong>Spam</strong> de Gmail o <strong>Correo no deseado</strong> de Outlook. Si encontrás un mensaje legítimo de un cliente, marcalo como <strong>No es spam</strong> o <strong>No es correo no deseado</strong> para que pueda llegar a Chats.</li>
+              <li><strong>Actualización demorada:</strong> la sincronización automática está atrasada. Abrí el detalle de la casilla para ver la última actualización. Si figura <strong>Renová el acceso</strong>, autorizá la cuenta de nuevo desde ese detalle.</li>
+            </ul>
+          </div>
+        </details>
+        <details id="facebook-instagram">
+          <summary><span>Facebook e Instagram</span><span class="help-badge">En piloto</span></summary>
+          <div class="help-answer">
+            <p>El dueño autoriza los permisos desde Meta. Si tu empresa participa del piloto, abrí <strong>Conexiones → Facebook</strong>, elegí la página y seleccioná <strong>Conectar también Instagram</strong> si el panel ofrece la cuenta vinculada.</p>
+            <p>Messenger ya se probó con envío y recepción en el piloto. En Instagram, la recepción de mensajes de cuentas externas sigue <strong>en preparación</strong>.</p>
+          </div>
+        </details>
+        <details id="instalar-widget" data-aliases="script html embed">
+          <summary>Instalar el chat en tu sitio web</summary>
+          <div class="help-answer">
+            <ol>
+              <li>En <strong>Conexiones → Sitio web</strong>, cargá la dirección del sitio y elegí <strong>Agregar sitio</strong>.</li>
+              <li>Abrí <strong>Ver código para instalar el chat</strong> y copiá el código. Pedile a quien administra tu web que lo agregue en el HTML de las páginas donde querés mostrar el chat, antes de <code>&lt;/body&gt;</code>.</li>
+              <li>Abrí tu sitio y mandá un mensaje de prueba. Buscalo en <strong>Chats</strong>.</li>
+            </ol>
+          </div>
+        </details>
+        <details id="conectar-calendario">
+          <summary>Conectar Google Calendar y consultar Outlook Calendar</summary>
+          <div class="help-answer">
+            <p>En <strong>Agenda → Calendarios</strong>, elegí <strong>Google Calendar → Conectar</strong> y autorizá la cuenta en Google. Al volver, seleccioná el calendario y elegí <strong>Usar para reservas</strong>. La autorización ya está habilitada y el recorrido de reserva con una cuenta real sigue pendiente de validación.</p>
+            <p class="help-callout"><strong>Outlook Calendar está en preparación.</strong> En el panel figura como <strong>Disponible pronto</strong>.</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="help-group" id="chats" aria-labelledby="chats-titulo">
+        <h2 id="chats-titulo">Chats</h2>
+        <details id="bandeja-asignacion-notas">
+          <summary>Usar la bandeja, asignar chats y dejar notas</summary>
+          <div class="help-answer">
+            <p><strong>Chats</strong> reúne las conversaciones de los canales conectados. Filtrá por <strong>Todas</strong>, <strong>Mis conversaciones</strong> o <strong>Sin asignar</strong>. En los hilos de correo conservás remitente, asunto e historial.</p>
+            <p>Abrí una conversación y elegí <strong>Tomar conversación</strong> o seleccioná a otra persona del equipo si tu rol lo permite. En el panel de detalle, usá <strong>Notas internas</strong> para dejar contexto. Solo las ve tu equipo.</p>
+          </div>
+        </details>
+        <details id="derivar-a-una-persona" data-aliases="handoff humano humana">
+          <summary>Reconocer al Asistente IA y pasar el chat al equipo</summary>
+          <div class="help-answer">
+            <p>Las respuestas automáticas se identifican como <strong>Asistente IA</strong>. En el chat web, el visitante puede escribir «Quiero hablar con una persona» o aceptar la derivación cuando el asistente la ofrece. El equipo ve el pedido en Chats y puede tomar la conversación y responder.</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="help-group" id="clientes" aria-labelledby="clientes-titulo">
+        <h2 id="clientes-titulo">Clientes (CRM)</h2>
+        <details id="fichas-y-embudo">
+          <summary>Organizar fichas, etiquetas y oportunidades</summary>
+          <div class="help-answer">
+            <p>Abrí <strong>Clientes</strong> para consultar una ficha con sus datos de contacto, canales, etiquetas y actividad. Podés crear una con <strong>Nueva ficha</strong> o habilitar la creación automática cuando escribe alguien nuevo desde la configuración de Clientes.</p>
+            <p>Agregá una oportunidad desde la ficha y actualizá su etapa a medida que avance. En <strong>Embudo</strong> podés ver las oportunidades agrupadas por etapa.</p>
+          </div>
+        </details>
+        <details id="tareas-y-seguimientos">
+          <summary>Crear tareas y configurar seguimientos automáticos</summary>
+          <div class="help-answer">
+            <p>Creá una tarea desde la ficha, elegí responsable y vencimiento, y revisá los pendientes en <strong>Clientes → Tareas</strong>.</p>
+            <p>En la configuración de Clientes, <strong>Seguimientos automáticos</strong> puede crear tareas internas si un cliente no responde, una oportunidad queda quieta o después de una reunión. Los mensajes automáticos de seguimiento a clientes están <strong>en preparación</strong>.</p>
+          </div>
+        </details>
+        <details id="exportar-clientes" data-aliases="descargar planilla">
+          <summary>Exportar clientes a CSV</summary>
+          <div class="help-answer">
+            <p>En <strong>Clientes</strong>, elegí <strong>Exportar CSV</strong> para descargar la lista de fichas. El botón está disponible para quienes tienen permiso de gestión.</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="help-group" id="agenda" aria-labelledby="agenda-titulo">
+        <h2 id="agenda-titulo">Agenda</h2>
+        <details id="servicios-y-disponibilidad">
+          <summary><span>Servicios, profesionales y disponibilidad</span><span class="help-badge">En preparación</span></summary>
+          <div class="help-answer">
+            <p>En <strong>Agenda</strong> se están preparando las pestañas <strong>Servicios</strong> y <strong>Profesionales</strong> para definir duración, margen entre turnos y quién presta cada servicio. Cada profesional puede usar su calendario propio o el compartido por la empresa.</p>
+            <p>En <strong>Disponibilidad</strong> ya podés definir las franjas de atención, la zona horaria y la anticipación mínima de la empresa. Está prevista la opción de usar franjas propias por profesional.</p>
+          </div>
+        </details>
+        <details id="reservar-desde-el-chat">
+          <summary><span>Reservar desde el chat con IA</span><span class="help-badge">En preparación</span></summary>
+          <div class="help-answer">
+            <p>El flujo en preparación permite pedir un turno desde el chat web. El asistente ofrece horarios y muestra el resumen. La reserva se intenta guardar cuando el cliente escribe <strong>«Confirmo»</strong> y el horario sigue libre. Escribí <strong>«Salir»</strong> para dejar la consulta sin aplicar cambios.</p>
+          </div>
+        </details>
+        <details id="gestionar-turno">
+          <summary>Reprogramar o cancelar un turno</summary>
+          <div class="help-answer">
+            <p>El equipo puede abrir un turno en <strong>Agenda → Turnos</strong> y elegir <strong>Reprogramar</strong> o <strong>Cancelar</strong>. Está en preparación la gestión por el cliente desde el chat o desde su enlace de turno.</p>
+          </div>
+        </details>
+        <details id="recordatorio-de-turno">
+          <summary><span>Enviar un recordatorio por correo</span><span class="help-badge">En preparación</span></summary>
+          <div class="help-answer">
+            <p>El recordatorio por correo del día anterior también está en preparación. Se está probando para turnos confirmados con correo y con la opción <strong>Recordar por correo el día anterior</strong> activada.</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="help-group" id="asistente" aria-labelledby="asistente-titulo">
+        <h2 id="asistente-titulo">Asistente IA</h2>
+        <details id="documentacion-del-asistente" data-aliases="conocimiento entrenar bot">
+          <summary>Actualizar la documentación del asistente</summary>
+          <div class="help-answer">
+            <p>En <strong>Documentación</strong>, el dueño o administrador de tu empresa puede elegir <strong>Nuevo documento</strong> o editar uno existente. Cargá información aprobada, como horarios, precios o políticas, y elegí <strong>Guardar documento</strong>. Podés consultar el historial de versiones.</p>
+            <p>Solo la administración de COSELUN puede crear bots o cambiar sus instrucciones.</p>
+          </div>
+        </details>
+        <details id="limite-de-ia" data-aliases="presupuesto gasto consumo costos">
+          <summary>Configurar el límite de gasto y pausar la IA</summary>
+          <div class="help-answer">
+            <p>La administración de COSELUN asigna el límite mensual en dólares antes de habilitar respuestas automáticas. Si se alcanza el límite, el equipo puede seguir atendiendo manualmente.</p>
+            <p>El dueño puede pausar las respuestas automáticas desde el detalle del canal cuando el control está disponible. La activación es explícita y depende de que el canal esté habilitado para IA.</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="help-group" id="privacidad" aria-labelledby="privacidad-titulo">
+        <h2 id="privacidad-titulo">Privacidad y seguridad</h2>
+        <details id="datos-y-permisos">
+          <summary>Cómo se usan tus datos y cómo pedir su eliminación</summary>
+          <div class="help-answer">
+            <p>COSELUN usa los datos de cuenta y las conversaciones de los canales conectados para prestar el servicio. Cada integración se autoriza en su proveedor. Podés revocar ese permiso desde la cuenta conectada y pedir por separado la eliminación del historial.</p>
+            <p>Protegé el acceso a tu cuenta con <a href="#dos-pasos">verificación en dos pasos</a> y asigná a cada persona los permisos que necesita.</p>
+            <ul>
+              <li><a href="../privacidad.html">Política de privacidad</a></li>
+              <li><a href="../terminos.html">Condiciones del servicio</a></li>
+              <li><a href="../eliminar-datos.html">Pedir la eliminación de datos</a></li>
+            </ul>
+          </div>
+        </details>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <a class="brand" href="../" aria-label="COSELUN, inicio" translate="no">
+      <img src="../assets/coselun-logo.svg" alt="" width="28" height="28"><span>COSELUN</span>
+    </a>
+    <nav aria-label="Pie de página">
+      <a href="./" aria-current="page">Ayuda</a>
+      <a href="../privacidad.html">Privacidad</a>
+      <a href="../terminos.html">Condiciones</a>
+      <a href="../eliminar-datos.html">Eliminar datos</a>
+      <a href="../#contacto">Contacto</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
