@@ -12,7 +12,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/Montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/InstrumentSerif-Italic-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="home.css?v=20261220v5">
+  <link rel="stylesheet" href="home.css?v=20261222">
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -30,7 +30,7 @@
     </nav>
     <div class="nav-actions">
       <a class="nav-login" href="https://app.coselun.com.ar">Ingresar</a>
-      <a class="btn btn-ink btn-sm" href="#contacto">Pedir una demo</a>
+      <a class="btn btn-ink btn-sm" href="https://app.coselun.com.ar/registro">Probar gratis</a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú"><span aria-hidden="true"></span></button>
     </div>
   </div>
@@ -46,7 +46,7 @@
       <h1>Todos tus clientes.<br><i class="serif">Una sola conversación.</i></h1>
       <p class="lead">Atendé el chat de tu web y el correo desde el mismo lugar. El asistente responde con lo que le enseñás y le pasa la conversación a tu equipo cuando hace falta.</p>
       <div class="hero-actions">
-        <a class="btn btn-ink" href="#contacto">Pedir una demo <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ink" href="https://app.coselun.com.ar/registro">Probar 14 días gratis <span aria-hidden="true">→</span></a>
         <a class="btn btn-line" href="#plan">Armá tu plan</a>
       </div>
     </div>
@@ -345,7 +345,7 @@
           <p class="pdesc">Para ordenar la atención de tu web y tu correo en una sola bandeja.</p>
           <p class="pprice"><span>USD</span><b data-amount>49</b><small>/mes</small></p>
           <p class="pbilled" data-billed>Facturado por mes</p>
-          <button type="button" role="radio" class="cplan" data-price="4900" aria-checked="false" tabindex="-1" aria-label="Elegir el plan Inicio">Elegir Inicio</button>
+          <button type="button" role="radio" class="cplan" data-price="4900" data-included="100" aria-checked="false" tabindex="-1" aria-label="Elegir el plan Inicio">Elegir Inicio</button>
           <ul class="feats" data-feats aria-label="Qué incluye Inicio"></ul>
         </article>
         <article class="pcard featured" data-col="2">
@@ -353,7 +353,7 @@
           <p class="pdesc">Para sumar Messenger, avisos al equipo y conectar tu tienda o sistema.</p>
           <p class="pprice"><span>USD</span><b data-amount>99</b><small>/mes</small></p>
           <p class="pbilled" data-billed>Facturado por mes</p>
-          <button type="button" role="radio" class="cplan" data-price="9900" aria-checked="true" aria-label="Elegir el plan Impulso">Elegir Impulso</button>
+          <button type="button" role="radio" class="cplan" data-price="9900" data-included="500" aria-checked="true" aria-label="Elegir el plan Impulso">Elegir Impulso</button>
           <ul class="feats" data-feats aria-label="Qué incluye Impulso"></ul>
         </article>
         <article class="pcard" data-col="3">
@@ -361,7 +361,7 @@
           <p class="pdesc">Para un equipo de ventas completo, con más integraciones y acompañamiento.</p>
           <p class="pprice"><span>USD</span><b data-amount>149</b><small>/mes</small></p>
           <p class="pbilled" data-billed>Facturado por mes</p>
-          <button type="button" role="radio" class="cplan" data-price="14900" aria-checked="false" tabindex="-1" aria-label="Elegir el plan Empresa">Elegir Empresa</button>
+          <button type="button" role="radio" class="cplan" data-price="14900" data-included="2000" aria-checked="false" tabindex="-1" aria-label="Elegir el plan Empresa">Elegir Empresa</button>
           <ul class="feats" data-feats aria-label="Qué incluye Empresa"></ul>
         </article>
       </div>
@@ -391,27 +391,32 @@
           </tbody>
         </table>
       </details>
-      <p class="fine plan-note">El abono no incluye el consumo de IA. Los planes se habilitan al cerrar el piloto; hoy los activamos con cada empresa después de una demo.</p>
+      <p class="fine plan-note">Cada plan ya incluye conversaciones con IA: 100 en Inicio, 500 en Impulso y 2.000 en Empresa. Empezás con 14 días de prueba gratis, sin tarjeta.</p>
     </div>
     <div class="price-part ai-part" id="calculadora">
       <div class="ai-copy">
-        <div class="part-title"><span class="part-num" aria-hidden="true">2</span><div><h3>Consumo de IA</h3><p>Aparte del abono, según el uso.</p></div></div>
-        <p class="ai-explain">Cada conversación que atiende el asistente usa inteligencia artificial. Calculá cuántas por mes esperás y te mostramos el costo estimado.</p>
-        <p class="calc-note">USD 0,20 es un promedio aproximado por conversación y puede variar según las integraciones y el uso. Es una estimación provisoria: el costo final se confirma con el consumo real. No incluye los cargos de mensajería de WhatsApp de Meta ni impuestos.</p>
+        <div class="part-title"><span class="part-num" aria-hidden="true">2</span><div><h3>Tu cuenta del mes</h3><p>Plan más las conversaciones que sumes.</p></div></div>
+        <p class="ai-explain">Cada plan trae conversaciones con IA incluidas. Si tu negocio necesita más, las sumás de a 50, a USD 0,10 cada una, y solo pagás lo que usás. Movés la barra y ves tu cuenta al instante.</p>
+        <p class="calc-note">Una conversación es una charla con un cliente, aunque tenga varios mensajes; las muy largas pueden contar como más de una. Precios en dólares, cobrados en pesos al tipo de cambio del Banco Nación. No incluye impuestos ni los cargos de mensajería de WhatsApp de Meta.</p>
       </div>
       <div class="ai-calc">
-        <div class="calc-label"><label for="calc-range">Conversaciones con IA por mes</label><output id="calc-out" for="calc-range" aria-live="off">300</output></div>
-        <input type="range" id="calc-range" min="0" max="2000" step="1" value="300">
+        <div class="calc-label"><label for="calc-range">Conversaciones con IA por mes</label><output id="calc-out" for="calc-range" aria-live="off">800</output></div>
+        <input type="range" id="calc-range" min="0" max="5000" step="50" value="800">
         <div class="calc-quick" role="group" aria-label="Cantidades rápidas">
-          <button type="button" data-n="100">100</button><button type="button" data-n="250">250</button><button type="button" data-n="500">500</button><button type="button" data-n="1000">1.000</button><button type="button" data-n="2000">2.000</button>
+          <button type="button" data-n="300">300</button><button type="button" data-n="800">800</button><button type="button" data-n="1500">1.500</button><button type="button" data-n="3000">3.000</button><button type="button" data-n="5000">5.000</button>
         </div>
-        <div class="calc-result" aria-live="polite" aria-atomic="true">
-          <span class="calc-total-label">Consumo de IA estimado</span>
-          <p class="calc-total"><span>USD</span><b id="calc-ai">60</b><small>/mes</small></p>
-          <p class="calc-hint"><span id="calc-n">300</span> conversaciones × USD 0,20</p>
-          <p class="calc-sum">Con el plan <b id="calc-plan-name">Impulso</b>, el total estimado es <b>USD <span id="calc-total">159</span></b> por mes.</p>
+        <div class="calc-result calc-receipt" aria-live="polite" aria-atomic="true">
+          <dl>
+            <div><dt>Plan <b id="calc-plan-name">Impulso</b></dt><dd>USD <span id="calc-plan">99</span></dd></div>
+            <div><dt>Incluidas en el plan</dt><dd><span id="calc-included">500</span> conv.</dd></div>
+            <div><dt>Extra: <span id="calc-n">300</span> conv. × USD 0,10</dt><dd>USD <span id="calc-ai">30</span></dd></div>
+          </dl>
+          <span class="calc-total-label">Total estimado por mes</span>
+          <p class="calc-total"><span>USD</span><b id="calc-total">129</b><small>/mes</small></p>
+          <p class="calc-hint" id="calc-advice"></p>
         </div>
-        <a class="btn btn-gold" href="#contacto">Hablemos de tu caso <span aria-hidden="true">→</span></a>
+        <a class="btn btn-gold" href="https://app.coselun.com.ar/registro">Crear mi cuenta gratis <span aria-hidden="true">→</span></a>
+        <p class="calc-hint calc-trial">14 días de prueba, sin tarjeta. Conectás tus canales vos mismo en minutos.</p>
       </div>
     </div>
   </div>
@@ -480,10 +485,11 @@
   <div class="cta-rings" aria-hidden="true"></div>
   <div class="wrap cta-inner">
     <img class="cta-logo" src="assets/coselun-logo.svg" alt="" width="64" height="64" loading="lazy">
-    <h2>Contanos de tu negocio.<br><i class="serif">Te mostramos cómo funciona.</i></h2>
-    <p>Estamos sumando nuestras primeras empresas. Coordinemos una demo y vemos juntos qué plan te conviene.</p>
+    <h2>Creá tu cuenta hoy.<br><i class="serif">En minutos está andando.</i></h2>
+    <p>Registrate, conectá tu web y tu correo desde el panel, y cargá lo que tiene que saber tu asistente. 14 días de prueba, sin tarjeta. Si preferís que te acompañemos, escribinos.</p>
     <div class="cta-actions">
-      <a class="btn btn-gold" href="https://wa.me/5491134870246?text=Hola%20Juan%2C%20quiero%20una%20demostraci%C3%B3n%20de%20COSELUN%20para%20mi%20negocio." target="_blank" rel="noopener noreferrer">Pedir una demo por WhatsApp <span aria-hidden="true">↗</span></a>
+      <a class="btn btn-gold" href="https://app.coselun.com.ar/registro">Crear mi cuenta gratis <span aria-hidden="true">→</span></a>
+      <a class="btn btn-glass" href="https://wa.me/5491134870246?text=Hola%20Juan%2C%20quiero%20una%20demostraci%C3%B3n%20de%20COSELUN%20para%20mi%20negocio." target="_blank" rel="noopener noreferrer">Hablar por WhatsApp <span aria-hidden="true">↗</span></a>
       <a class="btn btn-glass" href="mailto:juanicolado@gmail.com?subject=Demostraci%C3%B3n%20de%20COSELUN">Escribir por correo</a>
     </div>
     <small>Atención directa con Juan.</small>
@@ -507,7 +513,7 @@
   </div>
 </footer>
 
-<script src="app.js?v=20261220v5" defer></script>
+<script src="app.js?v=20261222" defer></script>
 <!-- Chat real de COSELUN (IA, reservas y derivación al equipo). Código de instalación de Conexiones → Chat web. -->
 <script src="https://app.coselun.com.ar/api/web-chat/widget.js" data-installation="1bbcf1be-3e6e-4bda-94a0-98ee881942f6" data-api="https://app.coselun.com.ar" data-privacy-url="https://coselun.com.ar/privacidad.html" defer></script>
 </body>

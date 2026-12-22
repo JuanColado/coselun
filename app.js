@@ -412,6 +412,10 @@
   const planName = document.getElementById('calc-plan-name');
   const aiAmount = document.getElementById('calc-ai');
   const totalAmount = document.getElementById('calc-total');
+  const planAmount = document.getElementById('calc-plan');
+  const includedCount = document.getElementById('calc-included');
+  const advice = document.getElementById('calc-advice');
+  const EXTRA_CENTS = 10;   // USD 0,10 por conversación extra, en paquetes de 50
   const monthsByPeriod = [1, 3, 6, 12];
 
   let activePeriod = periods.find(button => button.getAttribute('aria-checked') === 'true');
@@ -449,7 +453,9 @@
   function updateCalculator(animate = true) {
     const count = range.valueAsNumber;
     const subscription = discountedCents(activePlan.dataset.price);
-    const usage = count * 20;
+    const included = Number(activePlan.dataset.included);
+    const extra = Math.ceil(Math.max(0, count - included) / 50) * 50;
+    const usage = extra * EXTRA_CENTS;
     targetUsage = usage;
     const start = displayedUsage;
     cancelAnimationFrame(countFrame);
@@ -457,7 +463,15 @@
     calcResult.setAttribute('aria-busy', 'true');
     const formattedCount = number.format(count);
     countOutput.value = formattedCount;
-    countDetail.textContent = formattedCount;
+    countDetail.textContent = number.format(extra);
+    planAmount.textContent = money(subscription);
+    includedCount.textContent = number.format(included);
+    const cheaper = planChoices.find(plan => Number(plan.dataset.price) > Number(activePlan.dataset.price)
+      && discountedCents(plan.dataset.price) + Math.ceil(Math.max(0, count - Number(plan.dataset.included)) / 50) * 50 * EXTRA_CENTS
+         < subscription + usage);
+    advice.textContent = cheaper
+      ? 'Con ese uso te conviene el plan ' + cheaper.closest('.pcard').querySelector('h4').textContent + '.'
+      : (extra === 0 ? 'Tu uso entra en lo que incluye el plan.' : '');
     planName.textContent = activePlan.closest('.pcard').querySelector('h4').textContent;
     totalAmount.textContent = money(subscription + usage);
     range.style.setProperty('--range-fill', (count - Number(range.min)) / (Number(range.max) - Number(range.min)) * 100 + '%');

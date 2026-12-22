@@ -1415,3 +1415,11 @@ body .contact-chat :is(button, a) { min-height: 44px; min-width: 44px; }
   .day-card.day-wide { grid-column: auto; }
   .day-card { padding: 16px; }
 }
+
+/* Resumen de cuenta de la calculadora */
+.calc-receipt dl { margin: 0 0 14px; }
+.calc-receipt dl div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px dashed #4b4752; font-size: .86rem; color: #efe6d8; }
+.calc-receipt dt { margin: 0; } .calc-receipt dd { margin: 0; font-variant-numeric: tabular-nums; white-space: nowrap; color: #fffaf1; font-weight: 650; }
+.calc-receipt dt b { color: #e9cca0; }
+#calc-advice:not(:empty) { margin-top: 8px; color: #f1d5a6; font-weight: 650; }
+.calc-trial { margin-top: 10px; text-align: center; }
