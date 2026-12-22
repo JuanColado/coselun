@@ -12,7 +12,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/Montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/InstrumentSerif-Italic-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="home.css?v=20261222c">
+  <link rel="stylesheet" href="home.css?v=20261222d">
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -345,7 +345,7 @@
           <p class="pdesc">Para ordenar la atención de tu web y tu correo en una sola bandeja.</p>
           <p class="pprice"><span>USD</span><b data-amount>49</b><small>/mes</small></p>
           <p class="pbilled" data-billed>Facturado por mes</p>
-          <button type="button" role="radio" class="cplan" data-price="4900" data-included="100" aria-checked="false" tabindex="-1" aria-label="Elegir el plan Inicio">Elegir Inicio</button>
+          <button type="button" role="radio" class="cplan" data-price="4900" aria-checked="false" tabindex="-1" aria-label="Elegir el plan Inicio">Elegir Inicio</button>
           <ul class="feats" data-feats aria-label="Qué incluye Inicio"></ul>
         </article>
         <article class="pcard featured" data-col="2">
@@ -353,7 +353,7 @@
           <p class="pdesc">Para sumar Messenger, avisos al equipo y conectar tu tienda o sistema.</p>
           <p class="pprice"><span>USD</span><b data-amount>99</b><small>/mes</small></p>
           <p class="pbilled" data-billed>Facturado por mes</p>
-          <button type="button" role="radio" class="cplan" data-price="9900" data-included="1000" aria-checked="true" aria-label="Elegir el plan Impulso">Elegir Impulso</button>
+          <button type="button" role="radio" class="cplan" data-price="9900" aria-checked="true" aria-label="Elegir el plan Impulso">Elegir Impulso</button>
           <ul class="feats" data-feats aria-label="Qué incluye Impulso"></ul>
         </article>
         <article class="pcard" data-col="3">
@@ -361,7 +361,7 @@
           <p class="pdesc">Para un equipo de ventas completo, con más integraciones y acompañamiento.</p>
           <p class="pprice"><span>USD</span><b data-amount>149</b><small>/mes</small></p>
           <p class="pbilled" data-billed>Facturado por mes</p>
-          <button type="button" role="radio" class="cplan" data-price="14900" data-included="2000" aria-checked="false" tabindex="-1" aria-label="Elegir el plan Empresa">Elegir Empresa</button>
+          <button type="button" role="radio" class="cplan" data-price="14900" aria-checked="false" tabindex="-1" aria-label="Elegir el plan Empresa">Elegir Empresa</button>
           <ul class="feats" data-feats aria-label="Qué incluye Empresa"></ul>
         </article>
       </div>
@@ -391,13 +391,13 @@
           </tbody>
         </table>
       </details>
-      <p class="fine plan-note">Cada plan ya incluye conversaciones con IA: 100 en Inicio, 1.000 en Impulso y 2.000 en Empresa. Empezás con 14 días de prueba gratis, sin tarjeta.</p>
+      <p class="fine plan-note">El abono no incluye conversaciones con IA: se pagan aparte, desde un saldo que recargás cuando quieras. Empezás con 14 días de prueba gratis, sin tarjeta y con USD 10 de saldo de regalo (100 conversaciones).</p>
     </div>
     <div class="price-part ai-part" id="calculadora">
       <div class="ai-copy">
-        <div class="part-title"><span class="part-num" aria-hidden="true">2</span><div><h3>Tu cuenta del mes</h3><p>Plan más las conversaciones que sumes.</p></div></div>
-        <p class="ai-explain">Cada plan trae conversaciones con IA incluidas. Si tu negocio necesita más, las sumás de a 50, a USD 0,10 cada una, y solo pagás lo que usás. Movés la barra y ves tu cuenta al instante.</p>
-        <p class="calc-note">Una conversación es una charla con un cliente, aunque tenga varios mensajes; las muy largas pueden contar como más de una. Precios en dólares, cobrados en pesos al tipo de cambio del Banco Nación. No incluye impuestos ni los cargos de mensajería de WhatsApp de Meta.</p>
+        <div class="part-title"><span class="part-num" aria-hidden="true">2</span><div><h3>Tu cuenta del mes</h3><p>Plan más las conversaciones que use la IA.</p></div></div>
+        <p class="ai-explain">Cada conversación con IA cuesta USD 0,10, en cualquier plan, y se descuenta de tu saldo. Lo recargás de a 50 conversaciones, el saldo no vence y solo pagás lo que usás. Movés la barra y ves tu cuenta al instante.</p>
+        <p class="calc-note"><b>¿Qué es una conversación?</b> Todo lo que la IA le responde a un mismo cliente, por un mismo canal, durante el mes, aunque sean muchos mensajes o te escriba varios días. Si la charla se vuelve muy larga, puede descontar más de una, según lo que cuesta responderla. Precios en dólares, cobrados en pesos al tipo de cambio del Banco Nación. No incluye impuestos ni los cargos de mensajería de WhatsApp de Meta.</p>
       </div>
       <div class="ai-calc">
         <label class="calc-count" for="calc-num"><span class="calc-count-label">Conversaciones con IA por mes</span><span class="calc-count-field"><input type="number" id="calc-num" class="calc-num" min="0" max="100000" step="50" value="800" inputmode="numeric"><span class="calc-count-unit" aria-hidden="true">por mes</span><svg class="calc-count-edit" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></svg></span><span class="calc-count-hint">Escribí cualquier cantidad, también más de 5.000.</span></label>
@@ -408,15 +408,14 @@
         <div class="calc-result calc-receipt" aria-live="polite" aria-atomic="true">
           <dl>
             <div><dt>Plan <b id="calc-plan-name">Impulso</b></dt><dd>USD <span id="calc-plan">99</span></dd></div>
-            <div><dt>Incluidas en el plan</dt><dd><span id="calc-included">1.000</span> conv.</dd></div>
-            <div><dt>Extra: <span id="calc-n">300</span> conv. × USD 0,10</dt><dd>USD <span id="calc-ai">30</span></dd></div>
+            <div><dt>IA: <span id="calc-n">800</span> conv. × USD 0,10</dt><dd>USD <span id="calc-ai">80</span></dd></div>
           </dl>
           <span class="calc-total-label">Total estimado por mes</span>
-          <p class="calc-total"><span>USD</span><b id="calc-total">129</b><small>/mes</small></p>
+          <p class="calc-total"><span>USD</span><b id="calc-total">179</b><small>/mes</small></p>
           <p class="calc-hint" id="calc-advice"></p>
         </div>
         <a class="btn btn-gold" href="https://app.coselun.com.ar/registro">Crear mi cuenta gratis <span aria-hidden="true">→</span></a>
-        <p class="calc-hint calc-trial">14 días de prueba, sin tarjeta. Conectás tus canales vos mismo en minutos.</p>
+        <p class="calc-hint calc-trial">14 días de prueba, sin tarjeta y con 100 conversaciones de regalo. Conectás tus canales vos mismo en minutos.</p>
       </div>
     </div>
   </div>
@@ -470,7 +469,7 @@
     </div>
     <div class="faq-list">
       <details><summary>¿Necesito saber programar?</summary><p>No. Trabajamos con vos en la información, el tono de atención y las reglas del asistente. La configuración técnica queda de nuestro lado.</p></details>
-      <details><summary>¿Qué es el consumo de IA?</summary><p>Es lo que cuesta que el asistente lea y responda cada conversación. Se cobra aparte del abono según el uso real, con un tope mensual que definís vos y avisos antes de llegar al límite.</p></details>
+      <details><summary>¿Qué es el consumo de IA?</summary><p>Es lo que cuesta que el asistente lea y responda cada conversación. Se paga aparte del abono, desde un saldo prepago a USD 0,10 por conversación. Te avisamos cuando queda poco y podés recargar o pausar la IA en los canales que elijas.</p></details>
       <details><summary>¿Puedo usar solo la bandeja, sin IA?</summary><p>Sí. Podés usar la bandeja unificada sin asistente; en ese caso no hay consumo de IA.</p></details>
       <details><summary>¿El asistente reemplaza a mi equipo?</summary><p>No. Es un apoyo para las consultas que se repiten. Cuando no tiene la información, pregunta si la persona quiere hablar con tu equipo, y deja de responder cuando alguien toma la conversación.</p></details>
       <details><summary>¿Puedo sumar a mi equipo?</summary><p>Sí, sin límite de usuarios. Desde «Equipo» invitás por correo a administradores y operadores. Cada uno ve solo lo que necesita, y las eliminaciones importantes esperan la aprobación del dueño.</p></details>
@@ -513,7 +512,7 @@
   </div>
 </footer>
 
-<script src="app.js?v=20261222c" defer></script>
+<script src="app.js?v=20261222d" defer></script>
 <!-- Chat real de COSELUN (IA, reservas y derivación al equipo). Código de instalación de Conexiones → Chat web. -->
 <script src="https://app.coselun.com.ar/api/web-chat/widget.js" data-installation="1bbcf1be-3e6e-4bda-94a0-98ee881942f6" data-api="https://app.coselun.com.ar" data-privacy-url="https://coselun.com.ar/privacidad.html" defer></script>
 </body>

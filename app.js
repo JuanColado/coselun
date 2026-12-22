@@ -413,9 +413,8 @@
   const aiAmount = document.getElementById('calc-ai');
   const totalAmount = document.getElementById('calc-total');
   const planAmount = document.getElementById('calc-plan');
-  const includedCount = document.getElementById('calc-included');
   const advice = document.getElementById('calc-advice');
-  const EXTRA_CENTS = 10;   // USD 0,10 por conversación extra, en paquetes de 50
+  const EXTRA_CENTS = 10;   // USD 0,10 por conversación, descontada del saldo prepago
   const monthsByPeriod = [1, 3, 6, 12];
 
   let activePeriod = periods.find(button => button.getAttribute('aria-checked') === 'true');
@@ -425,11 +424,6 @@
   let countFrame = 0;
   let settleTimer = 0;
   let count = range.valueAsNumber;
-
-  function planTotal(plan, amount) {
-    return discountedCents(plan.dataset.price)
-      + Math.ceil(Math.max(0, amount - Number(plan.dataset.included)) / 50) * 50 * EXTRA_CENTS;
-  }
 
   function planLabel(plan) {
     return plan.closest('.pcard').querySelector('h4').textContent;
@@ -470,22 +464,18 @@
 
   function updateCalculator(animate = true) {
     const subscription = discountedCents(activePlan.dataset.price);
-    const included = Number(activePlan.dataset.included);
-    const extra = Math.ceil(Math.max(0, count - included) / 50) * 50;
-    const usage = extra * EXTRA_CENTS;
+    // Los planes no incluyen conversaciones: todas salen del saldo prepago, al mismo precio en cualquier plan.
+    const usage = count * EXTRA_CENTS;
     targetUsage = usage;
     const start = displayedUsage;
     cancelAnimationFrame(countFrame);
 
     calcResult.setAttribute('aria-busy', 'true');
-    countDetail.textContent = number.format(extra);
+    countDetail.textContent = number.format(count);
     planAmount.textContent = money(subscription);
-    includedCount.textContent = number.format(included);
-    const cheapest = planChoices.reduce((best, plan) => (planTotal(plan, count) < planTotal(best, count) ? plan : best));
-    const cheaper = planTotal(cheapest, count) < subscription + usage ? cheapest : null;
-    advice.textContent = cheaper
-      ? 'Con ese uso te conviene el plan ' + planLabel(cheaper) + ': USD ' + money(planTotal(cheaper, count)) + ' por mes.'
-      : (extra === 0 ? 'Usás ' + number.format(count) + ' de las ' + number.format(included) + ' conversaciones que incluye el plan.' : '');
+    advice.textContent = count === 0
+      ? 'Sin conversaciones con IA pagás solo el plan.'
+      : 'Las conversaciones cuestan lo mismo en cualquier plan: elegilo por las funciones que necesitás.';
     planName.textContent = planLabel(activePlan);
     totalAmount.textContent = money(subscription + usage);
     range.style.setProperty('--range-fill', (Math.min(count, Number(range.max)) - Number(range.min)) / (Number(range.max) - Number(range.min)) * 100 + '%');
