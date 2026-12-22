@@ -12,7 +12,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/Montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/InstrumentSerif-Italic-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="home.css?v=20261222">
+  <link rel="stylesheet" href="home.css?v=20261222c">
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -400,8 +400,7 @@
         <p class="calc-note">Una conversación es una charla con un cliente, aunque tenga varios mensajes; las muy largas pueden contar como más de una. Precios en dólares, cobrados en pesos al tipo de cambio del Banco Nación. No incluye impuestos ni los cargos de mensajería de WhatsApp de Meta.</p>
       </div>
       <div class="ai-calc">
-        <div class="calc-label"><label for="calc-num">Conversaciones con IA por mes</label><input type="number" id="calc-num" class="calc-num" min="0" max="100000" step="50" value="800" inputmode="numeric" aria-describedby="calc-num-hint"></div>
-        <p class="calc-num-hint" id="calc-num-hint">Escribí cualquier cantidad o mové la barra.</p>
+        <label class="calc-count" for="calc-num"><span class="calc-count-label">Conversaciones con IA por mes</span><span class="calc-count-field"><input type="number" id="calc-num" class="calc-num" min="0" max="100000" step="50" value="800" inputmode="numeric"><span class="calc-count-unit" aria-hidden="true">por mes</span><svg class="calc-count-edit" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></svg></span><span class="calc-count-hint">Escribí cualquier cantidad, también más de 5.000.</span></label>
         <input type="range" id="calc-range" min="0" max="5000" step="50" value="800" aria-label="Conversaciones con IA por mes (barra)">
         <div class="calc-quick" role="group" aria-label="Cantidades rápidas">
           <button type="button" data-n="300">300</button><button type="button" data-n="500">500</button><button type="button" data-n="1000">1.000</button><button type="button" data-n="1500">1.500</button><button type="button" data-n="2000">2.000</button><button type="button" data-n="3000">3.000</button><button type="button" data-n="5000">5.000</button>
@@ -514,7 +513,7 @@
   </div>
 </footer>
 
-<script src="app.js?v=20261222" defer></script>
+<script src="app.js?v=20261222c" defer></script>
 <!-- Chat real de COSELUN (IA, reservas y derivación al equipo). Código de instalación de Conexiones → Chat web. -->
 <script src="https://app.coselun.com.ar/api/web-chat/widget.js" data-installation="1bbcf1be-3e6e-4bda-94a0-98ee881942f6" data-api="https://app.coselun.com.ar" data-privacy-url="https://coselun.com.ar/privacidad.html" defer></script>
 </body>

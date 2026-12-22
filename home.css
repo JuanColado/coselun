@@ -1425,20 +1425,38 @@ body .contact-chat :is(button, a) { min-height: 44px; min-width: 44px; }
 .calc-trial { margin-top: 10px; text-align: center; }
 
 /* Calculadora: cantidad libre además de la barra */
-.calc-num {
-  width: 7.5em;
-  min-height: 40px;
-  padding: 6px 10px;
-  border: 1px solid #a3a0a2;
-  border-radius: 10px;
-  background: #2d3241;
-  color: var(--paper);
-  font: inherit;
-  font-size: .95rem;
-  font-weight: 750;
-  font-variant-numeric: tabular-nums;
-  text-align: right;
+.calc-count { display: grid; gap: 6px; margin-bottom: 14px; cursor: text; }
+.calc-count-label { font-size: .83rem; font-weight: 750; }
+.calc-count-field {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 4px 14px 8px;
+  border: 1px solid #4b4752;
+  border-radius: 14px;
+  background: rgb(255 255 255 / .03);
+  transition: border-color .2s, background .2s, box-shadow .2s;
 }
-.calc-num:focus-visible { outline: 2px solid var(--brand-wash, #f1dcb4); outline-offset: 2px; }
-.calc-num-hint { margin: 6px 0 0; color: #d8d0c5; font-size: .76rem; }
+.calc-count-field:hover { border-color: #8f7a5a; }
+.calc-count-field:focus-within { border-color: #e9cca0; background: rgb(241 220 180 / .06); box-shadow: 0 0 0 3px rgb(233 204 160 / .18); }
+.calc-num {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fffaf1;
+  font: inherit;
+  font-size: clamp(2rem, 4.2vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums;
+  outline: none;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+.calc-num::-webkit-outer-spin-button, .calc-num::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.calc-count-unit { color: #e9cca0; font-size: .85rem; font-weight: 700; white-space: nowrap; }
+.calc-count-edit { width: 18px; height: 18px; flex: none; align-self: center; fill: none; stroke: #e9cca0; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; opacity: .75; }
+.calc-count-hint { color: #bdb4a8; font-size: .74rem; }
 .ai-calc .calc-quick { flex-wrap: wrap; }
