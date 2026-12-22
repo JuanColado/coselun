@@ -1423,3 +1423,22 @@ body .contact-chat :is(button, a) { min-height: 44px; min-width: 44px; }
 .calc-receipt dt b { color: #e9cca0; }
 #calc-advice:not(:empty) { margin-top: 8px; color: #f1d5a6; font-weight: 650; }
 .calc-trial { margin-top: 10px; text-align: center; }
+
+/* Calculadora: cantidad libre además de la barra */
+.calc-num {
+  width: 7.5em;
+  min-height: 40px;
+  padding: 6px 10px;
+  border: 1px solid #a3a0a2;
+  border-radius: 10px;
+  background: #2d3241;
+  color: var(--paper);
+  font: inherit;
+  font-size: .95rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.calc-num:focus-visible { outline: 2px solid var(--brand-wash, #f1dcb4); outline-offset: 2px; }
+.calc-num-hint { margin: 6px 0 0; color: #d8d0c5; font-size: .76rem; }
+.ai-calc .calc-quick { flex-wrap: wrap; }

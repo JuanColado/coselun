@@ -407,7 +407,7 @@
   const range = document.getElementById('calc-range');
   const quickChoices = [...document.querySelectorAll('.calc-quick [data-n]')];
   const calcResult = document.querySelector('.calc-result');
-  const countOutput = document.getElementById('calc-out');
+  const countInput = document.getElementById('calc-num');
   const countDetail = document.getElementById('calc-n');
   const planName = document.getElementById('calc-plan-name');
   const aiAmount = document.getElementById('calc-ai');
@@ -424,6 +424,24 @@
   let targetUsage = 0;
   let countFrame = 0;
   let settleTimer = 0;
+  let count = range.valueAsNumber;
+
+  function planTotal(plan, amount) {
+    return discountedCents(plan.dataset.price)
+      + Math.ceil(Math.max(0, amount - Number(plan.dataset.included)) / 50) * 50 * EXTRA_CENTS;
+  }
+
+  function planLabel(plan) {
+    return plan.closest('.pcard').querySelector('h4').textContent;
+  }
+
+  function setCount(value, source) {
+    const clean = Math.max(0, Math.min(100000, Math.round((Number(value) || 0) / 50) * 50));
+    count = clean;
+    if (source !== 'range') range.value = String(Math.min(clean, Number(range.max)));
+    if (source !== 'input') countInput.value = String(clean);
+    updateCalculator();
+  }
 
   function discountedCents(price) {
     return Math.round(Number(price) * (100 - Number(activePeriod.dataset.off)) / 100);
@@ -451,7 +469,6 @@
   }
 
   function updateCalculator(animate = true) {
-    const count = range.valueAsNumber;
     const subscription = discountedCents(activePlan.dataset.price);
     const included = Number(activePlan.dataset.included);
     const extra = Math.ceil(Math.max(0, count - included) / 50) * 50;
@@ -461,20 +478,17 @@
     cancelAnimationFrame(countFrame);
 
     calcResult.setAttribute('aria-busy', 'true');
-    const formattedCount = number.format(count);
-    countOutput.value = formattedCount;
     countDetail.textContent = number.format(extra);
     planAmount.textContent = money(subscription);
     includedCount.textContent = number.format(included);
-    const cheaper = planChoices.find(plan => Number(plan.dataset.price) > Number(activePlan.dataset.price)
-      && discountedCents(plan.dataset.price) + Math.ceil(Math.max(0, count - Number(plan.dataset.included)) / 50) * 50 * EXTRA_CENTS
-         < subscription + usage);
+    const cheapest = planChoices.reduce((best, plan) => (planTotal(plan, count) < planTotal(best, count) ? plan : best));
+    const cheaper = planTotal(cheapest, count) < subscription + usage ? cheapest : null;
     advice.textContent = cheaper
-      ? 'Con ese uso te conviene el plan ' + cheaper.closest('.pcard').querySelector('h4').textContent + '.'
-      : (extra === 0 ? 'Tu uso entra en lo que incluye el plan.' : '');
-    planName.textContent = activePlan.closest('.pcard').querySelector('h4').textContent;
+      ? 'Con ese uso te conviene el plan ' + planLabel(cheaper) + ': USD ' + money(planTotal(cheaper, count)) + ' por mes.'
+      : (extra === 0 ? 'Usás ' + number.format(count) + ' de las ' + number.format(included) + ' conversaciones que incluye el plan.' : '');
+    planName.textContent = planLabel(activePlan);
     totalAmount.textContent = money(subscription + usage);
-    range.style.setProperty('--range-fill', (count - Number(range.min)) / (Number(range.max) - Number(range.min)) * 100 + '%');
+    range.style.setProperty('--range-fill', (Math.min(count, Number(range.max)) - Number(range.min)) / (Number(range.max) - Number(range.min)) * 100 + '%');
 
     for (const button of quickChoices) {
       button.setAttribute('aria-pressed', String(Number(button.dataset.n) === count));
@@ -527,12 +541,13 @@
     updatePlans();
     updateCalculator();
   });
-  range.addEventListener('input', () => updateCalculator());
+  range.addEventListener('input', () => setCount(range.valueAsNumber, 'range'));
+  countInput.addEventListener('input', () => {
+    if (countInput.value !== '') setCount(countInput.value, 'input');
+  });
+  countInput.addEventListener('change', () => setCount(countInput.value, 'change'));
   for (const button of quickChoices) {
-    button.addEventListener('click', () => {
-      range.value = button.dataset.n;
-      updateCalculator();
-    });
+    button.addEventListener('click', () => setCount(button.dataset.n, 'quick'));
   }
   motion.addEventListener('change', event => {
     if (event.matches && countFrame) finishUsage();

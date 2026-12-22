@@ -353,7 +353,7 @@
           <p class="pdesc">Para sumar Messenger, avisos al equipo y conectar tu tienda o sistema.</p>
           <p class="pprice"><span>USD</span><b data-amount>99</b><small>/mes</small></p>
           <p class="pbilled" data-billed>Facturado por mes</p>
-          <button type="button" role="radio" class="cplan" data-price="9900" data-included="500" aria-checked="true" aria-label="Elegir el plan Impulso">Elegir Impulso</button>
+          <button type="button" role="radio" class="cplan" data-price="9900" data-included="1000" aria-checked="true" aria-label="Elegir el plan Impulso">Elegir Impulso</button>
           <ul class="feats" data-feats aria-label="Qué incluye Impulso"></ul>
         </article>
         <article class="pcard" data-col="3">
@@ -391,7 +391,7 @@
           </tbody>
         </table>
       </details>
-      <p class="fine plan-note">Cada plan ya incluye conversaciones con IA: 100 en Inicio, 500 en Impulso y 2.000 en Empresa. Empezás con 14 días de prueba gratis, sin tarjeta.</p>
+      <p class="fine plan-note">Cada plan ya incluye conversaciones con IA: 100 en Inicio, 1.000 en Impulso y 2.000 en Empresa. Empezás con 14 días de prueba gratis, sin tarjeta.</p>
     </div>
     <div class="price-part ai-part" id="calculadora">
       <div class="ai-copy">
@@ -400,15 +400,16 @@
         <p class="calc-note">Una conversación es una charla con un cliente, aunque tenga varios mensajes; las muy largas pueden contar como más de una. Precios en dólares, cobrados en pesos al tipo de cambio del Banco Nación. No incluye impuestos ni los cargos de mensajería de WhatsApp de Meta.</p>
       </div>
       <div class="ai-calc">
-        <div class="calc-label"><label for="calc-range">Conversaciones con IA por mes</label><output id="calc-out" for="calc-range" aria-live="off">800</output></div>
-        <input type="range" id="calc-range" min="0" max="5000" step="50" value="800">
+        <div class="calc-label"><label for="calc-num">Conversaciones con IA por mes</label><input type="number" id="calc-num" class="calc-num" min="0" max="100000" step="50" value="800" inputmode="numeric" aria-describedby="calc-num-hint"></div>
+        <p class="calc-num-hint" id="calc-num-hint">Escribí cualquier cantidad o mové la barra.</p>
+        <input type="range" id="calc-range" min="0" max="5000" step="50" value="800" aria-label="Conversaciones con IA por mes (barra)">
         <div class="calc-quick" role="group" aria-label="Cantidades rápidas">
-          <button type="button" data-n="300">300</button><button type="button" data-n="800">800</button><button type="button" data-n="1500">1.500</button><button type="button" data-n="3000">3.000</button><button type="button" data-n="5000">5.000</button>
+          <button type="button" data-n="300">300</button><button type="button" data-n="500">500</button><button type="button" data-n="1000">1.000</button><button type="button" data-n="1500">1.500</button><button type="button" data-n="2000">2.000</button><button type="button" data-n="3000">3.000</button><button type="button" data-n="5000">5.000</button>
         </div>
         <div class="calc-result calc-receipt" aria-live="polite" aria-atomic="true">
           <dl>
             <div><dt>Plan <b id="calc-plan-name">Impulso</b></dt><dd>USD <span id="calc-plan">99</span></dd></div>
-            <div><dt>Incluidas en el plan</dt><dd><span id="calc-included">500</span> conv.</dd></div>
+            <div><dt>Incluidas en el plan</dt><dd><span id="calc-included">1.000</span> conv.</dd></div>
             <div><dt>Extra: <span id="calc-n">300</span> conv. × USD 0,10</dt><dd>USD <span id="calc-ai">30</span></dd></div>
           </dl>
           <span class="calc-total-label">Total estimado por mes</span>
