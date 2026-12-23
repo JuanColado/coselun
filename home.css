@@ -1488,3 +1488,22 @@ body .contact-chat :is(button, a) { min-height: 44px; min-width: 44px; }
 .calc-count-edit { width: 18px; height: 18px; flex: none; align-self: center; fill: none; stroke: #e9cca0; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; opacity: .75; }
 .calc-count-hint { color: #bdb4a8; font-size: .74rem; }
 .ai-calc .calc-quick { flex-wrap: wrap; }
+
+/* Cambio de idioma: las dos opciones a la vista */
+.nav-lang { display: inline-flex; padding: 3px; border: 1px solid #d7c7af; border-radius: 999px; background: #eee6d9; }
+.nav-lang a { display: grid; place-items: center; min-width: 38px; min-height: 36px; border-radius: 999px; color: #4d4539; font-size: .74rem; font-weight: 750; text-decoration: none; transition: background .2s, color .2s; }
+.nav-lang a:hover { background: #fffaf1; color: var(--ink); }
+.nav-lang a[aria-current] { background: var(--ink); color: var(--paper); box-shadow: 0 4px 12px rgb(11 15 25 / .2); }
+.nav nav .nav-login-menu { display: none; }
+@media (max-width: 520px) {
+  .nav-actions .nav-login { display: none; }
+  .nav nav .nav-login-menu { display: flex; }
+  .nav-lang a { min-width: 34px; font-size: .7rem; }
+}
+@media (max-width: 430px) {
+  .nav-actions .btn-sm { display: none; }
+}
+@media (min-width: 431px) {
+  .nav nav .nav-try-menu { display: none; }
+}
+@media (forced-colors: active) { .nav-lang a[aria-current] { border: 1px solid Highlight; } }

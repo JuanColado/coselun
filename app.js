@@ -2,6 +2,9 @@
 
 (() => {
   const root = document.documentElement;
+  // La misma lógica sirve a las tres páginas: español en /, inglés en /en/ y portugués en /pt/.
+  const language = root.lang.slice(0, 2);
+  const t = (es, en, pt = es) => language === 'en' ? en : language === 'pt' ? pt : es;
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   function whenVisible(element, callback, threshold = 0.25) {
@@ -27,7 +30,7 @@
   function setMenu(open) {
     nav.classList.toggle('menu-open', open);
     menuToggle.setAttribute('aria-expanded', String(open));
-    menuToggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    menuToggle.setAttribute('aria-label', open ? t('Cerrar menú', 'Close menu', 'Fechar menu') : t('Abrir menú', 'Open menu', 'Abrir menu'));
   }
 
   root.classList.add('menu-ready');
@@ -101,10 +104,10 @@
   const orbitControl = document.querySelector('.orbit-control');
   const arrival = orbit.querySelector('.orbit-arrival');
   const orbitChannels = [
-    { icon: 'gmail.svg', name: 'Gmail', subject: 'Re: Disponibilidad', tag: 'mail' },
-    { icon: 'web-chat.svg', name: 'Chat web', subject: '¿Cómo hago una reserva?', tag: 'ai' },
-    { icon: 'outlook.svg', name: 'Outlook', subject: 'Re: Confirmación de turno', tag: 'ol' },
-    { icon: 'facebook.png', name: 'Messenger', subject: '¿Me pasás los horarios?', tag: 'fb' }
+    { icon: 'gmail.svg', name: 'Gmail', subject: t('Re: Disponibilidad', 'Re: Availability', 'Re: Disponibilidade'), tag: 'mail' },
+    { icon: 'web-chat.svg', name: t('Chat web', 'Web chat', 'Chat do site'), subject: t('¿Cómo hago una reserva?', 'How do I book?', 'Como faço uma reserva?'), tag: 'ai' },
+    { icon: 'outlook.svg', name: 'Outlook', subject: t('Re: Confirmación de turno', 'Re: Appointment confirmation', 'Re: Confirmação de horário'), tag: 'ol' },
+    { icon: 'facebook.png', name: 'Messenger', subject: t('¿Me pasás los horarios?', 'What are your hours?', 'Quais são os horários?'), tag: 'fb' }
   ];
   let orbitVisible = true;
   let orbitPaused = false;
@@ -117,11 +120,11 @@
     const source = icons.find(icon =>
       getComputedStyle(icon.parentElement).opacity === '1' &&
       icon.getAttribute('src') !== lastChannel &&
-      orbitChannels.some(channel => 'assets/' + channel.icon === icon.getAttribute('src'))
+      orbitChannels.some(channel => icon.getAttribute('src').endsWith('assets/' + channel.icon))
     );
 
     if (source) {
-      const channel = orbitChannels.find(item => 'assets/' + item.icon === source.getAttribute('src'));
+      const channel = orbitChannels.find(item => source.getAttribute('src').endsWith('assets/' + item.icon));
       const flight = document.createElement('span');
       flight.className = 'orbit-flight';
       flight.setAttribute('aria-hidden', 'true');
@@ -163,7 +166,7 @@
     orbit.classList.toggle('orbit-live', !motion.matches);
     orbit.classList.toggle('orbit-running', running);
     orbitControl.hidden = motion.matches;
-    orbitControl.textContent = orbitPaused ? 'Reanudar órbita' : 'Pausar órbita';
+    orbitControl.textContent = orbitPaused ? t('Reanudar órbita', 'Resume orbit', 'Retomar órbita') : t('Pausar órbita', 'Pause orbit', 'Pausar órbita');
     clearTimeout(orbitTimer);
     if (running) {
       orbitTimer = setTimeout(flyToInbox, 2300);
@@ -205,8 +208,8 @@
       button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
     }
     stackLabel.textContent = ordered
-      ? 'Los mismos mensajes, ordenados en la bandeja de COSELUN.'
-      : 'Mensajes de varios canales, mezclados.';
+      ? t('Los mismos mensajes, ordenados en la bandeja de COSELUN.', 'The same messages, organized in the COSELUN inbox.', 'As mesmas mensagens, organizadas na caixa de entrada do COSELUN.')
+      : t('Mensajes de varios canales, mezclados.', 'Messages from several channels, all mixed up.', 'Mensagens de vários canais, misturadas.');
   }
 
   for (const button of modeButtons) {
@@ -273,16 +276,16 @@
 
   const examples = {
     horarios: {
-      question: '¡Hola! ¿Hasta qué hora están abiertos hoy?',
-      answer: '¡Hola! Hoy atendemos de 9 a 18. Los sábados, de 9 a 13. ¿Te ayudo con algo más?'
+      question: t('¡Hola! ¿Hasta qué hora están abiertos hoy?', 'Hi! How late are you open today?', 'Oi! Até que horas vocês ficam abertos hoje?'),
+      answer: t('¡Hola! Hoy atendemos de 9 a 18. Los sábados, de 9 a 13. ¿Te ayudo con algo más?', 'Hi! Today we are open from 9 to 6. On Saturdays, from 9 to 1. Can I help you with anything else?', 'Oi! Hoje atendemos das 9h às 18h. Aos sábados, das 9h às 13h. Posso ajudar com mais alguma coisa?')
     },
     precios: {
-      question: '¿Cuánto sale el cuaderno A5?',
-      answer: 'El cuaderno A5 de tapa dura cuesta $8.000. Hacemos envíos a todo el país.'
+      question: t('¿Cuánto sale el cuaderno A5?', 'How much is the A5 notebook?', 'Quanto custa o caderno A5?'),
+      answer: t('El cuaderno A5 de tapa dura cuesta $8.000. Hacemos envíos a todo el país.', 'The hardcover A5 notebook is $8. We ship nationwide.', 'O caderno A5 de capa dura custa R$ 45. Enviamos para todo o país.')
     },
     persona: {
-      question: '¿Puedo hacer un pedido especial para mi empresa?',
-      answer: 'No tengo información sobre pedidos especiales. ¿Querés hablar con una persona del equipo?'
+      question: t('¿Puedo hacer un pedido especial para mi empresa?', 'Can I place a custom order for my company?', 'Posso fazer um pedido especial para a minha empresa?'),
+      answer: t('No tengo información sobre pedidos especiales. ¿Querés hablar con una persona del equipo?', "I don't have information about custom orders. Would you like to talk to someone on our team?", 'Não tenho informações sobre pedidos especiais. Quer falar com uma pessoa da equipe?')
     }
   };
   const demoTabs = [...document.querySelectorAll('.demo-tab')];
@@ -306,7 +309,7 @@
     if (kind === 'out') {
       const author = document.createElement('span');
       author.className = 'who';
-      author.textContent = 'Asistente IA';
+      author.textContent = t('Asistente IA', 'AI assistant', 'Assistente IA');
       message.append(author);
     }
     message.append(text);
@@ -329,7 +332,7 @@
 
     const typing = document.createElement('p');
     typing.className = 'typing';
-    typing.textContent = 'Escribiendo…';
+    typing.textContent = t('Escribiendo…', 'Typing…', 'Digitando…');
     for (let index = 0; index < 3; index += 1) {
       const dot = document.createElement('i');
       dot.setAttribute('aria-hidden', 'true');
@@ -352,8 +355,8 @@
     yes.type = no.type = 'button';
     yes.className = 'yes';
     no.className = 'no';
-    yes.textContent = 'Sí, hablar con una persona';
-    no.textContent = 'No, gracias';
+    yes.textContent = t('Sí, hablar con una persona', 'Yes, talk to a person', 'Sim, falar com uma pessoa');
+    no.textContent = t('No, gracias', 'No, thanks', 'Não, obrigado');
 
     function choose(button) {
       if (offer.contains(document.activeElement)) phone.focus({ preventScroll: true });
@@ -363,11 +366,11 @@
 
     yes.addEventListener('click', () => {
       choose(yes);
-      bubble('system', 'Listo, le avisé al equipo. Una persona sigue la conversación por este chat.');
+      bubble('system', t('Listo, le avisé al equipo. Una persona sigue la conversación por este chat.', 'Done, I let the team know. A person will continue this chat.', 'Pronto, avisei a equipe. Uma pessoa continua a conversa por este chat.'));
     });
     no.addEventListener('click', () => {
       choose(no);
-      reply('Perfecto. Si necesitás algo más, escribime por acá.');
+      reply(t('Perfecto. Si necesitás algo más, escribime por acá.', 'Great. If you need anything else, just write to me here.', 'Perfeito. Se precisar de mais alguma coisa, escreva por aqui.'));
     });
     offer.append(yes, no);
     addMessage(offer);
@@ -395,8 +398,8 @@
   });
 
   // Los importes internos se calculan en centavos.
-  const number = new Intl.NumberFormat('es-AR', { useGrouping: 'always' });
-  const decimal = new Intl.NumberFormat('es-AR', {
+  const number = new Intl.NumberFormat(t('es-AR', 'en-US', 'pt-BR'), { useGrouping: 'always' });
+  const decimal = new Intl.NumberFormat(t('es-AR', 'en-US', 'pt-BR'), {
     useGrouping: 'always', minimumFractionDigits: 2, maximumFractionDigits: 2
   });
   const money = cents => (cents % 100 === 0 ? number : decimal).format(cents / 100);
@@ -500,8 +503,8 @@
         const before = document.createElement('s');
         const amount = document.createElement('b');
         before.textContent = 'USD ' + money(Number(button.dataset.price));
-        before.setAttribute('aria-label', 'Precio mensual sin descuento: USD ' + money(Number(button.dataset.price)));
-        amount.textContent = 'Ahorrás USD ' + money(saved) + (months === 12 ? ' al año' : ' cada ' + months + ' meses');
+        before.setAttribute('aria-label', t('Precio mensual sin descuento: USD ', 'Monthly price without the discount: USD ', 'Preço mensal sem desconto: USD ') + money(Number(button.dataset.price)));
+        amount.textContent = t('Ahorrás USD ', 'You save USD ', 'Você economiza USD ') + money(saved) + (months === 12 ? t(' al año', ' a year', ' por ano') : t(' cada ', ' every ', ' a cada ') + months + t(' meses', ' months', ' meses'));
         save.append(amount, before);
       }
       if (changedPeriod) {
@@ -509,8 +512,8 @@
         replay(card, 'is-turning');
       }
       card.querySelector('[data-billed]').textContent = months === 1
-        ? 'Facturado por mes'
-        : 'USD ' + money(monthly * months) + ' cada ' + months + ' meses';
+        ? t('Facturado por mes', 'Billed monthly', 'Cobrado por mês')
+        : 'USD ' + money(monthly * months) + t(' cada ', ' every ', ' a cada ') + months + t(' meses', ' months', ' meses');
       card.classList.toggle('is-selected', button === activePlan);
     });
   }
@@ -527,8 +530,8 @@
     countDetail.textContent = number.format(count);
     planAmount.textContent = money(subscription);
     advice.textContent = count === 0
-      ? 'Sin conversaciones con IA pagás solo el plan.'
-      : 'Las conversaciones cuestan lo mismo en cualquier plan: elegilo por las funciones que necesitás.';
+      ? t('Sin conversaciones con IA pagás solo el plan.', 'Without AI conversations you only pay for the plan.', 'Sem conversas com IA você paga só o plano.')
+      : t('Las conversaciones cuestan lo mismo en cualquier plan: elegilo por las funciones que necesitás.', 'Conversations cost the same on every plan: choose yours by the features you need.', 'As conversas custam o mesmo em qualquer plano: escolha pelos recursos de que precisa.');
     planName.textContent = planLabel(activePlan);
     totalAmount.textContent = money(subscription + usage);
     range.style.setProperty('--range-fill', (Math.min(count, Number(range.max)) - Number(range.min)) / (Number(range.max) - Number(range.min)) * 100 + '%');
