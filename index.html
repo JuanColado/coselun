@@ -12,7 +12,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/Montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/InstrumentSerif-Italic-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="home.css?v=20261222d">
+  <link rel="stylesheet" href="home.css?v=20261223a">
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -259,7 +259,7 @@
         <span class="ring-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a7 7 0 0 1 14 0v1M17 11l2 2 4-4"/></svg></span>
         <h3>Clientes y embudo</h3>
         <p>Cada conversación se vuelve una ficha con etiquetas, notas, tareas y oportunidades. Importás tus contactos desde cualquier archivo.</p>
-        <div class="proof-mini" aria-hidden="true"><b>Ana Gómez</b><small>Interesada · Plan Impulso</small><span class="tag ai">Seguimiento mañana</span></div>
+        <div class="proof-mini" aria-hidden="true"><b>Ana Gómez</b><small>Interesada · Plan Pro</small><span class="tag ai">Seguimiento mañana</span></div>
       </article>
       <article class="proof">
         <span class="ring-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l4-4 3 3 6-6"/></svg></span>
@@ -332,7 +332,7 @@
     <div class="price-part">
       <div class="part-head">
         <div class="part-title"><span class="part-num" aria-hidden="true">1</span><div><h3>Tu plan</h3><p>Lo que pagás por el servicio de COSELUN.</p></div></div>
-        <div class="periods" role="radiogroup" aria-label="Forma de pago">
+        <div class="periods" role="radiogroup" aria-label="Forma de pago"><span class="period-thumb" aria-hidden="true"></span>
           <button type="button" role="radio" class="period" aria-checked="true" data-off="0">Mensual</button>
           <button type="button" role="radio" class="period" aria-checked="false" data-off="5" tabindex="-1">Trimestral <em>−5%</em></button>
           <button type="button" role="radio" class="period" aria-checked="false" data-off="10" tabindex="-1">Semestral <em>−10%</em></button>
@@ -341,50 +341,56 @@
       </div>
       <div class="pcards" role="radiogroup" aria-label="Plan">
         <article class="pcard" data-col="1">
-          <h4>Inicio</h4>
+          <h4>Basic</h4>
           <p class="pdesc">Para ordenar la atención de tu web y tu correo en una sola bandeja.</p>
           <p class="pprice"><span>USD</span><b data-amount>49</b><small>/mes</small></p>
           <p class="pbilled" data-billed>Facturado por mes</p>
-          <button type="button" role="radio" class="cplan" data-price="4900" aria-checked="false" tabindex="-1" aria-label="Elegir el plan Inicio">Elegir Inicio</button>
-          <ul class="feats" data-feats aria-label="Qué incluye Inicio"></ul>
+          <p class="psave" data-save hidden></p>
+          <button type="button" role="radio" class="cplan" data-price="4900" aria-checked="false" tabindex="-1" aria-label="Elegir el plan Basic">Elegir Basic</button>
+          <p class="feats-from">Para empezar, incluye:</p>
+          <ul class="feats" data-feats aria-label="Qué incluye Basic"></ul>
         </article>
         <article class="pcard featured" data-col="2">
-          <span class="ribbon">Recomendado</span><h4>Impulso</h4>
+          <span class="ribbon">Recomendado</span><h4>Pro</h4>
           <p class="pdesc">Para sumar Messenger, avisos al equipo y conectar tu tienda o sistema.</p>
           <p class="pprice"><span>USD</span><b data-amount>99</b><small>/mes</small></p>
           <p class="pbilled" data-billed>Facturado por mes</p>
-          <button type="button" role="radio" class="cplan" data-price="9900" aria-checked="true" aria-label="Elegir el plan Impulso">Elegir Impulso</button>
-          <ul class="feats" data-feats aria-label="Qué incluye Impulso"></ul>
+          <p class="psave" data-save hidden></p>
+          <button type="button" role="radio" class="cplan" data-price="9900" aria-checked="true" aria-label="Elegir el plan Pro">Elegir Pro</button>
+          <p class="feats-from">Todo lo de <b>Basic</b>, más:</p>
+          <ul class="feats" data-feats aria-label="Qué suma Pro"></ul>
         </article>
         <article class="pcard" data-col="3">
-          <h4>Empresa</h4>
+          <h4>Ultimate</h4>
           <p class="pdesc">Para un equipo de ventas completo, con más integraciones y acompañamiento.</p>
           <p class="pprice"><span>USD</span><b data-amount>149</b><small>/mes</small></p>
           <p class="pbilled" data-billed>Facturado por mes</p>
-          <button type="button" role="radio" class="cplan" data-price="14900" aria-checked="false" tabindex="-1" aria-label="Elegir el plan Empresa">Elegir Empresa</button>
-          <ul class="feats" data-feats aria-label="Qué incluye Empresa"></ul>
+          <p class="psave" data-save hidden></p>
+          <button type="button" role="radio" class="cplan" data-price="14900" aria-checked="false" tabindex="-1" aria-label="Elegir el plan Ultimate">Elegir Ultimate</button>
+          <p class="feats-from">Todo lo de <b>Pro</b>, más:</p>
+          <ul class="feats" data-feats aria-label="Qué suma Ultimate"></ul>
         </article>
       </div>
       <details class="comparison">
         <summary>Comparar los tres planes</summary>
         <table id="plan-comparison">
           <caption class="sr-only">Funciones y disponibilidad por plan</caption>
-          <thead><tr><th scope="col">Función</th><th scope="col">Inicio</th><th scope="col">Impulso</th><th scope="col">Empresa</th></tr></thead>
+          <thead><tr><th scope="col">Función</th><th scope="col">Basic</th><th scope="col">Pro</th><th scope="col">Ultimate</th></tr></thead>
           <tbody>
             <tr><th scope="row"><span>Bandeja unificada con asistente de IA</span></th><td>Sí</td><td>Sí</td><td>Sí</td></tr>
             <tr><th scope="row"><span>Chat del sitio, Gmail y Outlook</span></th><td>Sí</td><td>Sí</td><td>Sí</td></tr>
             <tr><th scope="row"><span>WhatsApp e Instagram</span> <em class="soon-tag">En preparación</em></th><td>Sí</td><td>Sí</td><td>Sí</td></tr>
             <tr><th scope="row"><span>Usuarios y chats ilimitados</span></th><td>Sí</td><td>Sí</td><td>Sí</td></tr>
             <tr><th scope="row"><span>Equipo con roles y aprobación del dueño</span></th><td>Sí</td><td>Sí</td><td>Sí</td></tr>
-            <tr><th scope="row"><span>CRM con embudos y seguimientos</span> <em class="soon-tag">Próximamente</em></th><td>Sí</td><td>Sí</td><td>Sí</td></tr>
+            <tr><th scope="row"><span>CRM con embudos y seguimientos</span></th><td>Sí</td><td>Sí</td><td>Sí</td></tr>
             <tr><th scope="row"><span>Soporte por WhatsApp</span></th><td>Sí</td><td>Sí</td><td>Sí</td></tr>
             <tr><th scope="row"><span>Alta guiada</span></th><td>Sí</td><td data-unavailable><span aria-hidden="true">—</span><span class="sr-only">Sin incluir</span></td><td data-unavailable><span aria-hidden="true">—</span><span class="sr-only">Sin incluir</span></td></tr>
             <tr><th scope="row"><span>Soporte prioritario y alta asistida</span></th><td data-unavailable><span aria-hidden="true">—</span><span class="sr-only">Sin incluir</span></td><td>Sí</td><td>Sí</td></tr>
             <tr><th scope="row"><span>Llamada de configuración y 2 llamadas mensuales</span></th><td data-unavailable><span aria-hidden="true">—</span><span class="sr-only">Sin incluir</span></td><td data-unavailable><span aria-hidden="true">—</span><span class="sr-only">Sin incluir</span></td><td>Sí</td></tr>
             <tr><th scope="row"><span>Facebook Messenger</span></th><td data-unavailable><span aria-hidden="true">—</span><span class="sr-only">Sin incluir</span></td><td>Sí</td><td>Sí</td></tr>
             <tr><th scope="row"><span>Avisos al equipo por correo</span></th><td data-unavailable><span aria-hidden="true">—</span><span class="sr-only">Sin incluir</span></td><td>Sí</td><td>Sí</td></tr>
-            <tr><th scope="row"><span>Integraciones de tienda o sistema</span> <em class="soon-tag">Próximamente</em></th><td data-unavailable><span aria-hidden="true">—</span><span class="sr-only">Sin incluir</span></td><td>1</td><td>Hasta 2</td></tr>
-            <tr><th scope="row"><span>Agenda y recordatorios</span> <em class="soon-tag">Próximamente</em></th><td data-unavailable><span aria-hidden="true">—</span><span class="sr-only">Sin incluir</span></td><td>Sí</td><td>Sí</td></tr>
+            <tr><th scope="row"><span>Integraciones de tienda o sistema</span> <em class="soon-tag">Próximamente</em></th><td data-unavailable><span aria-hidden="true">—</span><span class="sr-only">Sin incluir</span></td><td data-feat="1 integración con tu tienda o sistema">1</td><td data-feat="Hasta 2 integraciones con tu tienda o sistema">Hasta 2</td></tr>
+            <tr><th scope="row"><span>Agenda con reservas y turnos</span></th><td data-unavailable><span aria-hidden="true">—</span><span class="sr-only">Sin incluir</span></td><td>Sí</td><td>Sí</td></tr>
             <tr><th scope="row"><span>Respuestas a comentarios</span> <em class="soon-tag">Próximamente</em></th><td data-unavailable><span aria-hidden="true">—</span><span class="sr-only">Sin incluir</span></td><td data-unavailable><span aria-hidden="true">—</span><span class="sr-only">Sin incluir</span></td><td>Sí</td></tr>
             <tr><th scope="row"><span>Campañas de envíos masivos</span> <em class="soon-tag">Próximamente</em></th><td data-unavailable><span aria-hidden="true">—</span><span class="sr-only">Sin incluir</span></td><td data-unavailable><span aria-hidden="true">—</span><span class="sr-only">Sin incluir</span></td><td>Sí</td></tr>
             <tr><th scope="row"><span>Meta Ads: de anuncios a ventas</span> <em class="soon-tag">En desarrollo</em></th><td data-unavailable><span aria-hidden="true">—</span><span class="sr-only">Sin incluir</span></td><td data-unavailable><span aria-hidden="true">—</span><span class="sr-only">Sin incluir</span></td><td>Sí</td></tr>
@@ -407,7 +413,7 @@
         </div>
         <div class="calc-result calc-receipt" aria-live="polite" aria-atomic="true">
           <dl>
-            <div><dt>Plan <b id="calc-plan-name">Impulso</b></dt><dd>USD <span id="calc-plan">99</span></dd></div>
+            <div><dt>Plan <b id="calc-plan-name">Pro</b></dt><dd>USD <span id="calc-plan">99</span></dd></div>
             <div><dt>IA: <span id="calc-n">800</span> conv. × USD 0,10</dt><dd>USD <span id="calc-ai">80</span></dd></div>
           </dl>
           <span class="calc-total-label">Total estimado por mes</span>
@@ -512,7 +518,7 @@
   </div>
 </footer>
 
-<script src="app.js?v=20261222d" defer></script>
+<script src="app.js?v=20261223a" defer></script>
 <!-- Chat real de COSELUN (IA, reservas y derivación al equipo). Código de instalación de Conexiones → Chat web. -->
 <script src="https://app.coselun.com.ar/api/web-chat/widget.js" data-installation="1bbcf1be-3e6e-4bda-94a0-98ee881942f6" data-api="https://app.coselun.com.ar" data-privacy-url="https://coselun.com.ar/privacidad.html" defer></script>
 </body>

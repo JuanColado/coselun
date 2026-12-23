@@ -424,6 +424,8 @@
   let countFrame = 0;
   let settleTimer = 0;
   let count = range.valueAsNumber;
+  const periodThumb = document.querySelector('.period-thumb');
+  const shownPrices = new Map();
 
   function planLabel(plan) {
     return plan.closest('.pcard').querySelector('h4').textContent;
@@ -449,12 +451,63 @@
     calcResult.removeAttribute('aria-busy');
   }
 
-  function updatePlans() {
+  // La pastilla oscura se desliza hasta la forma de pago elegida, también cuando los botones ocupan dos filas.
+  function movePeriodThumb() {
+    const box = activePeriod;
+    periodThumb.style.width = box.offsetWidth + 'px';
+    periodThumb.style.height = box.offsetHeight + 'px';
+    periodThumb.style.transform = 'translate(' + box.offsetLeft + 'px, ' + box.offsetTop + 'px)';
+    periodThumb.parentElement.classList.add('has-thumb');
+  }
+
+  function rollPrice(target, cents) {
+    const from = shownPrices.get(target);
+    shownPrices.set(target, cents);
+    const run = (target.dataset.run = String(Number(target.dataset.run || 0) + 1));
+    if (from === undefined || from === cents || motion.matches) {
+      target.textContent = money(cents);
+      return;
+    }
+    const startedAt = performance.now();
+    const step = now => {
+      if (target.dataset.run !== run) return;
+      const progress = Math.min(1, (now - startedAt) / 420);
+      const eased = 1 - (1 - progress) ** 3;
+      target.textContent = progress === 1 ? money(cents) : number.format(Math.round((from + (cents - from) * eased) / 100));
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+    setTimeout(() => { if (target.dataset.run === run) target.textContent = money(cents); }, 600);
+  }
+
+  function replay(element, name) {
+    element.classList.remove(name);
+    void element.offsetWidth;
+    element.classList.add(name);
+  }
+
+  function updatePlans(changedPeriod = false) {
     const months = monthsByPeriod[periods.indexOf(activePeriod)];
     planChoices.forEach((button, index) => {
       const card = planCards[index];
       const monthly = discountedCents(button.dataset.price);
-      card.querySelector('[data-amount]').textContent = money(monthly);
+      const saved = (Number(button.dataset.price) - monthly) * months;
+      const save = card.querySelector('[data-save]');
+      rollPrice(card.querySelector('[data-amount]'), monthly);
+      save.hidden = saved === 0;
+      if (saved) {
+        save.replaceChildren();
+        const before = document.createElement('s');
+        const amount = document.createElement('b');
+        before.textContent = 'USD ' + money(Number(button.dataset.price));
+        before.setAttribute('aria-label', 'Precio mensual sin descuento: USD ' + money(Number(button.dataset.price)));
+        amount.textContent = 'Ahorrás USD ' + money(saved) + (months === 12 ? ' al año' : ' cada ' + months + ' meses');
+        save.append(amount, before);
+      }
+      if (changedPeriod) {
+        card.style.setProperty('--turn', index * 60 + 'ms');
+        replay(card, 'is-turning');
+      }
       card.querySelector('[data-billed]').textContent = months === 1
         ? 'Facturado por mes'
         : 'USD ' + money(monthly * months) + ' cada ' + months + ' meses';
@@ -508,12 +561,14 @@
   function fillFeatures() {
     planCards.forEach((card, index) => {
       const column = index + 1;
-      const items = comparisonRows.filter(row => !row.cells[column].hasAttribute('data-unavailable')).map(row => {
+      // Cada plan muestra solo lo que agrega sobre el anterior; la tabla de abajo compara todo.
+      const items = comparisonRows.filter(row => {
+        const cell = row.cells[column];
+        return !cell.hasAttribute('data-unavailable') && (index === 0 || cell.textContent !== row.cells[column - 1].textContent);
+      }).map(row => {
         const [label, status] = row.cells[0].children;
-        const value = row.cells[column].textContent;
         const item = document.createElement('li');
-        item.append(label.textContent);
-        if (value !== 'Sí') item.append(' · ', value);
+        item.append(row.cells[column].dataset.feat || label.textContent);
         if (status) item.append(' ', status.cloneNode(true));
         return item;
       });
@@ -523,7 +578,8 @@
 
   bindChoices(periods, 'aria-checked', period => {
     activePeriod = period;
-    updatePlans();
+    movePeriodThumb();
+    updatePlans(true);
     updateCalculator();
   });
   bindChoices(planChoices, 'aria-checked', plan => {
@@ -546,5 +602,7 @@
   fillFeatures();
   updatePlans();
   updateCalculator(false);
+  movePeriodThumb();
+  new ResizeObserver(movePeriodThumb).observe(periodThumb.parentElement);
   root.classList.add('motion-ready');
 })();
