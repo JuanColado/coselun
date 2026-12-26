@@ -89,6 +89,12 @@
             <p>En la pantalla de ingreso, elegí <strong>Olvidé mi contraseña</strong> e ingresá tu correo. Abrí el enlace que recibas para elegir una contraseña nueva. El enlace vence a los 30 minutos y se usa una sola vez. Si el correo tarda, revisá Spam o Correo no deseado.</p>
           </div>
         </details>
+        <details id="fijar-accesos" data-aliases="menu barra lateral categorias pinear favoritos">
+          <summary>Elegir qué ves en la barra del costado</summary>
+          <div class="help-answer">
+            <p>La barra agrupa las pantallas por categoría. Tocá el nombre de una categoría para ver todas sus opciones y usá <strong>Fijar</strong> en las que más usás: quedan a la vista en la barra. Con la flecha abrís o cerrás cada grupo. La elección es de cada persona.</p>
+          </div>
+        </details>
       </section>
 
       <section class="help-group" id="equipo" aria-labelledby="equipo-titulo">
@@ -124,7 +130,7 @@
         <details id="gmail">
           <summary>Conectar Gmail</summary>
           <div class="help-answer">
-            <p>Entrá en <strong>Conexiones → Correo electrónico → Agregar correo → Google</strong>. Elegí la cuenta y autorizá la lectura en Google. Para enviar desde Chats, volvé al detalle y elegí <strong>Autorizar respuestas con Google</strong>.</p>
+            <p>Entrá en <strong>Conexiones → Agregar conexión → Correo electrónico → Google</strong>. Elegí la cuenta y autorizá la lectura en Google. Para enviar desde Chats, volvé al detalle y elegí <strong>Autorizar respuestas con Google</strong>.</p>
             <p class="help-callout">Si aparece <strong>«Google no verificó esta app»</strong>, la verificación de los permisos de Gmail sigue pendiente. Si participás del piloto, iniciaste el trámite desde el panel de COSELUN y confirmaste que estás en la pantalla de Google, podés elegir <strong>Configuración avanzada → Ir a coselun.com.ar</strong> si aparece esa opción. Revisá qué permisos estás por conceder. Si Google o tu organización bloquean la autorización, consultá con soporte.</p>
             <p><a href="https://support.google.com/cloud/answer/7454865?hl=es">Qué significa este aviso, según Google</a></p>
           </div>
@@ -132,7 +138,7 @@
         <details id="outlook" data-aliases="hotmail office 365">
           <summary>Conectar Outlook o Microsoft 365</summary>
           <div class="help-answer">
-            <p>Entrá en <strong>Conexiones → Correo electrónico → Agregar correo → Microsoft</strong>. Elegí la cuenta y autorizá la lectura en Microsoft. Para enviar desde Chats, abrí el detalle de la casilla y elegí <strong>Autorizar respuestas con Microsoft</strong>. Las respuestas salen desde la casilla que recibió el hilo.</p>
+            <p>Entrá en <strong>Conexiones → Agregar conexión → Correo electrónico → Microsoft</strong>. Elegí la cuenta y autorizá la lectura en Microsoft. Para enviar desde Chats, abrí el detalle de la casilla y elegí <strong>Autorizar respuestas con Microsoft</strong>. Las respuestas salen desde la casilla que recibió el hilo.</p>
           </div>
         </details>
         <details id="avisos-del-correo">
@@ -147,7 +153,7 @@
         <details id="facebook-instagram">
           <summary><span>Facebook e Instagram</span><span class="help-badge">En piloto</span></summary>
           <div class="help-answer">
-            <p>El dueño autoriza los permisos desde Meta. Si tu empresa participa del piloto, abrí <strong>Conexiones → Facebook</strong>, elegí la página y seleccioná <strong>Conectar también Instagram</strong> si el panel ofrece la cuenta vinculada.</p>
+            <p>El dueño autoriza los permisos desde Meta. Si tu empresa participa del piloto, abrí <strong>Conexiones → Agregar conexión → Facebook Messenger</strong>, elegí la página y seleccioná <strong>Conectar también Instagram</strong> si el panel ofrece la cuenta vinculada.</p>
             <p>Messenger ya se probó con envío y recepción en el piloto. En Instagram, la recepción de mensajes de cuentas externas sigue <strong>en preparación</strong>.</p>
           </div>
         </details>
@@ -155,10 +161,17 @@
           <summary>Instalar el chat en tu sitio web</summary>
           <div class="help-answer">
             <ol>
-              <li>En <strong>Conexiones → Sitio web</strong>, cargá la dirección del sitio y elegí <strong>Agregar sitio</strong>.</li>
+              <li>En <strong>Conexiones → Agregar conexión → Chat del sitio web</strong>, cargá la dirección del sitio y elegí <strong>Agregar sitio</strong>.</li>
               <li>Abrí <strong>Ver código para instalar el chat</strong> y copiá el código. Pedile a quien administra tu web que lo agregue en el HTML de las páginas donde querés mostrar el chat, antes de <code>&lt;/body&gt;</code>.</li>
               <li>Abrí tu sitio y mandá un mensaje de prueba. Buscalo en <strong>Chats</strong>.</li>
             </ol>
+          </div>
+        </details>
+        <details id="enlace-de-chat" data-aliases="qr sin pagina web instagram link compartir">
+          <summary>Tener un chat sin página web</summary>
+          <div class="help-answer">
+            <p>En <strong>Conexiones → Agregar conexión → Chat del sitio web</strong>, tocá <strong>Crear enlace de chat</strong>. El enlace abre directo tu chat y sirve para la biografía de Instagram o tu ficha de Google.</p>
+            <p>Con <strong>Descargar QR</strong> obtenés un código para imprimir y poner en el mostrador. Los mensajes llegan a <strong>Chats</strong>.</p>
           </div>
         </details>
         <details id="conectar-calendario">
@@ -183,7 +196,8 @@
         <details id="bandeja-asignacion-notas">
           <summary>Usar la bandeja, asignar chats y dejar notas</summary>
           <div class="help-answer">
-            <p><strong>Chats</strong> reúne las conversaciones de los canales conectados. Filtrá por <strong>Todas</strong>, <strong>Mis conversaciones</strong> o <strong>Sin asignar</strong>. En los hilos de correo conservás remitente, asunto e historial.</p>
+            <p><strong>Chats</strong> reúne las conversaciones de los canales conectados. Cada una muestra el logo de su canal y el tipo de consulta: reclamo, turno, pedido, posible cliente, consulta u otro. Si el tipo no es el correcto, tu equipo lo cambia desde la conversación.</p>
+            <p>Filtrá por tipo de consulta o por <strong>Todas</strong>, <strong>Mis conversaciones</strong> o <strong>Sin asignar</strong>. En los hilos de correo conservás remitente, asunto e historial.</p>
             <p>Abrí una conversación y elegí <strong>Tomar conversación</strong> o seleccioná a otra persona del equipo si tu rol lo permite. En el panel de detalle, usá <strong>Notas internas</strong> para dejar contexto. Solo las ve tu equipo.</p>
           </div>
         </details>
@@ -191,6 +205,13 @@
           <summary>Reconocer al Asistente IA y pasar el chat al equipo</summary>
           <div class="help-answer">
             <p>Las respuestas automáticas se identifican como <strong>Asistente IA</strong>. En el chat web, el visitante puede escribir «Quiero hablar con una persona» o aceptar la derivación cuando el asistente la ofrece. El equipo ve el pedido en Chats y puede tomar la conversación y responder.</p>
+          </div>
+        </details>
+        <details id="avisos-en-el-celular" data-aliases="notificaciones push telefono instalar app alerta">
+          <summary>Recibir avisos en el celular o la computadora</summary>
+          <div class="help-answer">
+            <p>Abrí el menú de tu perfil, elegí <strong>Avisos en este dispositivo</strong> y activalos. Podés recibir uno cuando un chat necesita una persona o con cada mensaje nuevo.</p>
+            <p>En iPhone, primero agregá COSELUN a la pantalla de inicio desde Safari, con <strong>Compartir → Agregar a inicio</strong>, y abrilo desde ese ícono.</p>
           </div>
         </details>
         <details id="cotizaciones" data-aliases="presupuesto pdf propuesta">
@@ -221,7 +242,31 @@
           <summary>Crear tareas y configurar seguimientos automáticos</summary>
           <div class="help-answer">
             <p>Creá una tarea desde la ficha, elegí responsable y vencimiento, y revisá los pendientes en <strong>Clientes → Tareas</strong>.</p>
-            <p>En la configuración de Clientes, <strong>Seguimientos automáticos</strong> puede crear tareas internas si un cliente no responde, una oportunidad queda quieta o después de una reunión. Los mensajes automáticos de seguimiento a clientes están <strong>en preparación</strong>.</p>
+            <p>En la configuración de Clientes, <strong>Seguimientos automáticos</strong> puede crear tareas internas si un cliente no responde, una oportunidad queda quieta o después de una reunión. Para que el mensaje le llegue solo al cliente, usá <strong>Seguimientos</strong>.</p>
+          </div>
+        </details>
+        <details id="seguimientos-a-clientes" data-aliases="silencio no responde no contesta volver a escribir postventa reseña opinión recompra dormidos inactivos">
+          <summary>Volver a escribirle a un cliente</summary>
+          <div class="help-answer">
+            <p>En <strong>Seguimientos</strong> tenés tres formas de hacerlo:</p>
+            <ul>
+              <li><strong>Para hoy:</strong> te proponemos a quién escribirle porque quedó dos días en silencio. Lo mandás, creás una tarea o lo dejás para mañana.</li>
+              <li><strong>Automáticos:</strong> los activa el dueño. Le escriben a quien consultó y no respondió, preguntan cómo le fue después de comprar o le recuerdan que estás.</li>
+              <li><strong>Clientes dormidos:</strong> preparamos un mensaje para cada uno, según lo que te consultó. Sale recién cuando lo aprobás.</li>
+            </ul>
+            <p>Los mensajes salen por correo desde tu casilla, o en el chat web cuando la persona vuelve. Se cortan solos si responde, compra, saca un turno o pide no recibir más, y no gastan conversaciones de tu plan. Las propuestas comerciales solo le llegan a quien te dio permiso en su ficha.</p>
+          </div>
+        </details>
+        <details id="venta-automatica" data-aliases="calificar calificación interesados preguntas leads embudo solo">
+          <summary>Que el asistente haga las preguntas de venta</summary>
+          <div class="help-answer">
+            <p>En <strong>Clientes → Configuración → Calificación de clientes</strong> elegís qué querés saber de cada interesado, por ejemplo qué necesita o para cuándo. Con <strong>El asistente pregunta y mueve las etapas solo</strong>, hace esas preguntas de a una después de responder una consulta.</p>
+            <ul>
+              <li>Las respuestas quedan en la ficha y no gastan conversaciones de IA.</li>
+              <li>La venta avanza sola en el embudo: contactado, calificado, propuesta al enviar una cotización y ganado cuando paga.</li>
+              <li>Si pasan 14 días sin novedades y no hay tareas pendientes, queda como perdida.</li>
+            </ul>
+            <p>No pregunta en reclamos, pedidos ni turnos, y deja de hacerlo si la persona no quiere contestar. Si tu equipo cambia una etapa a mano, se respeta. También podés escribir el mensaje final, por ejemplo con un enlace a tu agenda.</p>
           </div>
         </details>
         <details id="exportar-clientes" data-aliases="descargar planilla">
@@ -263,13 +308,14 @@
         <details id="gestionar-turno">
           <summary>Reprogramar o cancelar un turno</summary>
           <div class="help-answer">
-            <p>El equipo puede abrir un turno en <strong>Agenda → Turnos</strong> y elegir <strong>Reprogramar</strong> o <strong>Cancelar</strong>. Está en preparación la gestión por el cliente desde el chat o desde su enlace de turno.</p>
+            <p>El equipo puede abrir un turno en <strong>Agenda → Turnos</strong> y elegir <strong>Reprogramar</strong> o <strong>Cancelar</strong>.</p>
+            <p>Tu cliente también puede hacerlo: desde el enlace que recibe al reservar o pidiéndolo en el chat de tu web.</p>
           </div>
         </details>
         <details id="recordatorio-de-turno">
-          <summary><span>Enviar un recordatorio por correo</span><span class="help-badge">En preparación</span></summary>
+          <summary>Enviar un recordatorio por correo</summary>
           <div class="help-answer">
-            <p>El recordatorio por correo del día anterior también está en preparación. Se está probando para turnos confirmados con correo y con la opción <strong>Recordar por correo el día anterior</strong> activada.</p>
+            <p>Al editar un servicio en <strong>Agenda → Servicios</strong>, activá <strong>Recordar por correo el día anterior</strong>. El aviso sale para los turnos confirmados que tienen un correo cargado.</p>
           </div>
         </details>
       </section>
@@ -287,13 +333,14 @@
           <summary>Ver cuánto vende cada anuncio y recibir alertas</summary>
           <div class="help-answer">
             <p>Conectá tu cuenta de Meta, Google Ads o TikTok en <strong>Publicidad</strong>. COSELUN cruza el gasto de cada anuncio con las ventas reales de tu tienda y muestra el retorno y el costo por venta.</p>
+            <p>Arriba ves el resumen general y una tarjeta por campaña: cuánto gastó, cuánto le queda, qué retorno tuvo y cuántas consultas trajo. Las consultas las informa Meta; en Google y TikTok aparece una raya.</p>
             <p>Si un anuncio gasta sin vender, vende menos de lo que cuesta o rinde muy bien, aparece una alerta y el dueño recibe un resumen por correo una vez por día.</p>
           </div>
         </details>
         <details id="cobrar-con-mercado-pago" data-aliases="link de pago seña cobro">
           <summary>Cobrar con Mercado Pago desde el chat</summary>
           <div class="help-answer">
-            <p>Conectá tu cuenta en <strong>Integraciones → Cobros con Mercado Pago</strong>. En Chats aparece el botón <strong>Cobrar</strong>: escribís el concepto y el monto, y el enlace se agrega a tu respuesta. La plata va directo a tu cuenta.</p>
+            <p>Conectá tu cuenta en <strong>Integraciones → Agregar integración → Cobros con Mercado Pago</strong>. En Chats aparece el botón <strong>Cobrar</strong>: escribís el concepto y el monto, y el enlace se agrega a tu respuesta. La plata va directo a tu cuenta.</p>
             <p>En Agenda podés pedir una seña por servicio: cuando alguien reserva por el chat, el asistente agrega el enlace con el monto calculado a partir del precio que cargaste.</p>
           </div>
         </details>
@@ -304,23 +351,32 @@
           </div>
         </details>
         <details id="comprar-conversaciones" data-aliases="saldo recargar cupo extra consumo mensajes">
-          <summary>Saldo de IA: cómo funciona y cómo recargarlo</summary>
+          <summary>Conversaciones de IA: cupo mensual y adicionales</summary>
           <div class="help-answer">
-            <p>Los planes no incluyen conversaciones con IA: cada una se descuenta de tu saldo, a USD 0,10. La prueba gratis trae 100 conversaciones de regalo. Desde <strong>Plan y facturación</strong> recargás de a 50 y pagás con Mercado Pago; el saldo no vence. Cuando usás el 80 % del saldo, el dueño ve un aviso, y también podés pausar la IA en los canales que prefieras.</p>
+            <p>Al contratar tu plan elegís cuántas conversaciones con IA querés por mes, a USD 0,10 cada una. Las que pasan de 1.000 salen USD 0,08, y las que pasan de 5.000, USD 0,06. El cupo se reinicia cada mes, el día en que contrataste, y lo que no usás no pasa al siguiente. La prueba gratis trae 100 conversaciones de regalo.</p>
+            <p>Si te quedás corto, desde <strong>Plan y facturación</strong> comprás adicionales de a 50. Duran 90 días: las que pasan de 1.000 salen USD 0,09, y las que pasan de 5.000, USD 0,08. Cuando queda menos del 15 %, el dueño recibe un aviso, y también podés pausar la IA en los canales que prefieras.</p>
             <p>Una conversación es todo lo que la IA le responde a un mismo cliente, por un mismo canal, durante el mes, aunque te escriba varios días. Si una charla es excepcionalmente larga, puede descontar más de una, en proporción a lo que consume.</p>
           </div>
         </details>
         <details id="integraciones-y-api" data-aliases="google sheets planilla webhook zapier make api clave">
           <summary>Enviar datos a tus planillas o sistemas</summary>
           <div class="help-answer">
-            <p>En <strong>Integraciones</strong> podés enviar cada ficha nueva y cada turno a una planilla de Google o a cualquier sistema propio, con firma de seguridad.</p>
+            <p><strong>Integraciones</strong> muestra solo lo que ya usás. Para sumar otra, tocá <strong>Agregar integración</strong> y elegila de la lista.</p>
+            <p>Con <strong>Enviar datos a Google Sheets</strong> o <strong>Enviar datos a tu sistema</strong>, cada ficha nueva y cada turno llegan a tu planilla o a tu sistema, con firma de seguridad.</p>
             <p>En <strong>API</strong>, el dueño crea claves de acceso con permisos y vencimiento para consultar contactos y turnos desde otros sistemas, y puede revocarlas cuando quiera.</p>
           </div>
         </details>
         <details id="pedidos-de-la-tienda" data-aliases="estado envio seguimiento donde esta mi pedido">
           <summary>Que el asistente informe cómo va un pedido</summary>
           <div class="help-answer">
-            <p>Con una tienda conectada, entrá a <strong>Integraciones → Pedidos de tu tienda</strong> y tocá <strong>Activar</strong>. Cuando alguien pregunta por su compra en el chat de tu web, el asistente le pide el número de pedido y el correo que usó. Solo si coinciden informa el estado, el envío y el seguimiento.</p>
+            <p>Con una tienda conectada, entrá a <strong>Integraciones → Agregar integración → Pedidos de tu tienda</strong> y tocá <strong>Activar</strong>. Cuando alguien pregunta por su compra en el chat de tu web, el asistente le pide el número de pedido y el correo que usó. Solo si coinciden informa el estado, el envío y el seguimiento.</p>
+          </div>
+        </details>
+        <details id="vender-en-el-chat" data-aliases="compra envio andreani oca correo argentino checkout carrito">
+          <summary>Vender dentro del chat y cotizar el envío</summary>
+          <div class="help-answer">
+            <p>En <strong>Integraciones → Agregar integración → Vender dentro del chat</strong> activás la compra en el chat de tu web. El asistente arma el pedido y agrega el enlace de pago.</p>
+            <p>Ahí mismo cargás tu cuenta de Andreani, OCA o Correo Argentino para cotizar el envío, y con <strong>Probar cotización</strong> comprobás que funcione.</p>
           </div>
         </details>
         <details id="carritos-abandonados" data-aliases="compra sin terminar">
@@ -342,6 +398,12 @@
             <p>En <strong>Publicidad → Presupuesto del mes</strong>, el dueño fija el máximo por mes. COSELUN suma el gasto de todas las plataformas conectadas y avisa por correo al 80 % y al 100 %. No pausa las campañas: esa decisión es tuya.</p>
           </div>
         </details>
+        <details id="informe-mensual" data-aliases="agencia community manager pdf reporte cliente">
+          <summary>Descargar el informe mensual de un cliente</summary>
+          <div class="help-answer">
+            <p>Si manejás más de una empresa, en <strong>Panel de agencia → Informes mensuales</strong> elegís el mes y el cliente, sumás un comentario y descargás un PDF con anuncios, ventas y consultas. <strong>Descargar los de todos</strong> baja uno por cada cliente con actividad.</p>
+          </div>
+        </details>
         <details id="programar-publicaciones" data-aliases="post redes calendario">
           <summary>Programar publicaciones en Facebook e Instagram</summary>
           <div class="help-answer">
@@ -356,14 +418,21 @@
           <summary>Actualizar la documentación del asistente</summary>
           <div class="help-answer">
             <p>En <strong>Documentación</strong>, el dueño o administrador de tu empresa puede elegir <strong>Nuevo documento</strong> o editar uno existente. Cargá información aprobada, como horarios, precios o políticas, y elegí <strong>Guardar documento</strong>. Podés consultar el historial de versiones.</p>
-            <p>Solo la administración de COSELUN puede crear bots o cambiar sus instrucciones.</p>
+            <p>Las instrucciones generales del asistente las configura la administración de COSELUN.</p>
+          </div>
+        </details>
+        <details id="ensenar-respuestas" data-aliases="corregir entrenar bot no sabe contesta mal preguntas sin responder">
+          <summary>Enseñarle una respuesta al asistente</summary>
+          <div class="help-answer">
+            <p>En <strong>IA</strong>, <strong>Preguntas sin responder</strong> ordena lo que más te consultan y el asistente no supo contestar. Tocá <strong>Enseñar respuesta</strong>, escribila y aplicala: la usa desde ese momento.</p>
+            <p>El dueño puede dejar que un operador también lo entrene: en <strong>Equipo</strong>, abrí el menú de esa persona y elegí <strong>Permitir entrenar</strong>.</p>
           </div>
         </details>
         <details id="limite-de-ia" data-aliases="presupuesto gasto consumo costos">
-          <summary>Configurar el límite de gasto y pausar la IA</summary>
+          <summary>Ver el consumo de IA y pausarla por canal</summary>
           <div class="help-answer">
-            <p>La administración de COSELUN asigna el límite mensual en dólares antes de habilitar respuestas automáticas. Si se alcanza el límite, el equipo puede seguir atendiendo manualmente.</p>
-            <p>El dueño puede pausar las respuestas automáticas desde el detalle del canal cuando el control está disponible. La activación es explícita y depende de que el canal esté habilitado para IA.</p>
+            <p>En <strong>IA</strong> ves cuántas conversaciones usaste, cuántas te quedan y el consumo de cada canal. Todos los canales comparten el mismo saldo.</p>
+            <p>Para que la IA deje de contestar en un canal, apagá su interruptor en <strong>Consumo por canal</strong>. Los mensajes siguen llegando a Chats y tu equipo los responde. Lo volvés a prender cuando quieras.</p>
           </div>
         </details>
       </section>

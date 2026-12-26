@@ -417,8 +417,32 @@
   const totalAmount = document.getElementById('calc-total');
   const planAmount = document.getElementById('calc-plan');
   const advice = document.getElementById('calc-advice');
-  const EXTRA_CENTS = 10;   // USD 0,10 por conversación, descontada del saldo prepago
+  // Precio de cada conversación del cupo mensual, en centavos de dólar: hasta esa cantidad, ese precio.
+  const TIERS = [[1000, 10], [5000, 8], [Infinity, 6]];
+  const tierButtons = [...document.querySelectorAll('.calc-tiers [data-tier]')];
+  const eachAmount = document.getElementById('calc-each');
+  const savedNote = document.getElementById('calc-saved');
+  const unitPrice = new Intl.NumberFormat(t('es-AR', 'en-US', 'pt-BR'), { minimumFractionDigits: 2, maximumFractionDigits: 3 });
   const monthsByPeriod = [1, 3, 6, 12];
+
+  // Pesos al dólar del día: el mismo valor que usa el panel para cobrar. Si no se puede leer, quedan solo los dólares.
+  let pesosPerDollar = 0;
+  const wholePesos = new Intl.NumberFormat(t('es-AR', 'en-US', 'pt-BR'), { maximumFractionDigits: 0 });
+
+  function showPesos(target, cents, suffix = '') {
+    target.hidden = !pesosPerDollar;
+    if (pesosPerDollar) target.textContent = t('$ ', 'ARS ', 'ARS ') + wholePesos.format(cents * pesosPerDollar / 100) + t(' en pesos', '', '') + suffix;
+  }
+
+  function loadDollar() {
+    fetch('https://app.coselun.com.ar/api/dollar').then(response => response.ok ? response.json() : {}).then(rate => {
+      if (!(rate.usd_ars > 0)) return;
+      pesosPerDollar = rate.usd_ars;
+      document.querySelectorAll('[data-pesos-cents]').forEach(item => showPesos(item, Number(item.dataset.pesosCents)));
+      updatePlans();
+      updateCalculator(false);
+    }).catch(() => {});
+  }
 
   let activePeriod = periods.find(button => button.getAttribute('aria-checked') === 'true');
   let activePlan = planChoices.find(button => button.getAttribute('aria-checked') === 'true');
@@ -442,8 +466,32 @@
     updateCalculator();
   }
 
+  function fillRange(bar, value) {
+    bar.style.setProperty('--range-fill', Math.min(value, Number(bar.max)) / Number(bar.max) * 100 + '%');
+  }
+
   function discountedCents(price) {
     return Math.round(Number(price) * (100 - Number(activePeriod.dataset.off)) / 100);
+  }
+
+  function usageCents(amount) {
+    let total = 0, start = 0;
+    for (const [upTo, cents] of TIERS) {
+      total += Math.max(0, Math.min(amount, upTo) - start) * cents;
+      start = upTo;
+    }
+    return total;
+  }
+
+  function volumeAdvice(tier) {
+    if (count === 0) return t('Sin conversaciones con IA pagás solo el plan.', 'Without AI conversations you only pay for the plan.', 'Sem conversas com IA você paga só o plano.');
+    if (tier === 2) return t('Ya tenés el mejor precio por conversación.', 'You already have the best price per conversation.', 'Você já tem o melhor preço por conversa.');
+    const missing = number.format(TIERS[tier][0] - count);
+    const next = 'USD ' + unitPrice.format(TIERS[tier + 1][1] / 100);
+    if (TIERS[tier][0] === count) return t('Desde la próxima conversación, cada una sale ' + next + '.', 'From the next conversation on, each one costs ' + next + '.', 'A partir da próxima conversa, cada uma sai por ' + next + '.');
+    return t('Con ' + missing + ' más llegás al próximo tramo: desde ahí, cada una sale ' + next + '.',
+      missing + ' more and you reach the next tier: from there, each one costs ' + next + '.',
+      'Com mais ' + missing + ' você chega à próxima faixa: a partir daí, cada uma sai por ' + next + '.');
   }
 
   function finishUsage() {
@@ -497,6 +545,7 @@
       const saved = (Number(button.dataset.price) - monthly) * months;
       const save = card.querySelector('[data-save]');
       rollPrice(card.querySelector('[data-amount]'), monthly);
+      showPesos(card.querySelector('[data-pesos]'), monthly, t(' por mes', ' a month', ' por mês'));
       save.hidden = saved === 0;
       if (saved) {
         save.replaceChildren();
@@ -520,8 +569,10 @@
 
   function updateCalculator(animate = true) {
     const subscription = discountedCents(activePlan.dataset.price);
-    // Los planes no incluyen conversaciones: todas salen del saldo prepago, al mismo precio en cualquier plan.
-    const usage = count * EXTRA_CENTS;
+    // Las conversaciones por mes se suman al plan, al mismo precio en cualquiera.
+    const usage = usageCents(count);
+    const tier = TIERS.findIndex(([upTo]) => count <= upTo);
+    const saved = count * TIERS[0][1] - usage;
     targetUsage = usage;
     const start = displayedUsage;
     cancelAnimationFrame(countFrame);
@@ -529,12 +580,22 @@
     calcResult.setAttribute('aria-busy', 'true');
     countDetail.textContent = number.format(count);
     planAmount.textContent = money(subscription);
-    advice.textContent = count === 0
-      ? t('Sin conversaciones con IA pagás solo el plan.', 'Without AI conversations you only pay for the plan.', 'Sem conversas com IA você paga só o plano.')
-      : t('Las conversaciones cuestan lo mismo en cualquier plan: elegilo por las funciones que necesitás.', 'Conversations cost the same on every plan: choose yours by the features you need.', 'As conversas custam o mesmo em qualquer plano: escolha pelos recursos de que precisa.');
+    advice.textContent = volumeAdvice(tier);
+    eachAmount.textContent = unitPrice.format(count ? usage / count / 100 : TIERS[0][1] / 100);
+    const wasSaving = !savedNote.hidden;
+    savedNote.hidden = saved === 0;
+    savedNote.textContent = saved ? t('Ahorrás USD ', 'You save USD ', 'Você economiza USD ') + money(saved) + t(' por comprar en cantidad', ' by buying in volume', ' por comprar em quantidade') : '';
+    if (saved && !wasSaving && animate) replay(savedNote, 'is-new');
+    tierButtons.forEach((button, index) => {
+      button.setAttribute('aria-pressed', String(index === tier));
+      button.classList.toggle('is-reached', index < tier);
+    });
     planName.textContent = planLabel(activePlan);
     totalAmount.textContent = money(subscription + usage);
-    range.style.setProperty('--range-fill', (Math.min(count, Number(range.max)) - Number(range.min)) / (Number(range.max) - Number(range.min)) * 100 + '%');
+    showPesos(document.getElementById('calc-plan-pesos'), subscription);
+    showPesos(document.getElementById('calc-ai-pesos'), usage);
+    showPesos(document.getElementById('calc-total-pesos'), subscription + usage, t(' por mes', ' a month', ' por mês'));
+    fillRange(range, count);
 
     for (const button of quickChoices) {
       button.setAttribute('aria-pressed', String(Number(button.dataset.n) === count));
@@ -598,6 +659,9 @@
   for (const button of quickChoices) {
     button.addEventListener('click', () => setCount(button.dataset.n, 'quick'));
   }
+  for (const button of tierButtons) {
+    button.addEventListener('click', () => setCount(button.dataset.n, 'tier'));
+  }
   motion.addEventListener('change', event => {
     if (event.matches && countFrame) finishUsage();
   });
@@ -605,6 +669,7 @@
   fillFeatures();
   updatePlans();
   updateCalculator(false);
+  loadDollar();
   movePeriodThumb();
   new ResizeObserver(movePeriodThumb).observe(periodThumb.parentElement);
   root.classList.add('motion-ready');

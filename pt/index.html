@@ -18,7 +18,7 @@
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../fonts/Montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/InstrumentSerif-Italic-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../home.css?v=20261223e">
+  <link rel="stylesheet" href="../home.css?v=20261226a">
 </head>
 <body>
 <a class="skip" href="#contenido">Pular para o conteúdo</a>
@@ -357,6 +357,7 @@
           <h4>Basic</h4>
           <p class="pdesc">Para organizar o atendimento do seu site e do seu e-mail em uma só caixa de entrada.</p>
           <p class="pprice"><span>USD</span><b data-amount>49</b><small>/mês</small></p>
+          <p class="in-pesos" data-pesos hidden></p>
           <p class="pbilled" data-billed>Cobrado por mês</p>
           <p class="psave" data-save hidden></p>
           <button type="button" role="radio" class="cplan" data-price="4900" aria-checked="false" tabindex="-1" aria-label="Escolher o plano Basic">Escolher Basic</button>
@@ -367,6 +368,7 @@
           <span class="ribbon">Recomendado</span><h4>Pro</h4>
           <p class="pdesc">Para somar o Messenger, avisos à equipe e conectar sua loja ou sistema.</p>
           <p class="pprice"><span>USD</span><b data-amount>99</b><small>/mês</small></p>
+          <p class="in-pesos" data-pesos hidden></p>
           <p class="pbilled" data-billed>Cobrado por mês</p>
           <p class="psave" data-save hidden></p>
           <button type="button" role="radio" class="cplan" data-price="9900" aria-checked="true" aria-label="Escolher o plano Pro">Escolher Pro</button>
@@ -377,6 +379,7 @@
           <h4>Ultimate</h4>
           <p class="pdesc">Para uma equipe de vendas completa, com mais integrações e acompanhamento.</p>
           <p class="pprice"><span>USD</span><b data-amount>149</b><small>/mês</small></p>
+          <p class="in-pesos" data-pesos hidden></p>
           <p class="pbilled" data-billed>Cobrado por mês</p>
           <p class="psave" data-save hidden></p>
           <button type="button" role="radio" class="cplan" data-price="14900" aria-checked="false" tabindex="-1" aria-label="Escolher o plano Ultimate">Escolher Ultimate</button>
@@ -410,27 +413,34 @@
           </tbody>
         </table>
       </details>
-      <p class="fine plan-note">A assinatura não inclui conversas com IA: elas são pagas à parte, com um saldo que você recarrega quando quiser. Você começa com 14 dias de teste grátis, sem cartão e com USD 10 de saldo de presente (100 conversas).</p>
+      <p class="fine plan-note">Ao seu plano você soma as conversas com IA que quiser por mês. Você começa com 14 dias de teste grátis, sem cartão e com 100 conversas de presente.</p>
     </div>
     <div class="price-part ai-part" id="calculadora">
       <div class="ai-copy">
         <div class="part-title"><span class="part-num" aria-hidden="true">2</span><div><h3>Sua conta do mês</h3><p>Plano mais as conversas que a IA atender.</p></div></div>
-        <p class="ai-explain">Cada conversa com IA custa USD 0,10, em qualquer plano, e é descontada do seu saldo. Você recarrega de 50 em 50 conversas, o saldo não vence e você só paga o que usa. Mova a barra e veja sua conta na hora.</p>
+        <p class="ai-explain">Você escolhe quantas conversas quer por mês. Cada uma custa USD 0,10 em qualquer plano, e menos se contratar mais de 1.000. A cota reinicia todo mês e, se faltar, você soma adicionais que duram 90 dias.</p>
         <p class="calc-note"><b>O que é uma conversa?</b> Tudo o que a IA responde a um mesmo cliente, pelo mesmo canal, durante o mês, mesmo que sejam muitas mensagens ou em vários dias. Se a conversa ficar muito longa, pode descontar mais de uma, conforme o custo de respondê-la. Preços em dólares, cobrados em pesos argentinos pela cotação do Banco Nación. Não inclui impostos nem as tarifas de mensagens do WhatsApp da Meta.</p>
       </div>
       <div class="ai-calc">
         <label class="calc-count" for="calc-num"><span class="calc-count-label">Conversas com IA por mês</span><span class="calc-count-field"><input type="number" id="calc-num" class="calc-num" min="0" max="100000" step="50" value="800" inputmode="numeric"><span class="calc-count-unit" aria-hidden="true">por mês</span><svg class="calc-count-edit" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></svg></span><span class="calc-count-hint">Digite qualquer quantidade, até mais de 5.000.</span></label>
-        <input type="range" id="calc-range" min="0" max="5000" step="50" value="800" aria-label="Conversas com IA por mês (barra)">
+        <input type="range" class="calc-range" id="calc-range" min="0" max="5000" step="50" value="800" aria-label="Conversas com IA por mês (barra)">
         <div class="calc-quick" role="group" aria-label="Quantidades rápidas">
           <button type="button" data-n="300">300</button><button type="button" data-n="500">500</button><button type="button" data-n="1000">1.000</button><button type="button" data-n="1500">1.500</button><button type="button" data-n="2000">2.000</button><button type="button" data-n="3000">3.000</button><button type="button" data-n="5000">5.000</button>
         </div>
+        <div class="calc-tiers" role="group" aria-label="Preço de cada conversa conforme a quantidade">
+          <button type="button" data-tier="0" data-n="1000"><span>Até 1.000</span><b>USD 0,10</b><em class="in-pesos" data-pesos-cents="10" hidden></em><small>cada uma</small></button>
+          <button type="button" data-tier="1" data-n="5000"><span>1.001 a 5.000</span><b>USD 0,08</b><em class="in-pesos" data-pesos-cents="8" hidden></em><small>20 % menos</small></button>
+          <button type="button" data-tier="2" data-n="10000"><span>Mais de 5.000</span><b>USD 0,06</b><em class="in-pesos" data-pesos-cents="6" hidden></em><small>40 % menos</small></button>
+        </div>
         <div class="calc-result calc-receipt" aria-live="polite" aria-atomic="true">
           <dl>
-            <div><dt>Plano <b id="calc-plan-name">Pro</b></dt><dd>USD <span id="calc-plan">99</span></dd></div>
-            <div><dt>IA: <span id="calc-n">800</span> conv. × USD 0,10</dt><dd>USD <span id="calc-ai">80</span></dd></div>
+            <div><dt>Plano <b id="calc-plan-name">Pro</b></dt><dd>USD <span id="calc-plan">99</span><small class="in-pesos" id="calc-plan-pesos" hidden></small></dd></div>
+            <div><dt>IA: <span id="calc-n">800</span> conv. a USD <span id="calc-each">0,10</span></dt><dd>USD <span id="calc-ai">80</span><small class="in-pesos" id="calc-ai-pesos" hidden></small></dd></div>
           </dl>
           <span class="calc-total-label">Total estimado por mês</span>
           <p class="calc-total"><span>USD</span><b id="calc-total">179</b><small>/mês</small></p>
+          <p class="in-pesos" id="calc-total-pesos" hidden></p>
+          <p class="calc-saved" id="calc-saved" hidden></p>
           <p class="calc-hint" id="calc-advice"></p>
         </div>
         <a class="btn btn-gold" href="https://app.coselun.com.ar/registro">Criar minha conta grátis <span aria-hidden="true">→</span></a>
@@ -488,7 +498,7 @@
     </div>
     <div class="faq-list">
       <details><summary>Preciso saber programar?</summary><p>Não. Trabalhamos com você nas informações, no tom de atendimento e nas regras do assistente. A configuração técnica fica por nossa conta.</p></details>
-      <details><summary>O que é o consumo de IA?</summary><p>É o custo de o assistente ler e responder cada conversa. É pago à parte da assinatura, com um saldo pré-pago a USD 0,10 por conversa. Avisamos quando estiver acabando e você pode recarregar ou pausar a IA nos canais que escolher.</p></details>
+      <details><summary>O que é o consumo de IA?</summary><p>É o custo de o assistente ler e responder cada conversa. Você escolhe quantas quer por mês, a USD 0,10 cada uma ou menos por quantidade, e elas são cobradas junto com o seu plano. A cota reinicia todo mês e o que não usar não passa para o seguinte. Se acabarem antes, você compra adicionais que duram 90 dias. Avisamos quando restarem poucas e você pode pausar a IA nos canais que escolher.</p></details>
       <details><summary>Posso usar só a caixa de entrada, sem IA?</summary><p>Sim. Você pode usar a caixa de entrada unificada sem o assistente; nesse caso não há consumo de IA.</p></details>
       <details><summary>O assistente substitui minha equipe?</summary><p>Não. É um apoio para as perguntas que se repetem. Quando não tem a informação, pergunta se a pessoa quer falar com a sua equipe, e para de responder quando alguém assume a conversa.</p></details>
       <details><summary>Posso adicionar minha equipe?</summary><p>Sim, sem limite de usuários. Na seção da equipe você convida administradores e atendentes por e-mail. Cada um vê só o que precisa, e as exclusões importantes esperam a aprovação do dono.</p></details>
@@ -531,7 +541,7 @@
   </div>
 </footer>
 
-<script src="../app.js?v=20261223e" defer></script>
+<script src="../app.js?v=20261226a" defer></script>
 <!-- Chat real de COSELUN (IA, reservas y derivación al equipo). Código de instalación de Conexiones → Chat web. -->
 <script src="https://app.coselun.com.ar/api/web-chat/widget.js" data-installation="1bbcf1be-3e6e-4bda-94a0-98ee881942f6" data-api="https://app.coselun.com.ar" data-privacy-url="https://coselun.com.ar/privacidad.html" defer></script>
 </body>
