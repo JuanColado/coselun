@@ -17,7 +17,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/Montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/InstrumentSerif-Italic-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="home.css?v=20261226a">
+  <link rel="stylesheet" href="home.css?v=20261226b">
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -428,16 +428,16 @@
         </div>
         <div class="calc-tiers" role="group" aria-label="Precio de cada conversación según la cantidad">
           <button type="button" data-tier="0" data-n="1000"><span>Hasta 1.000</span><b>USD 0,10</b><em class="in-pesos" data-pesos-cents="10" hidden></em><small>cada una</small></button>
-          <button type="button" data-tier="1" data-n="5000"><span>1.001 a 5.000</span><b>USD 0,08</b><em class="in-pesos" data-pesos-cents="8" hidden></em><small>20 % menos</small></button>
-          <button type="button" data-tier="2" data-n="10000"><span>Más de 5.000</span><b>USD 0,06</b><em class="in-pesos" data-pesos-cents="6" hidden></em><small>40 % menos</small></button>
+          <button type="button" data-tier="1" data-n="5000"><span>1.001 a 5.000</span><b><s class="was">USD 0,10</s> USD 0,08</b><em class="in-pesos" data-pesos-cents="8" hidden></em><small>20 % menos</small></button>
+          <button type="button" data-tier="2" data-n="10000"><span>Más de 5.000</span><b><s class="was">USD 0,10</s> USD 0,06</b><em class="in-pesos" data-pesos-cents="6" hidden></em><small>40 % menos</small></button>
         </div>
         <div class="calc-result calc-receipt" aria-live="polite" aria-atomic="true">
           <dl>
-            <div><dt>Plan <b id="calc-plan-name">Pro</b></dt><dd>USD <span id="calc-plan">99</span><small class="in-pesos" id="calc-plan-pesos" hidden></small></dd></div>
-            <div><dt>IA: <span id="calc-n">800</span> conv. a USD <span id="calc-each">0,10</span></dt><dd>USD <span id="calc-ai">80</span><small class="in-pesos" id="calc-ai-pesos" hidden></small></dd></div>
+            <div><dt>Plan <b id="calc-plan-name">Pro</b></dt><dd><s class="was" id="calc-plan-was" hidden></s> USD <span id="calc-plan">99</span><small class="in-pesos" id="calc-plan-pesos" hidden></small></dd></div>
+            <div><dt>IA: <span id="calc-n">800</span> conv. a USD <span id="calc-each">0,10</span></dt><dd><s class="was" id="calc-ai-was" hidden></s> USD <span id="calc-ai">80</span><small class="in-pesos" id="calc-ai-pesos" hidden></small></dd></div>
           </dl>
           <span class="calc-total-label">Total estimado por mes</span>
-          <p class="calc-total"><span>USD</span><b id="calc-total">179</b><small>/mes</small></p>
+          <p class="calc-total"><s class="was" id="calc-total-was" hidden></s><span>USD</span><b id="calc-total">179</b><small>/mes</small></p>
           <p class="in-pesos" id="calc-total-pesos" hidden></p>
           <p class="calc-saved" id="calc-saved" hidden></p>
           <p class="calc-hint" id="calc-advice"></p>
@@ -540,7 +540,7 @@
   </div>
 </footer>
 
-<script src="app.js?v=20261226a" defer></script>
+<script src="app.js?v=20261226b" defer></script>
 <!-- Chat real de COSELUN (IA, reservas y derivación al equipo). Código de instalación de Conexiones → Chat web. -->
 <script src="https://app.coselun.com.ar/api/web-chat/widget.js" data-installation="1bbcf1be-3e6e-4bda-94a0-98ee881942f6" data-api="https://app.coselun.com.ar" data-privacy-url="https://coselun.com.ar/privacidad.html" defer></script>
 </body>

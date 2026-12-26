@@ -434,6 +434,13 @@
     if (pesosPerDollar) target.textContent = t('$ ', 'ARS ', 'ARS ') + wholePesos.format(cents * pesosPerDollar / 100) + t(' en pesos', '', '') + suffix;
   }
 
+  // Precio sin descuento, tachado al lado del que se paga.
+  function showWas(id, full, current) {
+    const target = document.getElementById(id);
+    target.hidden = full <= current;
+    target.textContent = target.hidden ? '' : 'USD ' + money(full);
+  }
+
   function loadDollar() {
     fetch('https://app.coselun.com.ar/api/dollar').then(response => response.ok ? response.json() : {}).then(rate => {
       if (!(rate.usd_ars > 0)) return;
@@ -592,6 +599,10 @@
     });
     planName.textContent = planLabel(activePlan);
     totalAmount.textContent = money(subscription + usage);
+    const fullPlan = Number(activePlan.dataset.price), fullUsage = count * TIERS[0][1];
+    showWas('calc-plan-was', fullPlan, subscription);
+    showWas('calc-ai-was', fullUsage, usage);
+    showWas('calc-total-was', fullPlan + fullUsage, subscription + usage);
     showPesos(document.getElementById('calc-plan-pesos'), subscription);
     showPesos(document.getElementById('calc-ai-pesos'), usage);
     showPesos(document.getElementById('calc-total-pesos'), subscription + usage, t(' por mes', ' a month', ' por mês'));
