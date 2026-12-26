@@ -79,7 +79,7 @@
   if ('IntersectionObserver' in window) {
     const revealGroups = [
       '.section .head', '.stack', '.day-card', '.demo-tabs', '.phone',
-      '.path .stop', '.ledger', '.control-list > li',
+      '.path .stop', '.ledger', '.areas', '.conn-grid li', '.facts li', '.proof', '.control-list > li',
       '.faq-list > details', '.cta-inner'
     ];
     const revealObserver = new IntersectionObserver(entries => {
@@ -288,6 +288,71 @@
       answer: t('No tengo información sobre pedidos especiales. ¿Querés hablar con una persona del equipo?', "I don't have information about custom orders. Would you like to talk to someone on our team?", 'Não tenho informações sobre pedidos especiais. Quer falar com uma pessoa da equipe?')
     }
   };
+  // Áreas de funciones: una por vez. Sin JavaScript quedan todas a la vista.
+  const areas = document.getElementById('areas');
+  const areaTabs = [...areas.querySelectorAll('.area-tab')];
+  let areasSeen = false;
+
+  // Cuenta desde cero hasta el número escrito en la página, con su mismo formato.
+  function countUp(element, delay = 0) {
+    const final = element.dataset.final || (element.dataset.final = element.textContent);
+    const digits = final.match(/\d[\d.,]*/);
+    if (!digits || motion.matches) return;
+    const goal = Number(digits[0].replace(/\D/g, ''));
+    const mark = digits[0].match(/[.,]/)?.[0] || '';
+    const run = element.countRun = (element.countRun || 0) + 1;
+    const start = performance.now() + delay;
+    element.textContent = final.replace(digits[0], '0');
+    const step = now => {
+      if (element.countRun !== run) return;
+      const progress = Math.min(1, Math.max(0, (now - start) / 1100));
+      const value = Math.round(goal * (1 - (1 - progress) ** 3));
+      element.textContent = progress === 1 ? final : final.replace(digits[0], String(value).replace(/\B(?=(\d{3})+$)/g, mark));
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  function playArea(panel) {
+    if (motion.matches) return;
+    panel.classList.remove('play', 'is-waiting');
+    void panel.offsetWidth;
+    panel.classList.add('play');
+    panel.querySelectorAll('[data-count]').forEach((element, index) => countUp(element, 200 + index * 180));
+  }
+
+  function showArea(tab) {
+    for (const item of areaTabs) {
+      const panel = document.getElementById(item.getAttribute('aria-controls'));
+      panel.classList.toggle('is-on', item === tab);
+      if (item !== tab) panel.classList.remove('play');
+      else if (areasSeen) playArea(panel);
+    }
+  }
+  for (const tab of areaTabs) {
+    const panel = document.getElementById(tab.getAttribute('aria-controls'));
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('aria-labelledby', tab.id);
+    panel.tabIndex = 0;
+  }
+  bindChoices(areaTabs, 'aria-selected', tab => {
+    areas.classList.add('is-moving');
+    showArea(tab);
+  });
+  showArea(areaTabs[0]);
+  areas.classList.add('is-ready');
+  if (!motion.matches) areas.querySelector('.area.is-on').classList.add('is-waiting');
+  for (const mini of areas.querySelectorAll('.area-mini')) {
+    whenVisible(mini, () => {
+      const panel = mini.closest('.area');
+      if (areasSeen || !panel.classList.contains('is-on')) return;
+      areasSeen = true;
+      playArea(panel);
+    }, 0.45);
+  }
+  for (const element of document.querySelectorAll('.facts [data-count]')) whenVisible(element, () => countUp(element), 1);
+  areas.querySelector('.area-tabs').hidden = false;
+
   const demoTabs = [...document.querySelectorAll('.demo-tab')];
   const phone = document.getElementById('demo-phone');
   const messages = document.getElementById('demo-msgs');
@@ -683,5 +748,56 @@
   loadDollar();
   movePeriodThumb();
   new ResizeObserver(movePeriodThumb).observe(periodThumb.parentElement);
-  root.classList.add('motion-ready');
+  // El menú marca la sección que se está leyendo.
+  if ('IntersectionObserver' in window) {
+    const links = new Map([...menu.querySelectorAll('a[href^="#"]')].map(link => [link.hash.slice(1), link]));
+    const spy = new IntersectionObserver(entries => {
+      for (const entry of entries) links.get(entry.target.id).classList.toggle('is-here', entry.isIntersecting);
+    }, { rootMargin: '-45% 0px -54% 0px' });
+    for (const id of links.keys()) spy.observe(document.getElementById(id));
+  }
+
+  // Con mouse: luz sobre las tarjetas, pantallas que se inclinan y botones que se acercan.
+  if (!motion.matches && matchMedia('(hover: hover)').matches) {
+    const cards = '.area, .conn-grid li, .day-card, .proof, .pcard, .control-list li, .faq-list details, .facts li';
+    const tilts = '.area-mini, .phone';
+    const magnets = '.btn-ink, .btn-gold';
+    let pointer = null;
+    let tilted = null;
+    let pulled = null;
+    const follow = () => {
+      const { target, clientX: x, clientY: y } = pointer;
+      pointer = null;
+      if (motion.matches || !(target instanceof Element)) return;
+      const card = target.closest(cards);
+      if (card) {
+        const box = card.getBoundingClientRect();
+        card.style.setProperty('--mx', x - box.left + 'px');
+        card.style.setProperty('--my', y - box.top + 'px');
+      }
+      const mini = target.closest(tilts);
+      if (tilted && tilted !== mini) tilted.style.transform = '';
+      if (mini) {
+        const box = mini.getBoundingClientRect();
+        const turn = (x - box.left) / box.width - 0.5;
+        const lean = (y - box.top) / box.height - 0.5;
+        mini.style.transform = `perspective(900px) rotateX(${(-lean * 5).toFixed(2)}deg) rotateY(${(turn * 6).toFixed(2)}deg)`;
+      }
+      tilted = mini;
+      const button = target.closest(magnets);
+      if (pulled && pulled !== button) pulled.style.translate = '';
+      if (button) {
+        const box = button.getBoundingClientRect();
+        button.style.translate = `${((x - box.left - box.width / 2) * 0.1).toFixed(1)}px ${((y - box.top - box.height / 2) * 0.16).toFixed(1)}px`;
+      }
+      pulled = button;
+    };
+    document.addEventListener('pointermove', event => {
+      if (event.pointerType !== 'mouse') return;
+      if (!pointer) requestAnimationFrame(follow);
+      pointer = event;
+    }, { passive: true });
+  }
+
+  root.classList.add('motion-ready', 'hero-live');
 })();
