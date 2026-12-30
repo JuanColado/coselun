@@ -60,8 +60,24 @@
 
   let scrollFrame = 0;
 
+  // El instalador del chat carga después de la portada. Conservamos el mismo
+  // botón, nombre accesible y foco, también cuando se abre o se cierra el chat.
+  function connectLauncher() {
+    const launcher = document.getElementById('jc-web-chat-root')?.shadowRoot?.querySelector('.launch');
+    if (!launcher) return;
+    launcher.part.add('coselun-launch');
+    nav.classList.add('has-launcher');
+    updateScroll();
+  }
+  if (document.readyState === 'complete') connectLauncher();
+  else document.addEventListener('DOMContentLoaded', connectLauncher, {once: true});
+
   function updateScroll() {
     scrollFrame = 0;
+    const travel = root.scrollHeight - root.clientHeight;
+    const progress = travel > 0 ? Math.min(1, Math.max(0, window.scrollY / travel)) : 0;
+    nav.style.setProperty('--reading', String(progress));
+    if (!motion.matches) root.style.setProperty('--ambient-y', Math.round(progress * 100) + '%');
     nav.classList.toggle('is-scrolled', window.scrollY > 10);
   }
 
@@ -71,10 +87,14 @@
 
   updateScroll();
   window.addEventListener('scroll', queueScroll, { passive: true });
+  window.addEventListener('resize', queueScroll);
+  if ('ResizeObserver' in window) new ResizeObserver(queueScroll).observe(document.body);
 
   // El contenido permanece visible si el navegador no ofrece observación.
   const path = document.querySelector('.path');
   whenVisible(path, () => path.classList.add('is-in'));
+  const signature = document.querySelector('.footer .brand');
+  if (signature) whenVisible(signature, () => signature.classList.add('signed'));
 
   if ('IntersectionObserver' in window) {
     const revealGroups = [
@@ -98,6 +118,10 @@
         revealObserver.observe(element);
       });
     }
+    const steps = new IntersectionObserver(entries => {
+      for (const entry of entries) entry.target.classList.toggle('in-focus', entry.isIntersecting);
+    }, {rootMargin: '-35% 0px -45% 0px'});
+    path.querySelectorAll('.stop').forEach(step => steps.observe(step));
   }
 
   const orbit = document.querySelector('.orbit-stage');
@@ -356,6 +380,43 @@
   const demoTabs = [...document.querySelectorAll('.demo-tab')];
   const phone = document.getElementById('demo-phone');
   const messages = document.getElementById('demo-msgs');
+  // Ejemplos locales. Cambiar de rubro no inicia una conversación ni llama a la IA.
+  const sectors = [
+    {label: t('Librería', 'Bookstore', 'Livraria'), examples},
+    {label: t('Indumentaria', 'Clothing', 'Moda'), examples: {
+      horarios: {question: t('¿Abren el sábado?', 'Open on Saturday?', 'Abrem no sábado?'),
+        answer: t('Sí, de 10 a 18. Podés probarte las prendas en el local.', 'Yes, from 10 to 6. You can try clothes on in the store.', 'Sim, das 10h às 18h. Pode experimentar as roupas na loja.')},
+      precios: {question: t('¿Precio del jean? ¿Hay talle 42?', 'How much are the jeans? Size 42?', 'Quanto custa o jeans? Tem 42?'),
+        answer: t('El jean cuesta $48.000. ¿Querés que consulte el talle 42 con el equipo?', 'The jeans cost $48. Should I ask the team about size 42?', 'O jeans custa R$ 180. Quer que eu consulte o tamanho 42 com a equipe?'), handoff:true},
+      persona: {question: t('¿Me lo pueden acortar?', 'Can you shorten it?', 'Vocês fazem a barra?'),
+        answer: t('No tengo confirmado el servicio de arreglos. ¿Querés que consulte?', 'I can check with the team about alterations. Would you like that?', 'Posso consultar a equipe sobre ajustes. Quer que eu pergunte?'), handoff:true}
+    }},
+    {label: t('Peluquería', 'Hair salon', 'Salão de beleza'), examples: {
+      horarios: {question: t('¿A qué hora abren?', 'When do you open?', 'Que horas abrem?'),
+        answer: t('Abrimos de martes a sábado a las 9. Atendemos con turno.', 'We open at 9 from Tuesday to Saturday, by appointment.', 'Abrimos às 9h de terça a sábado, com agendamento.')},
+      precios: {question: t('¿Cuánto cuesta el corte?', 'How much is a haircut?', 'Quanto custa o corte?'),
+        answer: t('El corte con lavado cuesta $18.000.', 'A haircut with shampoo costs $18.', 'O corte com lavagem custa R$ 90.')},
+      persona: {question: t('¿Tienen lugar hoy a las 17?', 'Can I book today at 5?', 'Tem horário hoje às 17h?'),
+        answer: t('Necesito confirmar el horario con el salón. ¿Te paso con el equipo?', 'I need to check availability with the salon. Shall I connect you?', 'Preciso confirmar com o salão. Quer falar com a equipe?'), handoff:true}
+    }}
+  ];
+  const sectorLabel = document.createElement('label');
+  sectorLabel.className = 'demo-sector';
+  sectorLabel.textContent = t('Negocio de ejemplo', 'Example business', 'Negócio de exemplo');
+  const sector = document.createElement('select');
+  sectors.forEach(({label}, index) => sector.add(new Option(label, String(index))));
+  sectorLabel.append(sector);
+  document.querySelector('.demo-tabs').before(sectorLabel);
+  const shopName = phone.querySelector('.phone-head strong');
+  function selectShop() {
+    shopName.textContent = sectors[sector.selectedIndex].label;
+    phone.querySelector('.av').textContent = shopName.textContent[0];
+  }
+  selectShop();
+  sector.addEventListener('change', () => {
+    selectShop();
+    playDemo(demoTabs.find(tab => tab.getAttribute('aria-selected') === 'true').dataset.example);
+  });
   let demoStarted = false;
   let demoTimer = 0;
   let pendingStep = null;
@@ -446,9 +507,9 @@
     clearTimeout(demoTimer);
     pendingStep = null;
     messages.replaceChildren();
-    const { question, answer } = examples[name];
+    const { question, answer, handoff } = sectors[sector.selectedIndex].examples[name];
     bubble('in', question);
-    reply(answer, name === 'persona' ? offerHandoff : undefined);
+    reply(answer, name === 'persona' || handoff ? offerHandoff : undefined);
   }
 
   bindChoices(demoTabs, 'aria-selected', tab => {
@@ -557,13 +618,17 @@
 
   function volumeAdvice(tier) {
     if (count === 0) return t('Sin conversaciones con IA pagás solo el plan.', 'Without AI conversations you only pay for the plan.', 'Sem conversas com IA você paga só o plano.');
-    if (tier === 2) return t('Ya tenés el mejor precio por conversación.', 'You already have the best price per conversation.', 'Você já tem o melhor preço por conversa.');
-    const missing = number.format(TIERS[tier][0] - count);
+    if (tier > 0) {
+      return TIERS.slice(0, tier + 1).map(([limit, cents], i) => {
+        const units = Math.min(count, limit) - (i ? TIERS[i - 1][0] : 0);
+        return number.format(units) + '\u00a0×\u00a0USD\u00a0' + unitPrice.format(cents / 100);
+      }).join(' + ');
+    }
+    const first = number.format(TIERS[tier][0] + 1);
     const next = 'USD ' + unitPrice.format(TIERS[tier + 1][1] / 100);
-    if (TIERS[tier][0] === count) return t('Desde la próxima conversación, cada una sale ' + next + '.', 'From the next conversation on, each one costs ' + next + '.', 'A partir da próxima conversa, cada uma sai por ' + next + '.');
-    return t('Con ' + missing + ' más llegás al próximo tramo: desde ahí, cada una sale ' + next + '.',
-      missing + ' more and you reach the next tier: from there, each one costs ' + next + '.',
-      'Com mais ' + missing + ' você chega à próxima faixa: a partir daí, cada uma sai por ' + next + '.');
+    return t('El próximo tramo empieza en la conversación ' + first + '. Cada una de ese tramo cuesta ' + next + '.',
+      'The next tier starts at conversation ' + first + '. Each conversation in that tier costs ' + next + '.',
+      'A próxima faixa começa na conversa ' + first + '. Cada conversa dessa faixa custa ' + next + '.');
   }
 
   function finishUsage() {
@@ -636,6 +701,16 @@
         ? t('Facturado por mes', 'Billed monthly', 'Cobrado por mês')
         : 'USD ' + money(monthly * months) + t(' cada ', ' every ', ' a cada ') + months + t(' meses', ' months', ' meses');
       card.classList.toggle('is-selected', button === activePlan);
+      const selected = button === activePlan;
+      const column = index + 1;
+      for (const row of comparisonRows) {
+        const cell = row.cells[column];
+        const differs = comparisonCell => comparisonCell.textContent.trim() !== cell.textContent.trim();
+        const different = [...row.cells].slice(1).some(differs);
+        cell.classList.toggle('compare-choice', selected);
+        cell.classList.toggle('compare-difference', selected && different);
+      }
+      document.querySelector('#plan-comparison thead tr').cells[column].classList.toggle('compare-choice', selected);
     });
   }
 
@@ -653,6 +728,7 @@
     countDetail.textContent = number.format(count);
     planAmount.textContent = money(subscription);
     advice.textContent = volumeAdvice(tier);
+    eachAmount.parentElement.hidden = count === 0;
     eachAmount.textContent = unitPrice.format(count ? usage / count / 100 : TIERS[0][1] / 100);
     const wasSaving = !savedNote.hidden;
     savedNote.hidden = saved === 0;

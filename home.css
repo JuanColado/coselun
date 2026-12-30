@@ -1072,6 +1072,12 @@ h3 { font-size: clamp(1.12rem, 2vw, 1.42rem); letter-spacing: -.035em; }
   border-radius: 50%;
   background: #f3dfb8;
 }
+/* El foco de teclado acompaña al botón, sin enmarcar toda la zona táctil. */
+@media (forced-colors: none) {
+  .calc-range:focus-visible { outline: none; --thumb-focus: 0 0 0 2px var(--ink), 0 0 0 4px var(--focus); }
+  .calc-range:focus-visible::-webkit-slider-thumb { box-shadow: var(--thumb-focus); }
+  .calc-range:focus-visible::-moz-range-thumb { box-shadow: var(--thumb-focus); }
+}
 .calc-quick { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 17px; }
 .calc-out .calc-quick button { background: #2d3241; color: var(--paper); border-color: #a3a0a2; }
 .calc-out .calc-quick button:hover, .calc-out .calc-quick button[aria-pressed="true"] { background: var(--brand-wash); color: var(--ink); }
@@ -1449,6 +1455,7 @@ body .contact-chat :is(button, a) { min-height: 44px; min-width: 44px; }
 .calc-receipt dl div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px dashed #4b4752; font-size: .86rem; color: #efe6d8; }
 .calc-receipt dt { margin: 0; } .calc-receipt dd { margin: 0; font-variant-numeric: tabular-nums; white-space: nowrap; color: #fffaf1; font-weight: 650; }
 .calc-receipt dt b { color: #e9cca0; }
+#calc-average:not([hidden]) { display: block; color: #d8d0c5; margin-top: 3px; font-size: .76rem; }
 #calc-advice:not(:empty) { margin-top: 8px; color: #f1d5a6; font-weight: 650; }
 .calc-trial { margin-top: 10px; text-align: center; }
 
@@ -1557,6 +1564,20 @@ body .contact-chat :is(button, a) { min-height: 44px; min-width: 44px; }
 .calc-tiers .was { font-size: .74rem; }
 .calc-receipt dd .was { margin-right: 4px; }
 .calc-total .was { flex-basis: 100%; font-size: 1.05rem; font-weight: 600; }
+.ai-calc { container-type: inline-size; }
+@container (max-width: 490px) {
+  .calc-tiers .was { display: none; }
+}
+@media (max-width: 480px) {
+  .calc-tiers button { grid-template-columns: minmax(0, 1fr) auto; padding: 10px; gap: 3px 6px; }
+  .calc-tiers span, .calc-tiers small { white-space: normal; }
+  .calc-receipt dd .was { display: block; margin-right: 0; }
+}
+@media (max-width: 390px) {
+  .calc-count-unit { display: none; }
+  .calc-num { font-size: 1.75rem; }
+  .calc-receipt dd .in-pesos { white-space: normal; }
+}
 
 /* Todo lo que hace COSELUN: seis áreas con su pantalla de ejemplo */
 .areas { display: grid; gap: 22px; }
@@ -1842,3 +1863,106 @@ body .contact-chat :is(button, a) { min-height: 44px; min-width: 44px; }
   .motion-ready .path.is-in .stop::before { transform-origin: top; animation-name: grow-y; }
 }
 .day-preview .day-bar img { width: 22px; height: 22px; padding: 3px; border-radius: 50%; background: var(--surface); object-fit: contain; }
+
+/* El acceso al chat tiene su propio espacio al recorrer la página. */
+@media (max-width: 1080px) {
+  .nav.has-launcher.is-scrolled { right: 54px; }
+  .nav.has-launcher.is-scrolled ~ #jc-web-chat-root::part(coselun-launch) {
+    top: 19px; right: 12px; bottom: auto; width: 44px; height: 44px;
+    justify-content: center; font-size: 0; gap: 0; padding: 0;
+  }
+}
+@media (max-width: 720px) {
+  .nav.has-launcher.is-scrolled ~ #jc-web-chat-root::part(coselun-launch) { top: 12px; }
+}
+@media (max-width: 600px) {
+  .nav.has-launcher.is-scrolled .brand span { display: none; }
+  .nav.has-launcher.is-scrolled .brand { min-width: 44px; justify-content: center; }
+}
+@media (min-width: 521px) and (max-width: 600px) {
+  .nav.has-launcher.is-scrolled .nav-login { display: none; }
+  .nav.has-launcher.is-scrolled .nav-login-menu:not(.nav-try-menu) { display: flex; }
+}
+.nav.is-scrolled::after {
+  content: ""; position: absolute; inset: calc(100% + 3px) auto auto 0;
+  width: 100vw; height: 2px; transform-origin: left; transform: scaleX(var(--reading, 0));
+  background: linear-gradient(90deg, var(--gold-deep), #e8c287);
+}
+.hero h1 .serif { position: relative; }
+.hero h1 .serif::after {
+  content: ""; position: absolute; left: 2%; right: 1%; bottom: -.18em; height: .12em;
+  border-top: 2px solid var(--gold-strong); border-radius: 50%; rotate: -.8deg;
+  opacity: .72; transform-origin: left;
+}
+@property --coselun-arc { syntax: "<angle>"; inherits: false; initial-value: 360deg; }
+@keyframes orbit-sign { from { --coselun-arc: 0deg; } to { --coselun-arc: 360deg; } }
+@keyframes nav-drop { from { opacity: .4; transform: translateY(-7px) scale(.985); } }
+@keyframes choice-press { 40% { scale: .95; } }
+@keyframes dawn { from { opacity: 0; translate: -8% 5%; } }
+@media (prefers-reduced-motion: no-preference) {
+  .nav .brand img {
+    mask-image: conic-gradient(from 55deg, black var(--coselun-arc, 360deg), transparent 0);
+    animation: orbit-sign .8s ease-in-out;
+  }
+  .hero { position: relative; isolation: isolate; }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(ellipse at 62% 21%, #fffcf0b3, transparent 52%);
+    animation: dawn 1.3s ease-out;
+  }
+  .hero h1 .serif::after { animation: grow-x .7s var(--ease-out) .25s backwards; }
+  .hero-actions .btn, .nav-lang a[aria-current], .cta-inner.is-in .btn { animation: message-in .32s var(--ease-out) backwards; }
+  .hero-actions .btn + .btn, .cta-inner.is-in .btn + .btn { animation-delay: .07s; }
+  .btn span[aria-hidden] { transition: translate .22s var(--ease-out); }
+  .btn:is(:hover,:focus-visible) span[aria-hidden] { translate: 3px; }
+  .nav.menu-open nav { transform-origin: top right; animation: nav-drop .2s var(--ease-out); }
+  .nav.menu-open nav a { animation: message-in .22s var(--ease-out) backwards; }
+  .nav.menu-open nav a:nth-child(n+3) { animation-delay: 35ms; }
+  .nav.menu-open nav a:nth-child(n+5) { animation-delay: 70ms; }
+  .area-tab[aria-selected="true"] svg, .demo-tab[aria-selected="true"] strong::before,
+  .calc-quick button[aria-pressed="true"], .pcard.is-selected .cplan { animation: choice-press .28s ease-out; }
+  .calc-tiers button[aria-pressed="true"] b { animation: message-in .24s var(--ease-out); }
+  .path .stop-n { transition: box-shadow .3s; }
+  .path .stop:is(:hover,:focus-within) .stop-n { box-shadow: 0 0 0 6px #cca56942; }
+}
+@media (max-width: 800px) and (prefers-reduced-motion: no-preference) {
+  .path .in-focus .stop-n { box-shadow: 0 0 0 6px #cca56942; }
+}
+
+.demo-sector {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px;
+  margin: 22px 0 14px; font-size: .85rem; color: #efd3a2; font-weight: 650;
+}
+.demo-sector select {
+  flex: 1 1 175px; max-width: 100%; min-height: 46px; padding: 8px 12px;
+  border: 1px solid #ac926a; border-radius: 16px; background: #25252f;
+  color: #fffaf1; font: inherit; font-size: 1rem;
+}
+.demo-sector + .demo-tabs { margin-top: 0; }
+.comparison .compare-choice { background: #f5e7ce8c; }
+.comparison thead .compare-choice { background: var(--ink); color: #ffedcb; }
+.comparison .compare-difference { font-weight: 750; background: #f1d9b0; color: #39270e; }
+@media (prefers-reduced-motion: no-preference) {
+  .footer .signed img {
+    mask-image: conic-gradient(from 55deg,black var(--coselun-arc,360deg),transparent 0);
+    animation: orbit-sign .9s ease-in-out;
+  }
+  .section.tint {
+    background-image: radial-gradient(ellipse at 82% var(--ambient-y,0%),#ead4ad5c,transparent 56%);
+    background-size: 100% 100%;
+  }
+  .pcard.is-selected:not(:hover) { transform: translateY(-3px); }
+  .comparison td, .comparison th { transition: background-color .22s ease-out,color .22s ease-out; }
+  .comparison[open] table, .area.is-on .area-head { animation: message-in .28s var(--ease-out); }
+  .phone-msgs .system { animation: nav-drop .32s var(--ease-out); }
+  .hero-actions a[href$="/registro"]:active, .nav a[href$="/registro"]:active,
+  .btn[href$="/registro"]:active { scale: .97; filter: brightness(1.12); }
+  @supports (interpolate-size: allow-keywords) {
+    .faq-list details { interpolate-size: allow-keywords; }
+    .faq-list details::details-content {
+      height: 0; overflow: clip;
+      transition: height .25s var(--ease-out),content-visibility .25s allow-discrete;
+    }
+    .faq-list details[open]::details-content { height: auto; }
+  }
+}

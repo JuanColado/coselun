@@ -17,7 +17,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/Montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/InstrumentSerif-Italic-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="home.css?v=20261226e">
+  <link rel="stylesheet" href="home.css?v=20261230n">
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -541,24 +541,24 @@
     <div class="price-part ai-part" id="calculadora">
       <div class="ai-copy">
         <div class="part-title"><span class="part-num" aria-hidden="true">2</span><div><h3>Tu cuenta del mes</h3><p>Plan más las conversaciones que use la IA.</p></div></div>
-        <p class="ai-explain">Elegís cuántas conversaciones querés por mes. Cada una cuesta USD 0,10 en cualquier plan, y menos si contratás más de 1.000. El cupo se reinicia cada mes, y si te quedás corto sumás adicionales que duran 90 días.</p>
+        <p class="ai-explain">Elegí cuántas conversaciones con IA querés por mes. En todos los planes, cada precio se aplica solo a las conversaciones de ese tramo. Al pasar al siguiente, las anteriores mantienen su precio.</p>
         <p class="calc-note"><b>¿Qué es una conversación?</b> Todo lo que la IA le responde a un mismo cliente, por un mismo canal, durante el mes, aunque sean muchos mensajes o te escriba varios días. Si la charla se vuelve muy larga, puede descontar más de una, según lo que cuesta responderla. Precios en dólares, cobrados en pesos al tipo de cambio del Banco Nación. No incluye impuestos ni los cargos de mensajería de WhatsApp de Meta.</p>
       </div>
       <div class="ai-calc">
-        <label class="calc-count" for="calc-num"><span class="calc-count-label">Conversaciones con IA por mes</span><span class="calc-count-field"><input type="number" id="calc-num" class="calc-num" min="0" max="100000" step="50" value="800" inputmode="numeric"><span class="calc-count-unit" aria-hidden="true">por mes</span><svg class="calc-count-edit" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></svg></span><span class="calc-count-hint">Escribí cualquier cantidad, también más de 5.000.</span></label>
+        <label class="calc-count" for="calc-num"><span class="calc-count-label">Conversaciones con IA por mes</span><span class="calc-count-field"><input type="number" id="calc-num" class="calc-num" min="0" max="100000" step="50" value="800" inputmode="numeric"><span class="calc-count-unit" aria-hidden="true">por mes</span><svg class="calc-count-edit" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></svg></span><span class="calc-count-hint">Elegí de a 50. El cupo se renueva cada mes y no se acumula.</span></label>
         <input type="range" class="calc-range" id="calc-range" min="0" max="5000" step="50" value="800" aria-label="Conversaciones con IA por mes (barra)">
         <div class="calc-quick" role="group" aria-label="Cantidades rápidas">
           <button type="button" data-n="300">300</button><button type="button" data-n="500">500</button><button type="button" data-n="1000">1.000</button><button type="button" data-n="1500">1.500</button><button type="button" data-n="2000">2.000</button><button type="button" data-n="3000">3.000</button><button type="button" data-n="5000">5.000</button>
         </div>
-        <div class="calc-tiers" role="group" aria-label="Precio de cada conversación según la cantidad">
-          <button type="button" data-tier="0" data-n="1000"><span>Hasta 1.000</span><b>USD 0,10</b><em class="in-pesos" data-pesos-cents="10" hidden></em><small>cada una</small></button>
-          <button type="button" data-tier="1" data-n="5000"><span>1.001 a 5.000</span><b><s class="was">USD 0,10</s> USD 0,08</b><em class="in-pesos" data-pesos-cents="8" hidden></em><small>20 % menos</small></button>
-          <button type="button" data-tier="2" data-n="10000"><span>Más de 5.000</span><b><s class="was">USD 0,10</s> USD 0,06</b><em class="in-pesos" data-pesos-cents="6" hidden></em><small>40 % menos</small></button>
+        <div class="calc-tiers" role="group" aria-label="Precio por conversación en cada tramo">
+          <button type="button" data-tier="0" data-n="1000"><span>Primeras 1.000</span><b>USD 0,10</b><em class="in-pesos" data-pesos-cents="10" hidden></em><small>cada una</small></button>
+          <button type="button" data-tier="1" data-n="5000"><span>Siguientes 4.000</span><b><s class="was">USD 0,10</s> USD 0,08</b><em class="in-pesos" data-pesos-cents="8" hidden></em><small>20 % menos</small></button>
+          <button type="button" data-tier="2" data-n="10000"><span>Desde la 5.001</span><b><s class="was">USD 0,10</s> USD 0,06</b><em class="in-pesos" data-pesos-cents="6" hidden></em><small>40 % menos</small></button>
         </div>
         <div class="calc-result calc-receipt" aria-live="polite" aria-atomic="true">
           <dl>
             <div><dt>Plan <b id="calc-plan-name">Pro</b></dt><dd><s class="was" id="calc-plan-was" hidden></s> USD <span id="calc-plan">99</span><small class="in-pesos" id="calc-plan-pesos" hidden></small></dd></div>
-            <div><dt>IA: <span id="calc-n">800</span> conv. a USD <span id="calc-each">0,10</span></dt><dd><s class="was" id="calc-ai-was" hidden></s> USD <span id="calc-ai">80</span><small class="in-pesos" id="calc-ai-pesos" hidden></small></dd></div>
+            <div><dt>IA: <span id="calc-n">800</span> conv. <small id="calc-average">Promedio USD <span id="calc-each">0,10</span></small></dt><dd><s class="was" id="calc-ai-was" hidden></s> USD <span id="calc-ai">80</span><small class="in-pesos" id="calc-ai-pesos" hidden></small></dd></div>
           </dl>
           <span class="calc-total-label">Total estimado por mes</span>
           <p class="calc-total"><s class="was" id="calc-total-was" hidden></s><span>USD</span><b id="calc-total">179</b><small>/mes</small></p>
@@ -622,7 +622,7 @@
     </div>
     <div class="faq-list">
       <details><summary>¿Necesito saber programar?</summary><p>No. Trabajamos con vos en la información, el tono de atención y las reglas del asistente. La configuración técnica queda de nuestro lado.</p></details>
-      <details><summary>¿Qué es el consumo de IA?</summary><p>Es lo que cuesta que el asistente lea y responda cada conversación. Elegís cuántas querés por mes, a USD 0,10 cada una o menos por cantidad, y se cobran junto con tu plan. El cupo se reinicia cada mes y lo que no usás no pasa al siguiente. Si se terminan antes, comprás adicionales que duran 90 días. Te avisamos cuando quedan pocas y podés pausar la IA en los canales que elijas.</p></details>
+      <details><summary>¿Qué es el consumo de IA?</summary><p>El cupo de IA se cobra junto con el plan. Las primeras 1.000 conversaciones del mes cuestan USD 0,10 cada una, las siguientes 4.000 cuestan USD 0,08 cada una y desde la 5.001 pagás USD 0,06 por cada una más. Por ejemplo, 1.500 conversaciones suman USD 140 al plan. El cupo se renueva cada mes y no se acumula. Te avisamos cuando quedan pocas. Podés pausar la IA por canal o comprar adicionales con sus propios precios por tramo y 90 días de vigencia.</p></details>
       <details><summary>¿Puedo usar solo la bandeja, sin IA?</summary><p>Sí. Podés usar la bandeja unificada sin asistente; en ese caso no hay consumo de IA.</p></details>
       <details><summary>¿El asistente reemplaza a mi equipo?</summary><p>No. Es un apoyo para las consultas que se repiten. Cuando no tiene la información, pregunta si la persona quiere hablar con tu equipo, y deja de responder cuando alguien toma la conversación.</p></details>
       <details><summary>¿Puedo sumar a mi equipo?</summary><p>Sí, sin límite de usuarios. Desde «Equipo» invitás por correo a administradores y operadores. Cada uno ve solo lo que necesita, y las eliminaciones importantes esperan la aprobación del dueño.</p></details>
@@ -668,7 +668,7 @@
   </div>
 </footer>
 
-<script src="app.js?v=20261226d" defer></script>
+<script src="app.js?v=20261230n" defer></script>
 <!-- Chat real de COSELUN (IA, reservas y derivación al equipo). Código de instalación de Conexiones → Chat web. -->
 <script src="https://app.coselun.com.ar/api/web-chat/widget.js" data-installation="1bbcf1be-3e6e-4bda-94a0-98ee881942f6" data-api="https://app.coselun.com.ar" data-privacy-url="https://coselun.com.ar/privacidad.html" defer></script>
 </body>
