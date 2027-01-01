@@ -382,6 +382,274 @@
     article.page.append(around);
   });
 
+  // Cada tarjeta toma la captura y la versión oscura del mismo artículo.
+  const previews = [
+    ['documentacion-del-asistente', 'Prepará tu asistente', 'Cargá precios, horarios y respuestas frecuentes.'],
+    ['bandeja-asignacion-notas', 'Atendé tus chats', 'Leé, asigná y respondé desde una sola bandeja.'],
+    ['calendario-de-turnos', 'Organizá tu agenda', 'Consultá los turnos del día y revisá la semana.'],
+    ['facebook-instagram', 'Conectá tus canales', 'Vinculá Facebook e Instagram desde el panel.'],
+    ['avance-del-embudo', 'Seguí tus ventas', 'Mové cada oportunidad a su próxima etapa.'],
+    ['invitar-y-roles', 'Sumá a tu equipo', 'Invitá a tus colaboradores y elegí sus permisos.']
+  ];
+  const gallery = document.querySelector('#guide-gallery');
+  const more = document.querySelector('.show-gallery');
+  const galleryItems = new Set();
+  function addPreview(article, title, subtitle) {
+    const figure = article?.answer.querySelector('.help-shot');
+    if (!figure || galleryItems.has(article.id)) return;
+    const cover = make('span', 'visual-cover');
+    for (const image of figure.querySelectorAll('img')) {
+      const copy = image.cloneNode(false);
+      copy.alt = '';
+      copy.loading = 'lazy';
+      cover.append(copy);
+    }
+    const text = make('span', 'visual-caption',
+      make('strong', '', title || article.name, icon('arrow')),
+      make('span', '', subtitle || figure.querySelector('figcaption')?.textContent || article.group.title));
+    const item = make('li', '', link(article.id, 'visual-card', cover, text));
+    item.dataset.tint = article.group.tint;
+    item.hidden = galleryItems.size >= previews.length;
+    galleryItems.add(article.id);
+    gallery.append(item);
+  }
+  for (const [id, title, subtitle] of previews) addPreview(articleById.get(id), title, subtitle);
+  for (const article of articles) addPreview(article);
+  gallery.closest('section').hidden = !galleryItems.size;
+  more.hidden = galleryItems.size <= previews.length;
+  more.addEventListener('click', () => {
+    const expanded = more.getAttribute('aria-expanded') !== 'true';
+    more.setAttribute('aria-expanded', String(expanded));
+    more.textContent = expanded ? 'Ver menos' : 'Ver todas';
+    for (const item of [...gallery.children].slice(previews.length)) item.hidden = !expanded;
+    if (expanded) {
+      const first = gallery.children[previews.length];
+      first?.querySelector('a').focus({preventScroll: true});
+      first?.scrollIntoView({block: 'start', behavior: reduced.matches ? 'instant' : 'smooth'});
+    }
+  });
+
+  const tour = [
+    ['fijar-accesos', 'Ubicate en el panel', 'En Resumen ves las consultas y la actividad de tu negocio. Fijá en la barra lateral los apartados que usás todos los días.'],
+    ['documentacion-del-asistente', 'Enseñale a tu asistente', 'Abrí Aprendizaje y sumá horarios, precios o preguntas frecuentes. Después probá una consulta con esos datos.'],
+    ['facebook-instagram', 'Elegí dónde atender', 'En Conexiones elegí el canal que usás y seguí los pasos para autorizar tu cuenta. Podés volver más tarde para sumar otro.'],
+    ['bandeja-asignacion-notas', 'Respondé desde Chats', 'Abrí una conversación para ver el historial. Desde ahí podés responder, asignar la atención y dejar una nota para el equipo.'],
+    ['calendario-de-turnos', 'Revisá tus turnos', 'Si trabajás con turnos, abrí Agenda y elegí el día y el profesional. Revisá los espacios libres antes de confirmar.']
+  ].filter(([id]) => articleById.get(id)?.page.querySelector('.help-shot'));
+
+  function prepareViewer() {
+    const dialog = make('dialog', 'guide-viewer');
+    if (typeof dialog.showModal !== 'function') return;
+    const start = document.querySelector('.tour-start');
+    const close = make('button', 'viewer-close', '×');
+    close.setAttribute('aria-label', 'Cerrar');
+    const position = make('span', 'viewer-position');
+    const title = make('h2');
+    title.id = 'viewer-title';
+    dialog.setAttribute('aria-labelledby', title.id);
+    const description = make('p');
+    const zoom = make('button', 'viewer-image');
+    const zoomHint = make('button', 'zoom-hint');
+    zoomHint.addEventListener('click', () => zoom.click());
+    const previous = make('button', 'tour-prev', 'Anterior');
+    const next = make('button', 'tour-next');
+    const read = link('', 'viewer-read', 'Abrir guía', icon('arrow'));
+    const info = make('div', 'viewer-note', title, description);
+    info.setAttribute('aria-live', 'polite');
+    dialog.append(make('div', 'viewer-top', position, close), zoom, zoomHint, info,
+      make('div', 'viewer-controls', read, previous, next));
+    page.append(dialog);
+    let step = -1;
+    let opener;
+    function resetZoom() {
+      zoom.setAttribute('aria-pressed', 'false');
+      zoom.setAttribute('aria-label', 'Ampliar imagen');
+      zoomHint.textContent = 'Ampliar imagen';
+      zoom.scrollTo(0, 0);
+    }
+    function show(i, figure) {
+      step = i;
+      const guided = i >= 0;
+      if (guided) {
+        const [id, name, text] = tour[i];
+        figure = articleById.get(id).page.querySelector('.help-shot');
+        position.textContent = 'Recorrido · ' + (i + 1) + ' de ' + tour.length;
+        title.textContent = name;
+        description.textContent = text;
+        read.href = '#' + id;
+        previous.disabled = !i;
+        next.textContent = i === tour.length - 1 ? 'Finalizar' : 'Siguiente';
+      } else {
+        position.textContent = 'Vista del panel';
+        title.textContent = figure.querySelector('figcaption')?.textContent || figure.querySelector('img').alt;
+      }
+      for (const el of [read, previous, next, description]) el.hidden = !guided;
+      const images = [...figure.querySelectorAll('img')].map(image => {
+        const copy = image.cloneNode(false);
+        copy.loading = 'eager';
+        return copy;
+      });
+      zoom.replaceChildren(...images);
+      resetZoom();
+      if (!dialog.open) {
+        opener = document.activeElement;
+        dialog.showModal();
+        close.focus({preventScroll: true});
+      }
+      dialog.scrollTop = 0;
+    }
+    if (tour.length) {
+      start.hidden = false;
+      start.addEventListener('click', () => show(0));
+    }
+    previous.addEventListener('click', () => {
+      if (step > 0) show(step - 1);
+      if (!step) next.focus({preventScroll: true});
+    });
+    next.addEventListener('click', () => {
+      if (step + 1 === tour.length) dialog.close();
+      else show(step + 1);
+    });
+    dialog.addEventListener('keydown', event => {
+      if (step < 0 || zoom.getAttribute('aria-pressed') === 'true') return;
+      if (event.key === 'ArrowLeft' && step) show(step - 1);
+      if (event.key === 'ArrowRight' && step < tour.length - 1) show(step + 1);
+    });
+    zoom.addEventListener('click', event => {
+      if (zoom.getAttribute('aria-pressed') === 'true') return resetZoom();
+      const rect = zoom.getBoundingClientRect();
+      const x = event.detail ? (event.clientX - rect.left) / rect.width : .5;
+      const y = event.detail ? (event.clientY - rect.top) / rect.height : .5;
+      zoom.setAttribute('aria-pressed', 'true');
+      zoom.setAttribute('aria-label', 'Reducir imagen');
+      zoomHint.textContent = 'Deslizá para explorar · Tocá para reducir';
+      zoom.scrollTo(x * zoom.scrollWidth - rect.width / 2, y * zoom.scrollHeight - rect.height / 2);
+    });
+    read.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      opener = null;
+      dialog.close();
+      navigate(tour[step][0]);
+    });
+    close.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => {
+      const r = dialog.getBoundingClientRect();
+      if (event.target === dialog && (event.clientX < r.left || event.clientX > r.right ||
+          event.clientY < r.top || event.clientY > r.bottom)) dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+      zoom.replaceChildren();
+      opener?.focus({preventScroll: true});
+    });
+    main.addEventListener('click', event => {
+      const shot = event.target.closest('.help-shot-link');
+      if (!shot || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      show(-1, shot.closest('figure'));
+    });
+    window.addEventListener('popstate', () => { if (dialog.open) dialog.close(); });
+  }
+  prepareViewer();
+
+  // El enlace abre la categoría. La flecha permite desplegarla sin perder el artículo actual.
+  const homeLink = index.querySelector('.help-back');
+  const folds = new Map();
+  function expand(group, expanded) {
+    group.entry.classList.toggle('open', expanded);
+    folds.get(group).setAttribute('aria-expanded', String(expanded));
+  }
+  for (const group of groups) {
+    const fold = make('button', 'index-expand');
+    fold.setAttribute('aria-label', 'Artículos de ' + group.title);
+    const list = group.entry.querySelector('ul');
+    list.id = 'topics-' + group.id;
+    fold.setAttribute('aria-controls', list.id);
+    fold.addEventListener('click', () => expand(group, !group.entry.classList.contains('open')));
+    group.entryLink.after(fold);
+    folds.set(group, fold);
+  }
+
+  const key = search.querySelector('kbd');
+  if (/Mac|iPhone|iPad/.test(navigator.platform)) key.textContent = '⌘ K';
+  document.addEventListener('keydown', event => {
+    if (document.querySelector('dialog[open]')) return;
+    if (event.key.toLowerCase() === 'k' && (event.ctrlKey || event.metaKey)) {
+      event.preventDefault();
+      closeMenu();
+      query.focus();
+      query.select();
+    }
+    if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+      closeMenu();
+      toggle.focus();
+    }
+  });
+  document.addEventListener('click', event => {
+    if (!index.contains(event.target) && !toggle.contains(event.target)) closeMenu();
+  });
+
+  const relatedPicture = new Map();
+  for (const [sampleId, ids] of [
+    ['fijar-accesos', ['crear-cuenta', 'ingresar']],
+    ['bandeja-asignacion-notas', ['primer-chat', 'derivar-a-una-persona', 'mensaje-no-enviado', 'fotos-y-audios', 'recordatorio-por-chat']],
+    ['limite-de-ia', ['aviso-de-consumo']],
+    ['etiquetas-inteligentes', ['grupos-de-etiquetas']],
+    ['avance-del-embudo', ['etapas-propias']],
+    ['calendario-de-turnos', ['gestionar-turno', 'reservar-desde-el-chat', 'asistencia-a-turnos', 'recordatorio-de-turno']],
+    ['servicios-y-disponibilidad', ['turnos-grupales', 'pagina-de-turnos']],
+    ['publicidad-y-alertas', ['crear-anuncios', 'presupuesto-de-publicidad', 'informe-mensual']],
+    ['invitar-y-roles', ['pantallas-por-persona', 'solo-sus-clientes', 'repartir-chats']]
+  ]) {
+    const sample = articleById.get(sampleId);
+    if (sample?.page.querySelector('.help-shot')) {
+      for (const id of ids) relatedPicture.set(id, sample);
+    }
+  }
+
+  // El enlace directo lleva al mismo artículo aunque se abra desde fuera de la guía.
+  for (const article of articles) {
+    const trail = article.page.querySelector('.help-trail');
+    const copy = make('button', 'guide-copy', icon('link'), make('span', '', 'Copiar enlace'));
+    const label = copy.lastElementChild;
+    label.setAttribute('aria-live', 'polite');
+    let timer;
+    copy.addEventListener('click', async () => {
+      const url = new URL('#' + article.id, location.href).href;
+      try {
+        await navigator.clipboard.writeText(url);
+        label.textContent = 'Enlace copiado';
+        clearTimeout(timer);
+        timer = setTimeout(() => { label.textContent = 'Copiar enlace'; }, 2300);
+      } catch { window.prompt('Copiá el enlace', url); }
+    });
+    trail.append(copy);
+    const figures = article.answer.querySelectorAll('.help-shot');
+    if (figures.length) {
+      for (const figure of figures) {
+        const caption = figure.querySelector('figcaption');
+        const action = make('button', 'open-shot', icon('image'), 'Ampliar captura');
+        action.addEventListener('click', () => {
+          const target = [...figure.querySelectorAll('.help-shot-link')].find(a => a.getClientRects().length);
+          target?.click();
+        });
+        caption?.append(action);
+      }
+      if (figures.length === 1 && figures[0] === article.answer.firstElementChild) {
+        article.page.classList.add('with-visual');
+        article.answer.after(make('div', 'article-sample', figures[0]));
+      }
+      continue;
+    }
+    // Solo sugerir una vista cuando ilustra la tarea de este artículo.
+    const sample = relatedPicture.get(article.id);
+    if (sample) {
+      const note = make('aside', 'guide-example', link(sample.id, '', icon('image'),
+        make('span', '', make('small', '', 'Ejemplo en la app'), sample.name), icon('arrow')));
+      article.answer.after(note);
+    }
+  }
+
   /* Buscador. */
 
   const ignored = new Set((
@@ -526,11 +794,12 @@
 
   function closeMenu() {
     toggle.setAttribute('aria-expanded', 'false');
+    page.classList.remove('topics-visible');
   }
 
   function updateMenu(article, group) {
     for (const item of groups) {
-      item.entry.classList.toggle('open', item === group);
+      expand(item, item === group);
 
       if (item === group && !article) {
         item.entryLink.setAttribute('aria-current', 'page');
@@ -616,14 +885,8 @@
 
     homeTitle.hidden = view === 'article' || view === 'group';
 
-    if (homeTitle.hidden) {
-      document.querySelector('.help-hero')
-        .removeAttribute('aria-labelledby');
-    } else {
-      document.querySelector('.help-hero')
-        .setAttribute('aria-labelledby', 'help-title');
-    }
-
+    homeLink.removeAttribute('aria-current');
+    if (view === 'home') homeLink.setAttribute('aria-current', 'page');
     updateMenu(article, group);
 
     resultList.replaceChildren();
@@ -707,7 +970,7 @@
     });
 
     const sections = document.querySelectorAll(
-      '.help-home h2, .help-home li, .help-contact'
+      '.help-home h2, .help-home li:not([hidden]), .help-contact'
     );
 
     for (const section of sections) {
@@ -844,15 +1107,18 @@
   }
 
   let previousSearchView = '';
+  let scrollBeforeSearch = 0;
 
   query.addEventListener('input', () => {
     const wasSearching = page.dataset.view === 'search';
+    if (!wasSearching) scrollBeforeSearch = window.scrollY;
 
     if (!wasSearching && query.value.trim()) {
       previousSearchView = page.dataset.view;
     }
 
     const state = render();
+    window.scrollTo({top: state.view === 'search' ? 0 : scrollBeforeSearch, behavior:'instant'});
 
     if (state.view === 'search' && !wasSearching) {
       closeMenu();
@@ -870,6 +1136,7 @@
   function clearSearch() {
     query.value = '';
     render();
+    window.scrollTo({top: scrollBeforeSearch, behavior:'instant'});
     query.focus({preventScroll: true});
     query.scrollIntoView({
       block: 'nearest',
@@ -901,6 +1168,8 @@
       toggle.getAttribute('aria-expanded') === 'true';
 
     toggle.setAttribute('aria-expanded', String(!expanded));
+    page.classList.toggle('topics-visible', !expanded);
+    if (!expanded && mobile.matches) homeLink.focus({preventScroll:true});
   });
 
   index.addEventListener('keydown', event => {

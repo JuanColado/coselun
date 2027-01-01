@@ -9,9 +9,9 @@
   <title>Guía de COSELUN — Centro de ayuda</title>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../home.css?v=20261230p">
-  <link rel="stylesheet" href="ayuda.css?v=20261231j">
+  <link rel="stylesheet" href="ayuda.css?v=20270101guia">
   <script src="../home-theme.js?v=20261230p"></script>
-  <script src="ayuda.js?v=20261231j" defer></script>
+  <script src="ayuda.js?v=20270101guia" defer></script>
 </head>
 <body class="help">
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -79,32 +79,24 @@
 
 <header class="nav">
   <div class="nav-pill">
+    <button class="help-index-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="help-navigation"
+            hidden>
+      <svg class="help-ico" aria-hidden="true"
+           viewBox="0 0 24 24">
+        <path d="M3 6h18M3 12h14M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <b class="sr-only">Explorar temas</b>
+
+    </button>
     <a class="brand" href="../" aria-label="COSELUN, inicio" translate="no">
       <img src="../assets/coselun-logo.svg" alt="" width="30" height="30"><span>COSELUN</span>
     </a>
-    <div class="nav-actions">
-      <button class="nav-theme" type="button" hidden>
-        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 14.1A9 9 0 0 1 9.9 3.3a9 9 0 1 0 10.8 10.8Z"/></svg>
-        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-      </button>
-      <a class="nav-login" href="../">Inicio</a>
-      <a class="btn btn-ink btn-sm" href="https://app.coselun.com.ar">Ingresar</a>
-    </div>
-  </div>
-</header>
-
-<main id="contenido" tabindex="-1">
-  <section class="help-hero" aria-labelledby="help-title">
-    <div class="wrap help-hero-inner">
-      <div class="help-hero-copy">
-        <p class="label help-eyebrow">Centro de ayuda</p>
-
-        <h1 id="help-title" tabindex="-1">
-          Guía de <em class="serif">COSELUN</em>
-        </h1>
-
-        <form class="help-search" role="search" hidden>
-          <label for="help-query">¿Qué querés hacer?</label>
+    <a class="guide-brand" href="./">Ayuda</a>
+    <form class="help-search" role="search" hidden>
+          <label class="sr-only" for="help-query">¿Qué querés hacer?</label>
 
           <div class="help-search-box">
             <svg class="help-ico" viewBox="0 0 24 24"
@@ -118,11 +110,12 @@
             <input
               id="help-query"
               type="search"
-              placeholder="Buscar en la guía"
+              placeholder="Buscar en la guía…" aria-keyshortcuts="Control+k Meta+k"
               autocomplete="off"
               enterkeyhint="search"
               aria-controls="help-results">
 
+            <kbd aria-hidden="true">Ctrl K</kbd>
             <button class="help-clear" type="button" hidden>
               Borrar
             </button>
@@ -131,114 +124,83 @@
           <p class="sr-only" id="help-status"
              role="status" aria-atomic="true"></p>
         </form>
+    <div class="nav-actions">
+      <button class="nav-theme" type="button" hidden>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 14.1A9 9 0 0 1 9.9 3.3a9 9 0 1 0 10.8 10.8Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="nav-login" href="../">Inicio</a>
+      <a class="btn btn-ink btn-sm" href="https://app.coselun.com.ar">Ingresar</a>
+    </div>
+  </div>
+</header>
 
-        <ul class="help-quick" aria-label="Accesos rápidos">
-          <li>
-            <a href="#documentacion-del-asistente">
-              <svg class="help-ico" aria-hidden="true"
-                   viewBox="0 0 24 24">
-                <use href="#i-knowledge"></use>
-              </svg>
-              Enseñarle al asistente
-            </a>
-          </li>
+<main id="contenido" tabindex="-1" class="help-layout">
+    <nav class="help-index" id="help-navigation" aria-labelledby="help-index-title">
+      <a class="help-back" href="./"><svg class="help-ico" aria-hidden="true" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Inicio de la guía</a>
+      <h2 id="help-index-title">Explorá por tema</h2>
+      <ul>
+        <li data-tint="primeros-pasos"><a href="#primeros-pasos"><svg class="help-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-target"/></svg>Primeros pasos</a></li>
+        <li data-tint="asistente"><a href="#asistente"><svg class="help-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-bot"/></svg>Asistente IA</a></li>
+        <li data-tint="chats"><a href="#chats"><svg class="help-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-inbox"/></svg>Chats</a></li>
+        <li data-tint="clientes"><a href="#clientes"><svg class="help-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-funnel"/></svg>Clientes y embudo</a></li>
+        <li data-tint="agenda"><a href="#agenda"><svg class="help-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-agenda"/></svg>Agenda</a></li>
+        <li data-tint="ventas"><a href="#ventas"><svg class="help-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-store"/></svg>Ventas y publicidad</a></li>
+        <li data-tint="conexiones"><a href="#conexiones"><svg class="help-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-network"/></svg>Conexiones</a></li>
+        <li data-tint="equipo"><a href="#equipo"><svg class="help-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-team"/></svg>Equipo</a></li>
+        <li data-tint="privacidad"><a href="#privacidad"><svg class="help-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-shield"/></svg>Privacidad y seguridad</a></li>
+      </ul>
+    <a class="index-contact" href="../#contacto"><svg class="help-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-support"/></svg>Contactar a soporte</a>
+    </nav>
 
-          <li>
-            <a href="#calendario-de-turnos">
-              <svg class="help-ico" aria-hidden="true"
-                   viewBox="0 0 24 24">
-                <use href="#i-agenda"></use>
-              </svg>
-              Ver la agenda
-            </a>
-          </li>
-
-          <li>
-            <a href="#gmail">
-              <img class="help-ico" src="../assets/gmail.svg"
-                   alt="" width="20" height="20">
-              Conectar Gmail
-            </a>
-          </li>
-        </ul>
+    <div class="help-content">
+    <div class="help-home">
+    <section class="guide-intro" aria-labelledby="help-title">
+      <div class="intro-copy">
+        <p class="intro-label">Centro de ayuda</p>
+        <h1 id="help-title" tabindex="-1">Guía de <em>Coselun</em></h1>
+        <p>Conectá tus canales, prepará tu asistente y atendé tu primera consulta.</p>
+        <button type="button" class="tour-start" hidden aria-haspopup="dialog">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4a1 1 0 0 1 1.5-.85L21 11.1a1 1 0 0 1 0 1.8L7.5 20.85A1 1 0 0 1 6 20Z"/></svg>
+          Recorrer la app
+        </button>
       </div>
-
-      <div class="help-preview">
-      <div class="help-orbit" aria-hidden="true">
-        <svg viewBox="0 0 600 440" preserveAspectRatio="none">
-          <ellipse cx="300" cy="220" rx="288" ry="194" pathLength="1"/>
-          <ellipse cx="300" cy="220" rx="298" ry="212" pathLength="1"/>
+      <div class="intro-scene" aria-hidden="true">
+        <svg class="intro-rings" viewBox="0 0 520 320" fill="none">
+          <g transform="rotate(-25 260 160)" stroke="currentColor">
+            <ellipse cx="260" cy="160" rx="264" ry="112" pathLength="1"/>
+            <ellipse cx="260" cy="160" rx="293" ry="132" pathLength="1"/>
+            <ellipse cx="260" cy="160" rx="325" ry="155" pathLength="1"/>
+            <circle cx="523" cy="106" r="3" fill="currentColor"/>
+            <circle cx="97" cy="253" r="3" fill="currentColor"/>
+          </g>
         </svg>
-      </div>
-      <div class="help-orbit help-orbit-front" aria-hidden="true">
-        <span class="help-orbit-logo" style="--at:58%;--n:0"><img src="../assets/gmail.svg" alt="" width="26" height="26"></span>
-        <span class="help-orbit-logo" style="--at:46%;--n:1"><img src="../assets/instagram.svg" alt="" width="26" height="26"></span>
-        <span class="help-orbit-logo" style="--at:84%;--n:2"><img src="../assets/google-calendar.svg" alt="" width="26" height="26"></span>
-        <span class="help-orbit-logo" style="--at:99%;--n:3"><img src="../assets/tiendanube.png" alt="" width="26" height="26"></span>
-      </div>
-        <div class="help-window">
-          <div class="help-window-head" aria-hidden="true">
-            <svg class="help-ico" viewBox="0 0 24 24">
-              <use href="#i-inbox"></use>
-            </svg>
-            <strong>Chats</strong>
+        <div class="scene-messages">
+          <div class="scene-bubble scene-question">¿Me reservás mañana a las 15?<small>10:24</small></div>
+          <div class="scene-bubble scene-answer"><svg class="help-ico" viewBox="0 0 24 24"><use href="#i-ai"/></svg>
+            <span>¡Listo! Te esperamos mañana.</span><small>10:24 <svg viewBox="0 0 20 12"><path d="m1 6 4 4 8-8M8 9l1 1 9-9"/></svg></small>
           </div>
-
-          <div class="help-preview-crop" aria-hidden="true">
-            <img class="de-dia"
-                 src="capturas/chats.webp"
-                 width="1860" height="1140"
-                 alt="" decoding="async">
-
-            <img class="de-noche"
-                 src="capturas/chats-oscuro.webp"
-                 width="1860" height="1140"
-                 alt="" decoding="async">
+          <div class="scene-bubble scene-event"><svg class="help-ico" viewBox="0 0 24 24"><use href="#i-agenda"/></svg>
+            <span><strong>Turno confirmado</strong>Mañana · 15:00</span>
+            <svg class="help-ico" viewBox="0 0 24 24"><use href="#i-check"/></svg>
           </div>
         </div>
-
-        <a class="help-preview-link"
-           href="#bandeja-asignacion-notas">
-          Ver cómo usar Chats
-          <svg class="help-ico" aria-hidden="true"
-               viewBox="0 0 24 24">
-            <use href="#i-arrow"></use>
-          </svg>
-        </a>
       </div>
-    </div>
-  </section>
-
-  <div class="wrap help-home">
-    <section aria-labelledby="empezar-titulo">
-      <h2 id="empezar-titulo">Empezá por acá</h2>
+    </section>
+    <section class="visual-guides" hidden aria-labelledby="destacadas-titulo">
+      <div class="visual-title">
+        <h2 id="destacadas-titulo">Guías destacadas</h2>
+        <button type="button" class="show-gallery" aria-expanded="false" aria-controls="guide-gallery">Ver todas</button>
+      </div>
+      <ul id="guide-gallery"></ul>
+    </section>    <section aria-labelledby="empezar-titulo">
+      <h2 id="empezar-titulo">Tus primeros pasos</h2>
       <ol class="help-path">
         <li><a href="#ingresar"><svg class="help-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-login"/></svg><strong>Entrá a tu cuenta</strong><span>Con tu correo o desde una invitación.</span></a></li>
         <li><a href="#documentacion-del-asistente"><svg class="help-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-knowledge"/></svg><strong>Enseñale a tu asistente</strong><span>Precios, horarios y lo que más te preguntan.</span></a></li>
         <li><a href="#primer-chat"><svg class="help-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-inbox"/></svg><strong>Probá el chat</strong><span>Mandá una consulta como si fueras cliente.</span></a></li>
         <li><a href="#conexiones"><svg class="help-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-connections"/></svg><strong>Conectá tus canales</strong><span>Correo, redes y el chat de tu web.</span></a></li>
       </ol>
-    </section>
-    <section aria-labelledby="destacadas-titulo">
-      <h2 id="destacadas-titulo">Conocé lo más útil</h2>
-      <ul class="help-stars">
-        <li data-tint="asistente"><a href="#documentacion-del-asistente">
-          <figure class="help-shot"><img class="de-dia" src="capturas/aprendizaje.webp" alt="" width="1080" height="760" loading="lazy"><img class="de-noche" src="capturas/aprendizaje-oscuro.webp" alt="" width="1080" height="760" loading="lazy"></figure>
-          <span class="help-star-text"><strong>Enseñale a tu asistente</strong><span>Escribile, subí archivos o pegá una página web.</span></span>
-        </a></li>
-        <li data-tint="agenda"><a href="#calendario-de-turnos">
-          <figure class="help-shot"><img class="de-dia" src="capturas/calendario.webp" alt="" width="1080" height="820" loading="lazy"><img class="de-noche" src="capturas/calendario-oscuro.webp" alt="" width="1080" height="820" loading="lazy"></figure>
-          <span class="help-star-text"><strong>Tu agenda en un calendario</strong><span>Turnos por día, semana o mes, con colores.</span></span>
-        </a></li>
-        <li data-tint="clientes"><a href="#avance-del-embudo">
-          <figure class="help-shot"><img class="de-dia" src="capturas/embudo.webp" alt="" width="1240" height="640" loading="lazy"><img class="de-noche" src="capturas/embudo-oscuro.webp" alt="" width="1240" height="640" loading="lazy"></figure>
-          <span class="help-star-text"><strong>Tus ventas en un tablero</strong><span>Arrastrá cada venta y mirá dónde se frenan.</span></span>
-        </a></li>
-        <li data-tint="ventas"><a href="#etiquetas-inteligentes">
-          <figure class="help-shot"><img class="de-dia" src="capturas/etiquetas.webp" alt="" width="1080" height="700" loading="lazy"><img class="de-noche" src="capturas/etiquetas-oscuro.webp" alt="" width="1080" height="700" loading="lazy"></figure>
-          <span class="help-star-text"><strong>Etiquetas que se ponen solas</strong><span>Describí a quién buscás y la IA los marca.</span></span>
-        </a></li>
-      </ul>
     </section>
     <section aria-labelledby="temas-titulo">
       <h2 id="temas-titulo">Explorá por tema</h2>
@@ -256,7 +218,7 @@
     </section>
   </div>
 
-  <div class="wrap help-home">
+  <div class="help-home">
     <section aria-labelledby="apps-titulo">
       <h2 id="apps-titulo">Guías de conexiones</h2>
       <ul class="help-apps">
@@ -269,7 +231,7 @@
         <li><a href="#conectar-tienda"><img src="../assets/shopify.svg" alt="" width="30" height="30" loading="lazy"><strong>Shopify</strong></a></li>
         <li><a href="#conectar-tienda"><img src="../assets/woocommerce.svg" alt="" width="30" height="30" loading="lazy"><strong>WooCommerce</strong></a></li>
         <li><a href="#cobrar-con-mercado-pago"><img src="../assets/mercadopago.svg" alt="" width="30" height="30" loading="lazy"><strong>Mercado Pago</strong></a></li>
-        <li><a href="#integraciones-y-api"><img src="../assets/google-sheets.svg" alt="" width="30" height="30" loading="lazy"><strong>Google Sheets</strong></a></li>
+        <li><a href="#planilla-de-google"><img src="../assets/google-sheets.svg" alt="" width="30" height="30" loading="lazy"><strong>Google Sheets</strong></a></li>
         <li><a href="#publicidad-y-alertas"><img src="../assets/meta.svg" alt="" width="30" height="30" loading="lazy"><strong>Meta Ads</strong></a></li>
         <li><a href="#numeros-whatsapp"><img src="../assets/whatsapp.svg" alt="" width="30" height="30" loading="lazy"><strong>WhatsApp</strong><span class="help-badge">Próximamente</span></a></li>
       </ul>
@@ -281,36 +243,6 @@
     </section>
   </div>
 
-  <div class="wrap help-layout">
-    <button class="help-index-toggle"
-            type="button"
-            aria-expanded="false"
-            aria-controls="help-navigation"
-            hidden>
-      <svg class="help-ico" aria-hidden="true"
-           viewBox="0 0 24 24">
-        <use href="#i-knowledge"></use>
-      </svg>
-      Explorar temas
-      <span aria-hidden="true"></span>
-    </button>
-    <nav class="help-index" id="help-navigation" aria-labelledby="help-index-title">
-      <a class="help-back" href="./">Toda la guía</a>
-      <h2 id="help-index-title">Categorías</h2>
-      <ul>
-        <li data-tint="primeros-pasos"><a href="#primeros-pasos"><svg class="help-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-target"/></svg>Primeros pasos</a></li>
-        <li data-tint="asistente"><a href="#asistente"><svg class="help-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-bot"/></svg>Asistente IA</a></li>
-        <li data-tint="chats"><a href="#chats"><svg class="help-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-inbox"/></svg>Chats</a></li>
-        <li data-tint="clientes"><a href="#clientes"><svg class="help-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-funnel"/></svg>Clientes y embudo</a></li>
-        <li data-tint="agenda"><a href="#agenda"><svg class="help-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-agenda"/></svg>Agenda</a></li>
-        <li data-tint="ventas"><a href="#ventas"><svg class="help-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-store"/></svg>Ventas y publicidad</a></li>
-        <li data-tint="conexiones"><a href="#conexiones"><svg class="help-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-network"/></svg>Conexiones</a></li>
-        <li data-tint="equipo"><a href="#equipo"><svg class="help-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-team"/></svg>Equipo</a></li>
-        <li data-tint="privacidad"><a href="#privacidad"><svg class="help-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-shield"/></svg>Privacidad y seguridad</a></li>
-      </ul>
-    </nav>
-
-    <div class="help-content">
       <section id="help-results"
                class="help-results"
                aria-labelledby="help-results-title"
@@ -333,6 +265,18 @@
         <svg class="help-ico help-group-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-target"/></svg>
         <h2 id="primeros-pasos-titulo">Primeros pasos</h2>
         <p class="help-lead">Entrá a tu cuenta y recibí la primera consulta.</p>
+        <details id="crear-cuenta" data-aliases="registrarme registro prueba gratis 14 dias elegir plan primer cobro tarjeta">
+          <summary><svg class="help-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-target"/></svg>Crear tu cuenta y empezar la prueba gratis</summary>
+          <div class="help-answer">
+            <ol>
+              <li>Completá el registro y abrí el enlace que te llega por correo.</li>
+              <li>Elegí un plan. Los 14 días gratis empiezan en ese momento, y podés cambiarlo después.</li>
+              <li>Si la pantalla te pide un medio de pago, confirmalo. Ese día no se cobra nada: el resumen muestra el importe y la fecha del primer cobro.</li>
+            </ol>
+            <p>Si cargaste un medio de pago y no querés seguir, abrí <strong>Plan y facturación</strong> y elegí <strong>Dar de baja</strong> antes de que termine la prueba. No se cobra nada y podés usar los días gratis que te quedan.</p>
+            <p>La verificación en dos pasos es opcional. Te recomendamos <a href="#dos-pasos">activarla</a> para proteger los datos de tus clientes.</p>
+          </div>
+        </details>
         <details id="ingresar">
           <summary><svg class="help-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-login"/></svg>Ingresar a COSELUN</summary>
           <div class="help-answer">
@@ -408,6 +352,18 @@
             <figure class="help-shot"><img class="de-dia" src="capturas/corregir.webp" alt="También podés contarle qué respondió mal y ver el cambio antes de aceptarlo." width="1080" height="700" loading="lazy"><img class="de-noche" src="capturas/corregir-oscuro.webp" alt="También podés contarle qué respondió mal y ver el cambio antes de aceptarlo." width="1080" height="700" loading="lazy"><figcaption>También podés contarle qué respondió mal y ver el cambio antes de aceptarlo.</figcaption></figure>
             <p>En <strong>IA</strong>, <strong>Preguntas sin responder</strong> ordena lo que más te consultan y el asistente no supo contestar. Tocá <strong>Enseñar respuesta</strong>, escribila y aplicala: la usa desde ese momento.</p>
             <p>El dueño puede dejar que un operador también lo entrene: en <strong>Equipo</strong>, abrí el menú de esa persona y elegí <strong>Permitir entrenar</strong>.</p>
+            <p>Es una conversación: si falta un dato, el asistente te lo pregunta, y podés pedirle retoques como «más corto» antes de aplicar el cambio.</p>
+          </div>
+        </details>
+        <details id="deshacer-un-cambio" data-aliases="revertir volver atras error historial versiones">
+          <summary><svg class="help-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-ai"/></svg>Deshacer un cambio del asistente</summary>
+          <div class="help-answer">
+            <p>En <strong>Asistente → Corregir</strong>, debajo de la conversación, están los <strong>Últimos cambios</strong>: qué respondía antes, qué responde ahora y quién lo cambió.</p>
+            <ol>
+              <li>Buscá el cambio y tocá <strong>Deshacer</strong>.</li>
+              <li>Confirmá con <strong>Sí, deshacer</strong>.</li>
+            </ol>
+            <p>El asistente vuelve a responder como antes y se conserva lo que hayas cambiado después. El botón no aparece si ese mismo dato volvió a cambiar o si tenés un borrador sin publicar.</p>
           </div>
         </details>
         <details id="aviso-de-consumo" data-aliases="cartel consumo cerrar aviso quedan pocas conversaciones saldo agotado">
@@ -445,6 +401,18 @@
           <summary><svg class="help-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-support"/></svg>Reconocer al Asistente IA y pasar el chat al equipo</summary>
           <div class="help-answer">
             <p>Las respuestas automáticas se identifican como <strong>Asistente IA</strong>. En el chat web, el visitante puede escribir «Quiero hablar con una persona» o aceptar la derivación cuando el asistente la ofrece. El equipo ve el pedido en Chats y puede tomar la conversación y responder.</p>
+          </div>
+        </details>
+        <details id="mensaje-no-enviado" data-aliases="no se envio fallo error rebotado 24 horas plantilla bloqueado codigo">
+          <summary><svg class="help-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-alert"/></svg>Qué hacer si un mensaje no se envió</summary>
+          <div class="help-answer">
+            <p>Debajo del mensaje vas a ver <strong>No se envió</strong> con el motivo y qué hacer. Los más comunes en WhatsApp son:</p>
+            <ul>
+              <li><strong>Pasaron más de 24 horas</strong> desde el último mensaje del cliente: solo se le puede escribir con una plantilla aprobada.</li>
+              <li><strong>El número no puede recibirlo:</strong> quizás no tiene WhatsApp o usa una versión vieja.</li>
+              <li><strong>Se perdió el permiso:</strong> volvé a conectar el canal en <strong>Conexiones</strong>.</li>
+            </ul>
+            <p>COSELUN no reenvía solo un mensaje que falló, para que tu cliente no lo reciba dos veces.</p>
           </div>
         </details>
         <details id="fotos-y-audios" data-aliases="adjuntos grabar audio micrófono nota de voz imagen editar recortar ampliar foto enviar fotos HD">
@@ -512,6 +480,7 @@
               <li>Si aparece el aviso de que la clasificación con IA está apagada, tocá <strong>Activarla</strong>.</li>
             </ol>
             <p>Si alguien de tu equipo quita una etiqueta, el asistente no la vuelve a poner. Si dejás la condición vacía, la etiqueta es manual.</p>
+            <p>Para que a ciertos clientes los atienda solo tu equipo, por ejemplo a los mayoristas, marcá <strong>El asistente no responde a estos clientes</strong> en su etiqueta.</p>
           </div>
         </details>
         <details id="tareas-y-seguimientos">
@@ -522,6 +491,30 @@
             <p>En la configuración de Clientes, <strong>Seguimientos automáticos</strong> puede crear tareas internas si un cliente no responde, una oportunidad queda quieta o después de una reunión. Para que el mensaje le llegue solo al cliente, usá <strong>Seguimientos</strong>.</p>
           </div>
         </details>
+        <details id="grupos-de-etiquetas" data-aliases="temperatura frio tibio caliente excluyentes una sola interes">
+          <summary><svg class="help-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-tag"/></svg>Agrupar etiquetas donde vale una sola</summary>
+          <div class="help-answer">
+            <p>Sirve cuando un cliente puede tener una sola de varias etiquetas, por ejemplo <strong>Frío</strong>, <strong>Tibio</strong> o <strong>Caliente</strong>. Al poner una, la anterior se quita sola.</p>
+            <ol>
+              <li>Entrá en <strong>Clientes → Etiquetas</strong> y creá o editá una etiqueta.</li>
+              <li>En <strong>Grupo</strong>, escribí un nombre, como «Temperatura».</li>
+              <li>Repetí el mismo grupo en las otras etiquetas.</li>
+            </ol>
+            <p>Con <strong>Crear el grupo Temperatura</strong> tenés las tres listas. Si el cliente ya tiene una etiqueta del grupo, el asistente propone el cambio y una persona lo aprueba.</p>
+          </div>
+        </details>
+        <details id="pasar-clientes-a-otra-etiqueta" data-aliases="masivo en masa unificar juntar duplicadas mover cambiar todos">
+          <summary><svg class="help-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-tag"/></svg>Pasar muchos clientes a otra etiqueta</summary>
+          <div class="help-answer">
+            <p>Sirve para juntar etiquetas repetidas u ordenar clientes de una sola vez. Lo pueden hacer el dueño y los administradores.</p>
+            <ol>
+              <li>En <strong>Clientes → Etiquetas</strong>, tocá <strong>Pasar a otra</strong> en la etiqueta que tienen hoy.</li>
+              <li>Elegí la nueva. Si querés, limitalo a quienes llegaron entre dos fechas.</li>
+              <li>Marcá si también conservan la anterior, revisá cuántos clientes son y confirmá.</li>
+            </ol>
+            <p>Este cambio no mueve ventas ni activa automatizaciones.</p>
+          </div>
+        </details>
         <details id="seguimientos-a-clientes" data-aliases="silencio no responde no contesta volver a escribir postventa reseña opinión recompra dormidos inactivos">
           <summary><svg class="help-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-followup"/></svg>Volver a escribirle a un cliente</summary>
           <div class="help-answer">
@@ -529,7 +522,7 @@
             <p>En <strong>Seguimientos</strong> tenés tres formas de hacerlo:</p>
             <ul>
               <li><strong>Para hoy:</strong> te proponemos a quién escribirle porque quedó dos días en silencio. Lo mandás, creás una tarea o lo dejás para mañana.</li>
-              <li><strong>Automáticos:</strong> los activa el dueño. Le escriben a quien consultó y no respondió, preguntan cómo le fue después de comprar o le recuerdan que estás.</li>
+              <li><strong>Automáticos:</strong> los activa el dueño. Le escriben a quien consultó y no respondió o dejó una compra sin terminar, preguntan cómo le fue después de comprar o le recuerdan que estás.</li>
               <li><strong>Clientes dormidos:</strong> preparamos un mensaje para cada uno, según lo que te consultó. Sale recién cuando lo aprobás.</li>
             </ul>
             <p>Los mensajes salen por correo desde tu casilla, o en el chat web cuando la persona vuelve. Se cortan solos si responde, compra, saca un turno o pide no recibir más, y no gastan conversaciones de tu plan. Las propuestas comerciales solo le llegan a quien te dio permiso en su ficha.</p>
@@ -547,10 +540,35 @@
             <p>No pregunta en reclamos, pedidos ni turnos, y deja de hacerlo si la persona no quiere contestar. Si tu equipo cambia una etapa a mano, se respeta. También podés escribir el mensaje final, por ejemplo con un enlace a tu agenda.</p>
           </div>
         </details>
-        <details id="exportar-clientes" data-aliases="descargar planilla">
+        <details id="base-de-datos" data-aliases="planilla excel columnas campos propios variables tabla de contactos presupuesto anuncio de origen">
+          <summary><svg class="help-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-clients"/></svg>Usar Clientes como base de datos</summary>
+          <div class="help-answer">
+            <p>En <strong>Clientes → Base de datos</strong>, cada persona es una fila y cada dato, una columna.</p>
+            <ul>
+              <li>Con <strong>Columnas</strong> elegís qué ver, incluidos tus propios campos y el anuncio por el que llegó cada persona. La vista queda guardada en ese dispositivo.</li>
+              <li>Tocá un dato para cambiarlo ahí mismo. <strong>Enter</strong> lo guarda y <strong>Escape</strong> lo descarta.</li>
+              <li>Con el filtro <strong>Campo</strong> encontrás, por ejemplo, a quienes tienen un presupuesto cargado.</li>
+            </ul>
+            <p>Creá tus campos en <strong>Clientes → Configuración</strong>: texto, número, precio, fecha, enlace, sí/no o una lista. En la lista decidís si se elige una sola opción o varias, como los días en que alguien puede venir.</p>
+          </div>
+        </details>
+        <details id="exportar-clientes" data-aliases="descargar planilla excel">
           <summary><svg class="help-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-download"/></svg>Exportar clientes a CSV</summary>
           <div class="help-answer">
-            <p>En <strong>Clientes</strong>, elegí <strong>Exportar CSV</strong> para descargar la lista de fichas. El botón está disponible para quienes tienen permiso de gestión.</p>
+            <p>En <strong>Clientes</strong>, elegí <strong>Exportar CSV</strong> para descargar las fichas con tus campos propios. Si hay filtros puestos, el botón dice <strong>Exportar lo filtrado</strong> y descarga solo esas personas.</p>
+            <p>El botón está disponible para quienes tienen permiso de gestión.</p>
+          </div>
+        </details>
+        <details id="etapas-propias" data-aliases="personalizar embudo cambiar nombre etapas visita agendada agregar columna tablero">
+          <summary><svg class="help-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-funnel"/></svg>Poner tus propias etapas en el embudo</summary>
+          <div class="help-answer">
+            <ol>
+              <li>Entrá en <strong>Embudo</strong> y elegí <strong>Editar etapas</strong>.</li>
+              <li>Cambiá los nombres por los que usás en tu negocio.</li>
+              <li>Con <strong>Agregar etapa</strong> sumás hasta diez, por ejemplo «Visita agendada», y las ubicás con las flechas.</li>
+            </ol>
+            <p>Las seis etapas base no se borran. En los informes y las automatizaciones, cada etapa tuya cuenta dentro de la etapa base que tiene arriba. Si quitás una, sus ventas pasan a esa etapa base.</p>
+            <p>Solo el dueño y los administradores pueden cambiar las etapas.</p>
           </div>
         </details>
         <details id="avance-del-embudo" data-aliases="informe ventas etapas">
@@ -600,6 +618,48 @@
             <p>Un cliente puede pedir un turno en el chat de tu web. El asistente le muestra profesionales y horarios libres y un resumen. La reserva se guarda cuando escribe <strong>«Confirmo»</strong> y el horario sigue libre. Con <strong>«Salir»</strong> deja la consulta sin cambios.</p>
           </div>
         </details>
+        <details id="turnos-grupales" data-aliases="clases talleres cursos yoga gimnasio cupo cupos lugares varias personas mismo horario inscriptos">
+          <summary><svg class="help-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-agenda"/></svg>Clases y talleres con cupo</summary>
+          <div class="help-answer">
+            <p>Un servicio puede recibir a varias personas en el mismo horario. El horario se sigue ofreciendo hasta que se completa el cupo.</p>
+            <ol>
+              <li>En <strong>Agenda → Servicios</strong>, editá el servicio o creá uno.</li>
+              <li>En <strong>Personas por turno</strong>, poné cuántas entran. Puede ser hasta 100.</li>
+              <li>Guardá. El precio y la seña son por persona.</li>
+            </ol>
+            <p>Cada persona reserva por su cuenta y recibe su invitación. Tu página de turnos muestra cuántos lugares quedan, y el asistente lo responde si le preguntan mientras reservan.</p>
+            <p>En <strong>Turnos</strong>, cada clase aparece una sola vez, con los lugares ocupados. Al abrirla ves quiénes se anotaron, podés sumar a alguien, marcar quién vino o cancelar la clase completa.</p>
+          </div>
+        </details>
+        <details id="reservas-habitaciones-mesas" data-aliases="hotel cabañas alojamiento hospedaje restaurante bar habitacion mesa noches ocupacion temporada feriado reservar cena almuerzo">
+          <summary><svg class="help-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-agenda"/></svg>Reservar habitaciones y mesas</summary>
+          <div class="help-answer">
+            <figure class="help-shot"><img class="de-dia" src="capturas/reservas.webp" alt="En Agenda, elegí Reservas para ver las habitaciones libres por noche y las reservas de mesas." width="1240" height="940" loading="lazy"><img class="de-noche" src="capturas/reservas-oscuro.webp" alt="En Agenda, elegí Reservas para ver las habitaciones libres por noche y las reservas de mesas." width="1240" height="940" loading="lazy"><figcaption>En Agenda, elegí Reservas para ver las habitaciones libres por noche y las reservas de mesas.</figcaption></figure>
+            <p>Para alojamientos y restaurantes. El asistente ofrece en el chat solo lo que está libre. No hace falta conectar un calendario.</p>
+            <ol>
+              <li>En <strong>Agenda → Reservas</strong>, elegí si tenés habitaciones o mesas. Podés cargar las dos.</li>
+              <li>Agregá cada tipo, cuántas tenés iguales y para cuántas personas es. En las habitaciones podés poner precio por noche y seña.</li>
+              <li>En <strong>Configurar</strong>, revisá los horarios y activá que el asistente las ofrezca.</li>
+            </ol>
+            <p>Tu cliente puede escribir todo junto, como «mesa para 4 el viernes a las 21», o contestar de a un dato. Antes de reservar ve un resumen y lo confirma. También puede cambiar o cancelar su reserva desde el mismo chat, hasta el límite que definas.</p>
+            <p>Si preferís revisar cada pedido, elegí <strong>La confirma el equipo</strong>. El lugar queda guardado y el cliente recibe la respuesta cuando lo confirmás.</p>
+            <p>En el tablero ves cuántas habitaciones quedan cada noche, o las mesas de cada turno. Desde ahí podés cargar una reserva tomada por teléfono, bloquear un lugar o marcar quién vino.</p>
+            <p>Las <strong>temporadas</strong> suben o bajan el precio entre dos fechas. Los <strong>cierres</strong> dejan de ofrecer lugares en feriados o vacaciones, sin cancelar lo ya reservado. Los grupos más grandes que el máximo pasan a una persona del equipo.</p>
+            <p>La seña se cobra en pesos con el Mercado Pago que conectaste. Si no la pagan, la reserva no se cancela sola.</p>
+          </div>
+        </details>
+        <details id="pagina-de-turnos" data-aliases="link enlace para reservar online reservas instagram bio">
+          <summary><svg class="help-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-link"/></svg>Compartir un enlace para que reserven solos</summary>
+          <div class="help-answer">
+            <p>Tu página de turnos muestra tus servicios y horarios libres. Quien la abre elige, deja sus datos y reserva sin escribirte.</p>
+            <ol>
+              <li>En <strong>Agenda</strong>, tocá <strong>Página de turnos</strong>.</li>
+              <li>Activá <strong>Recibir reservas desde el enlace</strong>.</li>
+              <li>Copiá el enlace o descargá el código QR para compartirlo.</li>
+            </ol>
+            <p>Necesita un calendario conectado. Cada persona recibe la invitación por correo y puede cambiar o cancelar su turno.</p>
+          </div>
+        </details>
         <details id="gestionar-turno">
           <summary><svg class="help-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-repeat"/></svg>Reprogramar o cancelar un turno</summary>
           <div class="help-answer">
@@ -607,10 +667,25 @@
             <p>Tu cliente también puede hacerlo: desde el enlace que recibe al reservar o pidiéndolo en el chat de tu web.</p>
           </div>
         </details>
-        <details id="recordatorio-de-turno">
-          <summary><svg class="help-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-bell"/></svg>Enviar un recordatorio por correo</summary>
+        <details id="informe-de-agenda" data-aliases="estadisticas turnos ocupacion faltas ausentismo horarios mas pedidos servicios profesionales metricas">
+          <summary><svg class="help-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chart"/></svg>Ver el informe de tu agenda</summary>
           <div class="help-answer">
-            <p>Al editar un servicio en <strong>Agenda → Servicios</strong>, activá <strong>Recordar por correo el día anterior</strong>. El aviso sale para los turnos confirmados que tienen un correo cargado.</p>
+            <p>En <strong>Agenda → Informe</strong> ves los turnos, las faltas, las cancelaciones y las horas reservadas del período que elijas, comparados con el período anterior.</p>
+            <p>También muestra qué servicios, profesionales, días y horarios se piden más. Los importes los ven solo el dueño y los administradores.</p>
+          </div>
+        </details>
+        <details id="asistencia-a-turnos" data-aliases="vino no vino falto ausente ausencias presentismo">
+          <summary><svg class="help-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check"/></svg>Marcar si la persona vino al turno</summary>
+          <div class="help-answer">
+            <p>Cuando empieza un turno confirmado, abrilo en <strong>Agenda</strong> y elegí <strong>Vino</strong> o <strong>No vino</strong>. Si te equivocaste, tocá de nuevo para corregirlo.</p>
+            <p>Arriba del calendario ves cuántas personas vinieron en ese período. Si alguien ya faltó, su próximo turno te lo avisa. Tu cliente no recibe ningún mensaje por esto.</p>
+          </div>
+        </details>
+        <details id="recordatorio-de-turno" data-aliases="aviso horas antes agradecimiento despues del turno gracias volver a reservar">
+          <summary><svg class="help-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-bell"/></svg>Recordar turnos y agradecer la visita</summary>
+          <div class="help-answer">
+            <p>En <strong>Agenda → Disponibilidad</strong>, activá <strong>Recordar el turno por correo</strong> y elegí cuándo sale: 72, 48, 24, 4 o 2 horas antes. Podés sumar un segundo aviso. Si alguien reserva con menos tiempo que ese, recibe solo la confirmación.</p>
+            <p>Con <strong>Agradecer la visita e invitar a reservar de nuevo</strong>, unas 3 horas después del turno sale un correo con el enlace a tu <a href="#pagina-de-turnos">página de turnos</a>. Podés escribir tu propio mensaje. No se envía a quien marcaste como «No vino», y cada persona puede pedir que no le escriban más.</p>
           </div>
         </details>
       </section>
@@ -628,6 +703,22 @@
             <p>Para confirmar WooCommerce, abrí <strong>WooCommerce → Ajustes → Avanzado → API REST</strong> en WordPress. En la fila COSELUN, copiá solo los 7 caracteres que siguen a los asteriscos. Pegalos en <strong>Últimos 7 caracteres de la clave</strong> y tocá <strong>Confirmar tienda</strong>. Guardá la clave completa en privado.</p>
             <p>COSELUN trae los pedidos de los últimos 30 días y después las novedades.</p>
             <p>Cada venta se marca como «Después de chatear» si quien compró ya había conversado con tu negocio, o con el anuncio de origen si el enlace lo indicaba. Si no hay forma de saberlo, queda «Sin atribuir».</p>
+          </div>
+        </details>
+        <details id="propiedades-de-tokko" data-aliases="inmobiliaria tokko broker departamentos casas alquiler venta visitas propiedades buscar inmuebles">
+          <summary><svg class="help-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-companies"/></svg>Mostrar las propiedades de tu inmobiliaria (Tokko)</summary>
+          <div class="help-answer">
+            <figure class="help-shot"><img class="de-dia" src="capturas/tokko.webp" alt="Propiedades publicadas y opciones para atender búsquedas y pedidos de visita." width="1240" height="940" loading="lazy"><img class="de-noche" src="capturas/tokko-oscuro.webp" alt="Propiedades publicadas y opciones para atender búsquedas y pedidos de visita." width="1240" height="940" loading="lazy"><figcaption>Propiedades publicadas y opciones para atender búsquedas y pedidos de visita.</figcaption></figure>
+            <p>Si usás Tokko, el asistente busca entre tus propiedades publicadas y responde con precio, medidas y enlace.</p>
+            <ol>
+              <li>En Tokko, entrá a <strong>Mi empresa → Permisos</strong> y copiá la clave de la API.</li>
+              <li>En <strong>Integraciones → Agregar integración</strong>, elegí <strong>Tokko</strong>, pegá la clave y conectá.</li>
+              <li>Cuando termine de leer tus propiedades, escribí un pedido en <strong>Probá una búsqueda</strong>.</li>
+            </ol>
+            <p>Tu cliente puede escribir todo junto, como «busco un departamento de 2 ambientes en alquiler hasta $ 700.000», o contestar de a un dato. También puede mandar el código o el enlace de una propiedad.</p>
+            <p>El asistente solo dice lo que figura en la publicación. Si falta un dato, ofrece preguntárselo al equipo. Si no hay nada igual, muestra lo más parecido y aclara qué cambia. No muestra la dirección exacta ni los precios que ocultaste en Tokko.</p>
+            <p>Cuando alguien quiere visitar una propiedad, le pide el nombre y un teléfono o correo, guarda el pedido en <strong>Clientes</strong> y le avisa a tu equipo. Si activás <strong>Cargar en Tokko a quien pide una visita</strong>, esa persona también queda registrada en Tokko.</p>
+            <p>Las propiedades se actualizan cada hora. Si cambiaste algo y lo querés ver antes, tocá <strong>Actualizar ahora</strong>.</p>
           </div>
         </details>
         <details id="publicidad-y-alertas" data-aliases="anuncios meta ads google ads tiktok retorno">
@@ -653,6 +744,14 @@
             <p>Desde el selector de empresas, abajo a la izquierda, tocá <strong>Agregar negocio</strong>. Cada negocio tiene sus propios canales, equipo y plan, y desde el segundo tenés descuento.</p>
           </div>
         </details>
+        <details id="cambiar-de-plan" data-aliases="subir bajar plan pasar a pro ultimate basic cambiar tarjeta medio de pago">
+          <summary><svg class="help-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-billing"/></svg>Cambiar de plan o de medio de pago</summary>
+          <div class="help-answer">
+            <p>En <strong>Plan y facturación</strong>, tocá <strong>Cambiar de plan</strong>, elegí el nuevo y confirmá el medio de pago. Ese día no se cobra nada: el plan nuevo empieza cuando termina el período que ya pagaste.</p>
+            <p>Tu plan actual sigue funcionando sin cortes hasta esa fecha, que ves en la misma pantalla. Para seguir con el mismo plan y usar otra tarjeta, elegí <strong>Pagar con otro medio</strong>.</p>
+            <p>Si empezaste un cambio y no lo confirmaste, <strong>Descartar cambio</strong> deja todo como estaba.</p>
+          </div>
+        </details>
         <details id="comprar-conversaciones" data-aliases="saldo recargar cupo extra consumo mensajes">
           <summary><svg class="help-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-plus"/></svg>Conversaciones de IA: cupo mensual y adicionales</summary>
           <div class="help-answer">
@@ -662,13 +761,43 @@
             <p>Una conversación es todo lo que la IA le responde a un mismo cliente, por un mismo canal, durante el mes, aunque te escriba varios días. Si una charla es excepcionalmente larga, puede descontar más de una, en proporción a lo que consume.</p>
           </div>
         </details>
+        <details id="planilla-de-google" data-aliases="google sheets drive excel exportar automatico planilla clientes turnos">
+          <summary><img class="help-ico" src="../assets/google-sheets.svg" alt="" width="20" height="20">Tener tus clientes y turnos en Google Sheets</summary>
+          <div class="help-answer">
+            <figure class="help-shot"><img class="de-dia" src="capturas/planilla-google.webp" alt="Elegí qué columnas querés llevar a la planilla de Google." width="1240" height="940" loading="lazy"><img class="de-noche" src="capturas/planilla-google-oscuro.webp" alt="Elegí qué columnas querés llevar a la planilla de Google." width="1240" height="940" loading="lazy"><figcaption>Elegí qué columnas querés llevar a la planilla de Google.</figcaption></figure>
+            <p>COSELUN crea una planilla en tu Google Drive y la mantiene al día. No hay que copiar ni pegar ningún código. Está incluido desde el plan Pro y usa un lugar de integración.</p>
+            <ol>
+              <li>Entrá a <strong>Integraciones → Agregar integración → Clientes y turnos en Google Sheets</strong>.</li>
+              <li>Marcá si querés <strong>Clientes</strong>, <strong>Turnos</strong> o los dos, y tocá las columnas que te sirven. También aparecen tus campos propios.</li>
+              <li>Tocá <strong>Continuar con Google</strong>, elegí tu cuenta y aceptá el permiso.</li>
+            </ol>
+            <p>Cada cliente y cada turno tienen una sola fila. Si cambia un teléfono, una etapa o un turno, se actualiza esa misma fila en unos minutos.</p>
+            <p><strong>Podés ordenar, filtrar, mover columnas y agregar las tuyas.</strong> No borres la columna <strong>ID</strong> ni cambies los títulos: con eso encontramos cada fila. Lo que escribas en nuestras columnas se reemplaza en el próximo cambio, y no vuelve a COSELUN.</p>
+            <p>Si borrás un cliente en COSELUN, su fila queda en la planilla: eliminala también ahí. COSELUN solo accede a la planilla que creó, no a tus otros archivos.</p>
+            <p>Si aparece <strong>Volver a conectar</strong>, es porque Google retiró el permiso o la planilla se borró. Al conectarla, se completa lo que faltaba.</p>
+          </div>
+        </details>
         <details id="integraciones-y-api" data-aliases="google sheets planilla webhook zapier make api clave">
           <summary><img class="help-ico" src="../assets/google-sheets.svg" alt="" width="20" height="20">Enviar datos a tus planillas o sistemas</summary>
           <div class="help-answer">
             <figure class="help-shot"><img class="de-dia" src="capturas/integraciones.webp" alt="Las integraciones que podés sumar." width="1080" height="760" loading="lazy"><img class="de-noche" src="capturas/integraciones-oscuro.webp" alt="Las integraciones que podés sumar." width="1080" height="760" loading="lazy"><figcaption>Las integraciones que podés sumar.</figcaption></figure>
             <p><strong>Integraciones</strong> muestra solo lo que ya usás. Para sumar otra, tocá <strong>Agregar integración</strong> y elegila de la lista.</p>
-            <p>Con <strong>Enviar datos a Google Sheets</strong> o <strong>Enviar datos a tu sistema</strong>, cada ficha nueva y cada turno llegan a tu planilla o a tu sistema, con firma de seguridad.</p>
+            <p>Con <strong>Enviar datos a tu sistema</strong>, cada ficha nueva y cada turno llegan a tu sistema, con firma de seguridad. Para tener todo en una planilla, seguí <a href="#planilla-de-google">Tener tus clientes y turnos en Google Sheets</a>.</p>
             <p>En <strong>API</strong>, el dueño crea claves de acceso con permisos y vencimiento para consultar contactos y turnos desde otros sistemas, y puede revocarlas cuando quiera.</p>
+          </div>
+        </details>
+        <details id="chatgpt-y-claude" data-aliases="mcp conector chat gpt openai anthropic preguntar consultar datos">
+          <summary><svg class="help-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-ai"/></svg>Consultar tu empresa desde ChatGPT o Claude</summary>
+          <div class="help-answer">
+            <p>Conectá tu propia cuenta de ChatGPT o Claude y preguntale, por ejemplo, «¿qué turnos tengo mañana?» o «¿quién espera una respuesta?».</p>
+            <ol>
+              <li>Como dueño, entrá en <strong>Integraciones → Agregar integración</strong> y elegí <strong>ChatGPT y Claude</strong>.</li>
+              <li>Copiá la dirección y seguí los pasos de la aplicación que uses.</li>
+              <li>Cuando se abra COSELUN, revisá qué va a poder ver y tocá <strong>Permitir</strong>.</li>
+            </ol>
+            <p>Puede consultar clientes, chats, turnos, ventas, tareas y resultados. Si lo marcás al aceptar, también puede crear clientes, notas internas y tareas. No puede escribirles a tus clientes ni borrar nada.</p>
+            <p>Lo que consultes pasa a esa aplicación, según las condiciones de tu cuenta ahí, y cuenta en los límites de esa cuenta. La opción puede no estar en todos los planes de ChatGPT.</p>
+            <p>Para cortar el acceso, tocá <strong>Desconectar</strong> en Integraciones. Cambiar tu contraseña no la desconecta.</p>
           </div>
         </details>
         <details id="pedidos-de-la-tienda" data-aliases="estado envio seguimiento donde esta mi pedido">
@@ -688,10 +817,52 @@
             <p>Ahí mismo cargás tu cuenta de Andreani, OCA o Correo Argentino para cotizar el envío, y con <strong>Probar cotización</strong> comprobás que funcione.</p>
           </div>
         </details>
-        <details id="carritos-abandonados" data-aliases="compra sin terminar">
+        <details id="cobrar-por-transferencia" data-aliases="alias cbu cvu centavos automatico deposito comprobante descuento transferir pago">
+          <summary><svg class="help-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-cart"/></svg>Cobrar por transferencia en el chat</summary>
+          <div class="help-answer">
+            <ol>
+              <li>Entrá en <strong>Integraciones → Vender dentro del chat</strong> y tocá <strong>Cargar mi cuenta</strong>.</li>
+              <li>Escribí tu alias o CBU y el titular. Si querés, sumá un descuento para quien transfiere. Se aplica a los productos, no al envío.</li>
+              <li>Cuando un cliente elige transferencia, el asistente le pasa tus datos y un importe con centavos únicos, apenas menor al precio. Así sabés de quién es cada pago.</li>
+              <li>Cuando la plata esté en tu cuenta, buscá el pedido y tocá <strong>Recibí la transferencia</strong>. El cliente recibe el aviso en el mismo chat.</li>
+            </ol>
+            <p>El asistente también responde si preguntan «¿aceptan transferencia?», y podés usarlo aunque no tengas Mercado Pago conectado.</p>
+            <p><strong>Que se confirme solo</strong></p>
+            <p>Si cobrás en tu cuenta de Mercado Pago, COSELUN puede confirmar los pedidos sin que intervengas:</p>
+            <ol>
+              <li>Conectá Mercado Pago y cargá el CVU de esa misma cuenta. Empieza con 0000003.</li>
+              <li>Mandate una transferencia chica desde otro banco y tocá <strong>Ver últimos ingresos</strong>.</li>
+              <li>Si aparece como «sirve para confirmar», tocá <strong>Activar</strong>.</li>
+            </ol>
+            <p>El pedido se confirma solo si entra el importe exacto. Si el cliente avisa que transfirió y a la media hora no aparece, le pasamos el chat a tu equipo.</p>
+            <p>Si cobrás en un banco, confirmás vos. Revisá siempre tu cuenta, porque un comprobante se puede falsificar.</p>
+            <p>Si la plata no llega, tocá <strong>No llegó, cancelar</strong>. Solo el dueño puede cambiar la cuenta y confirmar pagos a mano.</p>
+          </div>
+        </details>
+        <details id="carritos-abandonados" data-aliases="compra sin terminar automatico recordatorio checkout">
           <summary><svg class="help-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-repeat"/></svg>Recuperar compras sin terminar</summary>
           <div class="help-answer">
-            <p>En <strong>Clientes → Carritos</strong> ves las compras que quedaron sin terminar en los últimos 30 días, con un mensaje listo para copiar. El envío lo decidís vos.</p>
+            <p>En <strong>Clientes → Carritos</strong> ves las compras que quedaron sin terminar en los últimos 30 días, con un mensaje listo para copiar.</p>
+            <p>Si querés que salgan solos, tocá <strong>Hacer que salgan solos</strong>:</p>
+            <ol>
+              <li>Revisá los mensajes y a las cuántas horas sale cada uno. Podés tener hasta tres.</li>
+              <li>Elegí el horario y si también se envían los domingos.</li>
+              <li>Marcá que los leíste y tocá <strong>Activar</strong>.</li>
+            </ol>
+            <p>Salen por correo desde tu casilla, con el enlace para retomar la compra. Antes de cada envío volvemos a mirar tu tienda, así no le llega a quien ya compró. Se corta si la persona responde, compra o pide no recibir más. Funciona con Tiendanube y Shopify.</p>
+          </div>
+        </details>
+        <details id="pedidos-por-transferencia" data-aliases="alias cbu cvu datos bancarios deposito pendiente de pago recordatorio tienda">
+          <summary><svg class="help-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-repeat"/></svg>Mandar los datos para transferir en pedidos de tu tienda</summary>
+          <div class="help-answer">
+            <p>Cuando alguien compra en tu tienda online y elige transferencia, COSELUN le manda tu cuenta y el importe por correo. Si el pedido sigue sin pagar, también le envía un recordatorio.</p>
+            <ol>
+              <li>En <strong>Integraciones → Vender dentro del chat</strong>, cargá el alias o CBU y el titular de tu cuenta.</li>
+              <li>Entrá a <strong>Seguimientos → Automáticos</strong> y buscá <strong>Pedidos para pagar por transferencia</strong>.</li>
+              <li>Revisá los mensajes, las horas y el horario. Marcá que los leíste y tocá <strong>Activar</strong>.</li>
+            </ol>
+            <p>Antes de cada envío volvemos a mirar tu tienda: si el pedido figura pagado o cancelado, no sale nada. También se corta si la persona responde o pide no recibir más.</p>
+            <p>Cuando recibas la plata, marcá el pedido como pagado en tu tienda: COSELUN no lo confirma por vos. Si tu tienda ya manda los datos para transferir, dejá solo el recordatorio. Funciona con Tiendanube, Shopify y WooCommerce, en pedidos en pesos.</p>
           </div>
         </details>
         <details id="crear-anuncios" data-aliases="campaña video foto publicar Meta Ads Google Ads YouTube MP4 MOV">
@@ -805,7 +976,7 @@
         <svg class="help-ico help-group-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-team"/></svg>
         <h2 id="equipo-titulo">Equipo</h2>
         <p class="help-lead">Invitaciones, permisos y sucursales.</p>
-        <details id="invitar-y-roles">
+        <details id="invitar-y-roles" data-aliases="agregar sumar empleado usuario colaborador dar acceso">
           <summary><svg class="help-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-team"/></svg>Invitar personas y elegir su rol</summary>
           <div class="help-answer">
             <figure class="help-shot"><img class="de-dia" src="capturas/equipo.webp" alt="Las personas de tu equipo y su rol." width="1080" height="700" loading="lazy"><img class="de-noche" src="capturas/equipo-oscuro.webp" alt="Las personas de tu equipo y su rol." width="1080" height="700" loading="lazy"><figcaption>Las personas de tu equipo y su rol.</figcaption></figure>
@@ -815,6 +986,36 @@
               <li><strong>Administrador:</strong> gestiona la atención y la documentación, puede invitar operadores y pedir al dueño que quite una conexión.</li>
               <li><strong>Operador:</strong> atiende conversaciones en Chats y consulta las conexiones.</li>
             </ul>
+          </div>
+        </details>
+        <details id="solo-sus-clientes" data-aliases="permisos ver solo asignados vendedores privacidad operador limitar cartera">
+          <summary><svg class="help-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-shield"/></svg>Que cada persona vea solo sus clientes</summary>
+          <div class="help-answer">
+            <p>En <strong>Equipo</strong>, tocá <strong>Solo sus clientes</strong> al lado de un operador. Desde ahí ve sus chats y clientes, y los que todavía no tomó nadie. Deja de ver los que atiende otra persona, con sus ventas, tareas, cotizaciones y pedidos.</p>
+            <p>La agenda sigue siendo compartida, para que nadie reserve un horario ocupado. Los dueños y administradores siempre ven todo.</p>
+          </div>
+        </details>
+        <details id="pantallas-por-persona" data-aliases="permisos ocultar menu secciones acceso restringir ver pantalla empleado">
+          <summary><svg class="help-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-shield"/></svg>Elegir qué pantallas ve cada persona</summary>
+          <div class="help-answer">
+            <ol>
+              <li>En <strong>Equipo</strong>, tocá <strong>Pantallas</strong> al lado de la persona.</li>
+              <li>Dejá marcadas las que necesita. Por ejemplo, solo <strong>Chats</strong> y <strong>Agenda</strong>.</li>
+              <li>Tocá <strong>Guardar</strong>. Se aplica en su próximo clic.</li>
+            </ol>
+            <p>También podés elegirlas al invitar a alguien. Lo que quites desaparece de su menú y tampoco se abre con un enlace. Esa persona deja de recibir chats, avisos y tareas de esas pantallas, y no puede administrar el equipo.</p>
+            <p>Quien ve Chats pero no Clientes sigue viendo los datos básicos de la persona con la que está hablando. El dueño siempre ve todo.</p>
+          </div>
+        </details>
+        <details id="repartir-chats" data-aliases="round robin rotacion porcentaje proporcion vendedores asignar turnos distribuir">
+          <summary><svg class="help-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-repeat"/></svg>Repartir los clientes entre tu equipo</summary>
+          <div class="help-answer">
+            <ol>
+              <li>En <strong>Automatizaciones</strong>, creá una regla y elegí cuándo se aplica.</li>
+              <li>En <strong>Entonces</strong>, elegí el reparto por turnos y marcá a las personas.</li>
+              <li>Si querés que alguien reciba más, activá <strong>Repartir con proporciones</strong> e indicá el porcentaje de cada una. Tienen que sumar 100 %.</li>
+            </ol>
+            <p>Con 70 % y 30 %, de cada diez clientes siete van a la primera persona y tres a la segunda, alternados.</p>
           </div>
         </details>
         <details id="aprobar-desconexion">
@@ -851,7 +1052,6 @@
         </details>
       </section>
     </div>
-  </div>
 </main>
 
 <footer class="footer">
